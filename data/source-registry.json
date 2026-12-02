@@ -67,7 +67,7 @@
     },
     {
       "id": "tarim-kredi",
-      "name": "Tarım Kredi Market",
+      "name": "Tarım Kredi",
       "officialUrl": "https://www.tkkoop.com.tr/",
       "fetchUrl": "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
       "status": "official_product_prices_observed",
