@@ -1,2 +1,19 @@
 # Market-Radar
-Market fiyatları karşılaştırma 
+
+ŞOK, A101, BİM, Migros ve CarrefourSA ürünlerini bölge, ürün çeşidi ve fiyat türüyle karşılaştırmayı amaçlayan proje.
+
+## Mevcut durum
+- Mobil uyumlu arayüz önizlemesi: [GitHub Pages](https://volkancildir.github.io/Market-Radar/)
+- Arayüzdeki fiyatlar şu an temsili demo veridir; canlı fiyat değildir.
+- Canlı veri kaynakları ve bölgesel fiyat kuralları için [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md) dosyasına bakın.
+- Standart ürün/fiyat kayıt yapısı: [data/offer.schema.json](data/offer.schema.json).
+
+## Temel hedefler
+- Beş marketin ürünlerini karşılaştırmak
+- Barkod, marka, ürün adı ve miktarla doğru ürün eşleştirmesi
+- İl/ilçe/mahalle veya hizmet veren mağaza bazında fiyat ayrımı
+- Normal fiyat ve koşullu kampanya fiyatını ayrı göstermek
+- Saatlik güncelleme hedefi ve fiyat geçmişi
+- Kaynak ve son kontrol zamanını görünür tutmak
+
+Canlı fiyat entegrasyonu, marketlerin resmî/izinli veri erişim yöntemleri doğrulandıktan sonra etkinleştirilecektir.
