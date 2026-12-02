@@ -1,0 +1,600 @@
+{
+  "version": 1,
+  "language": "tr-TR",
+  "classificationPolicy": "Retailer-provided taxonomy takes precedence. Rule-based classification must be labelled as estimated. Unknown products remain uncategorized; never silently assign a guessed category.",
+  "categories": [
+    {
+      "id": "meyve-sebze",
+      "name": "Meyve & Sebze",
+      "subcategories": [
+        {
+          "id": "meyve",
+          "name": "Meyve",
+          "types": [
+            "Elma",
+            "Armut",
+            "Muz",
+            "Portakal & Mandalina",
+            "Limon",
+            "Üzüm",
+            "Çilek & Orman Meyveleri",
+            "Şeftali & Kayısı",
+            "Karpuz & Kavun",
+            "Avokado",
+            "Diğer meyveler"
+          ]
+        },
+        {
+          "id": "sebze",
+          "name": "Sebze",
+          "types": [
+            "Domates",
+            "Salatalık",
+            "Biber",
+            "Patates",
+            "Soğan & Sarımsak",
+            "Havuç",
+            "Patlıcan",
+            "Kabak",
+            "Marul & Salata",
+            "Lahana & Brokoli",
+            "Mantar",
+            "Diğer sebzeler"
+          ]
+        },
+        {
+          "id": "yesillik",
+          "name": "Yeşillik & Otlar",
+          "types": [
+            "Maydanoz",
+            "Dereotu",
+            "Nane",
+            "Roka",
+            "Taze soğan",
+            "Diğer yeşillikler"
+          ]
+        },
+        {
+          "id": "kuru-meyve",
+          "name": "Kuru Meyve",
+          "types": [
+            "Kuru kayısı",
+            "Kuru üzüm",
+            "Hurma",
+            "Kuru incir",
+            "Diğer kuru meyveler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "et-balik-sarkuteri",
+      "name": "Et, Tavuk & Balık",
+      "subcategories": [
+        {
+          "id": "kirmizi-et",
+          "name": "Kırmızı Et",
+          "types": [
+            "Dana eti",
+            "Kuzu eti",
+            "Kıyma",
+            "Kuşbaşı",
+            "Köfte",
+            "Sakatat"
+          ]
+        },
+        {
+          "id": "tavuk-hindi",
+          "name": "Tavuk & Hindi",
+          "types": [
+            "Bütün tavuk",
+            "Tavuk göğüs",
+            "Tavuk but/kanat",
+            "Hindi",
+            "Pane ürünler"
+          ]
+        },
+        {
+          "id": "balik-deniz",
+          "name": "Balık & Deniz Ürünleri",
+          "types": [
+            "Taze balık",
+            "Dondurulmuş balık",
+            "Konserve balık",
+            "Deniz ürünleri"
+          ]
+        },
+        {
+          "id": "sarkuteri",
+          "name": "Şarküteri",
+          "types": [
+            "Sucuk",
+            "Salam",
+            "Sosis",
+            "Pastırma",
+            "Jambon",
+            "Hazır et ürünleri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sut-kahvalti",
+      "name": "Süt Ürünleri & Kahvaltılık",
+      "subcategories": [
+        {
+          "id": "sut",
+          "name": "Süt & Krema",
+          "types": [
+            "Pastörize süt",
+            "UHT süt",
+            "Laktozsuz süt",
+            "Bitkisel içecek",
+            "Krema"
+          ]
+        },
+        {
+          "id": "yogurt",
+          "name": "Yoğurt & Fermente",
+          "types": [
+            "Yoğurt",
+            "Süzme yoğurt",
+            "Ayran",
+            "Kefir"
+          ]
+        },
+        {
+          "id": "peynir",
+          "name": "Peynir",
+          "types": [
+            "Beyaz peynir",
+            "Kaşar peyniri",
+            "Tulum peyniri",
+            "Lor & çökelek",
+            "Labne & krem peynir",
+            "Diğer peynirler"
+          ]
+        },
+        {
+          "id": "yag-yumurta",
+          "name": "Yağ & Yumurta",
+          "types": [
+            "Tereyağı",
+            "Margarin",
+            "Yumurta",
+            "Zeytinyağı",
+            "Ayçiçek yağı"
+          ]
+        },
+        {
+          "id": "kahvaltilik",
+          "name": "Kahvaltılıklar",
+          "types": [
+            "Zeytin",
+            "Bal",
+            "Reçel",
+            "Pekmez",
+            "Fındık/fıstık ezmesi",
+            "Tahın & helva"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temel-gida",
+      "name": "Temel Gıda & Bakliyat",
+      "subcategories": [
+        {
+          "id": "tahil",
+          "name": "Unlu Temel Gıdalar",
+          "types": [
+            "Un",
+            "Pirinç",
+            "Bulgur",
+            "Makarna",
+            "Şehriye",
+            "Erişte",
+            "İrmik"
+          ]
+        },
+        {
+          "id": "bakliyat",
+          "name": "Bakliyat",
+          "types": [
+            "Kuru fasulye",
+            "Nohut",
+            "Mercimek",
+            "Barbunya",
+            "Bezelye",
+            "Diğer bakliyat"
+          ]
+        },
+        {
+          "id": "yag",
+          "name": "Sıvı Yağ & Katı Yağ",
+          "types": [
+            "Zeytinyağı",
+            "Ayçiçek yağı",
+            "Mısırözü yağı",
+            "Diğer sıvı yağlar"
+          ]
+        },
+        {
+          "id": "konserve",
+          "name": "Konserve & Salça",
+          "types": [
+            "Domates salçası",
+            "Biber salçası",
+            "Konserve sebze",
+            "Konserve yemek",
+            "Turşu"
+          ]
+        },
+        {
+          "id": "baharat",
+          "name": "Şeker, Tuz & Baharat",
+          "types": [
+            "Toz şeker",
+            "Küp şeker",
+            "Tuz",
+            "Karabiber & baharat",
+            "Soslar",
+            "Sirke & limon suyu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atistirmalik",
+      "name": "Atıştırmalık & Şekerleme",
+      "subcategories": [
+        {
+          "id": "cikolata",
+          "name": "Çikolata & Şekerleme",
+          "types": [
+            "Tablet çikolata",
+            "Draje",
+            "Şekerleme",
+            "Sakız",
+            "Lokum"
+          ]
+        },
+        {
+          "id": "biskuvi",
+          "name": "Bisküvi, Gofret & Kek",
+          "types": [
+            "Bisküvi",
+            "Gofret",
+            "Kek",
+            "Kraker",
+            "Kruvasan"
+          ]
+        },
+        {
+          "id": "cips",
+          "name": "Cips & Tuzlu Atıştırmalık",
+          "types": [
+            "Patates cipsi",
+            "Mısır cipsi",
+            "Çubuk kraker",
+            "Patlamış mısır"
+          ]
+        },
+        {
+          "id": "kuruyemis",
+          "name": "Kuruyemiş & Kuru Atıştırmalık",
+          "types": [
+            "Fındık",
+            "Fıstık",
+            "Badem",
+            "Ceviz",
+            "Çekirdek",
+            "Karışık kuruyemiş"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icecek",
+      "name": "İçecek",
+      "subcategories": [
+        {
+          "id": "su",
+          "name": "Su & Maden Suyu",
+          "types": [
+            "İçme suyu",
+            "Maden suyu",
+            "Aromalı maden suyu"
+          ]
+        },
+        {
+          "id": "gazli",
+          "name": "Gazlı İçecek",
+          "types": [
+            "Kola",
+            "Gazoz",
+            "Meyveli gazlı içecek",
+            "Tonik"
+          ]
+        },
+        {
+          "id": "meyve-icecek",
+          "name": "Meyve Suyu & Soğuk İçecek",
+          "types": [
+            "Meyve suyu",
+            "Nektar",
+            "Soğuk çay",
+            "Limonata",
+            "Şalgam",
+            "Enerji içeceği",
+            "Sporcu içeceği"
+          ]
+        },
+        {
+          "id": "sicak-icecek",
+          "name": "Çay & Kahve",
+          "types": [
+            "Siyah çay",
+            "Bitki çayı",
+            "Türk kahvesi",
+            "Filtre kahve",
+            "Hazır kahve",
+            "Kakao & sıcak çikolata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firin-hazir",
+      "name": "Fırın, Hazır Yemek & Dondurulmuş",
+      "subcategories": [
+        {
+          "id": "ekmek",
+          "name": "Ekmek & Fırın",
+          "types": [
+            "Ekmek",
+            "Lavaş & tortilla",
+            "Pide & bazlama",
+            "Simit & poğaça"
+          ]
+        },
+        {
+          "id": "hazir-yemek",
+          "name": "Hazır Yemek",
+          "types": [
+            "Hazır çorba",
+            "Hazır makarna",
+            "Konserve yemek",
+            "Paketli öğün"
+          ]
+        },
+        {
+          "id": "dondurulmus",
+          "name": "Dondurulmuş",
+          "types": [
+            "Dondurulmuş sebze",
+            "Dondurulmuş patates",
+            "Dondurulmuş pizza",
+            "Dondurulmuş hamur işi",
+            "Dondurma"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temizlik",
+      "name": "Ev Temizliği",
+      "subcategories": [
+        {
+          "id": "bulasik",
+          "name": "Bulaşık",
+          "types": [
+            "Bulaşık deterjanı",
+            "Bulaşık makinesi tableti",
+            "Parlatıcı & tuz"
+          ]
+        },
+        {
+          "id": "camasir",
+          "name": "Çamaşır",
+          "types": [
+            "Çamaşır deterjanı",
+            "Yumuşatıcı",
+            "Leke çıkarıcı",
+            "Çamaşır suyu"
+          ]
+        },
+        {
+          "id": "yuzey",
+          "name": "Yüzey & Banyo",
+          "types": [
+            "Genel yüzey temizleyici",
+            "Banyo & tuvalet temizleyici",
+            "Cam temizleyici",
+            "Yağ çözücü",
+            "Dezenfektan"
+          ]
+        },
+        {
+          "id": "kagit",
+          "name": "Kağıt & Atık",
+          "types": [
+            "Tuvalet kağıdı",
+            "Kağıt havlu",
+            "Peçete",
+            "Islak mendil",
+            "Çöp poşeti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kisisel-bakim",
+      "name": "Kişisel Bakım & Kozmetik",
+      "subcategories": [
+        {
+          "id": "agiz",
+          "name": "Ağız & Diş",
+          "types": [
+            "Diş macunu",
+            "Diş fırçası",
+            "Ağız bakım suyu",
+            "Diş ipi"
+          ]
+        },
+        {
+          "id": "sac",
+          "name": "Saç Bakımı",
+          "types": [
+            "Şampuan",
+            "Saç kremi",
+            "Saç bakım maskesi",
+            "Saç şekillendirici",
+            "Saç boyası"
+          ]
+        },
+        {
+          "id": "cilt",
+          "name": "Cilt & Vücut",
+          "types": [
+            "Duş jeli",
+            "Sabun",
+            "El kremi",
+            "Vücut losyonu",
+            "Yüz temizleyici",
+            "Güneş kremi"
+          ]
+        },
+        {
+          "id": "hijyen",
+          "name": "Hijyen & Tıraş",
+          "types": [
+            "Deodorant",
+            "Parfüm",
+            "Tıraş ürünleri",
+            "Ped & tampon",
+            "Tuvalet hijyeni"
+          ]
+        },
+        {
+          "id": "kozmetik",
+          "name": "Makyaj & Kozmetik",
+          "types": [
+            "Makyaj ürünleri",
+            "Oje & bakım",
+            "Pamuk & kulak çubuğu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bebek",
+      "name": "Bebek & Çocuk",
+      "subcategories": [
+        {
+          "id": "bebek-beslenme",
+          "name": "Bebek Beslenme",
+          "types": [
+            "Bebek maması",
+            "Devam sütü",
+            "Bebek ek gıdası",
+            "Bebek atıştırmalığı"
+          ]
+        },
+        {
+          "id": "bebek-bakim",
+          "name": "Bebek Bakım",
+          "types": [
+            "Bebek bezi",
+            "Islak mendil",
+            "Pişik kremi",
+            "Bebek şampuanı",
+            "Bebek bakım ürünü"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-yasam",
+      "name": "Ev, Yaşam & Hobi",
+      "subcategories": [
+        {
+          "id": "mutfak",
+          "name": "Mutfak & Sofra",
+          "types": [
+            "Mutfak gereci",
+            "Saklama kabı",
+            "Pişirme gereci",
+            "Sofra ürünü"
+          ]
+        },
+        {
+          "id": "ev-esya",
+          "name": "Ev Gereçleri",
+          "types": [
+            "Ev tekstili",
+            "Aydınlatma",
+            "Temel ev aleti",
+            "Dekorasyon",
+            "Temizlik ekipmanı"
+          ]
+        },
+        {
+          "id": "kirtasiye",
+          "name": "Kırtasiye & Hobi",
+          "types": [
+            "Defter & kalem",
+            "Okul gereci",
+            "Oyuncak",
+            "Hobi ürünü"
+          ]
+        },
+        {
+          "id": "mevsimlik",
+          "name": "Mevsimlik & Bahçe",
+          "types": [
+            "Bahçe ürünü",
+            "Piknik ürünü",
+            "Mevsimlik ürün",
+            "Oto aksesuarı"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evcil-hayvan",
+      "name": "Evcil Hayvan",
+      "subcategories": [
+        {
+          "id": "kedi",
+          "name": "Kedi",
+          "types": [
+            "Kedi maması",
+            "Kedi kumu",
+            "Kedi ödülü",
+            "Kedi bakım"
+          ]
+        },
+        {
+          "id": "kopek",
+          "name": "Köpek",
+          "types": [
+            "Köpek maması",
+            "Köpek ödülü",
+            "Köpek bakım"
+          ]
+        },
+        {
+          "id": "diger-pet",
+          "name": "Diğer Hayvanlar",
+          "types": [
+            "Kuş yemi",
+            "Balık yemi",
+            "Kemirgen yemi",
+            "Diğer pet ürünleri"
+          ]
+        }
+      ]
+    }
+  ]
+}
