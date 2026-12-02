@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MarketRadar Offer",
+  "type": "object",
+  "required": [
+    "market",
+    "sourceProductId",
+    "productName",
+    "price",
+    "currency",
+    "priceType",
+    "checkedAt"
+  ],
+  "properties": {
+    "market": {
+      "enum": [
+        "ŞOK",
+        "A101",
+        "BİM",
+        "Migros",
+        "CarrefourSA"
+      ]
+    },
+    "sourceProductId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceUrl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "barcode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{8,14}$"
+    },
+    "productName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "brand": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quantity": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "unit": {
+      "enum": [
+        "g",
+        "kg",
+        "ml",
+        "L",
+        "adet",
+        "paket",
+        null
+      ]
+    },
+    "variant": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "price": {
+      "type": "number",
+      "minimum": 0
+    },
+    "oldPrice": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "currency": {
+      "const": "TRY"
+    },
+    "priceType": {
+      "enum": [
+        "online",
+        "in_store",
+        "campaign",
+        "conditional_campaign",
+        "unknown"
+      ]
+    },
+    "campaignCondition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "province": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "district": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "neighborhood": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "storeId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stockStatus": {
+      "enum": [
+        "in_stock",
+        "out_of_stock",
+        "unknown",
+        null
+      ]
+    },
+    "checkedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sourceUpdatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "isDemo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "additionalProperties": false
+}
