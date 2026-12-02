@@ -1,6 +1,6 @@
 {
-  "checkedOn": "2026-12-02",
-  "policy": "Yalnızca kullanıcının seçtiği sekiz marketin resmî sitelerinde açıkça yayımlanan fiyatlar ve ayrıca açıkça belirtilen TÜBİTAK Market Fiyatı kamu platformu. Üçüncü taraf fiyat siteleri kaynak değildir. CAPTCHA, oturum veya erişim kısıtı aşılmaz. Otomatik çekim başarısızsa fiyat uydurulmaz.",
+  "checkedOn": "2026-12-03",
+  "policy": "Yalnızca kullanıcının seçtiği altı marketin resmî sitelerinde açıkça yayımlanan fiyatlar ve ayrıca açıkça belirtilen TÜBİTAK Market Fiyatı kamu platformu. Üçüncü taraf fiyat siteleri kaynak değildir. CAPTCHA, oturum veya erişim kısıtı aşılmaz. Otomatik çekim başarısızsa fiyat uydurulmaz.",
   "retailers": [
     {
       "id": "migros",
@@ -48,24 +48,6 @@
       "note": "Resmî sitede aktüel katalog ve fiyatlar mevcut. Bu kontrolde gıda sepeti için yeterli ürün fiyatı doğrulanmadı; aktüel ürünler sürekli ürün fiyatı gibi gösterilmeyecek."
     },
     {
-      "id": "happy-center",
-      "name": "Happy Center",
-      "officialUrl": "https://www.happycenter.com.tr/",
-      "fetchUrl": "https://www.happycenter.com.tr/",
-      "status": "official_homepage_prices_observed",
-      "priceAvailability": "observed",
-      "note": "Resmî ana sayfada bazı ürünlerin fiyatları ve şube adları görülüyor. Seçili şubeye göre fiyat/stok teyidi henüz tamamlanmadı."
-    },
-    {
-      "id": "bizim-toptan",
-      "name": "Bizim Toptan",
-      "officialUrl": "https://www.bizimtoptan.com.tr/",
-      "fetchUrl": "https://www.bizimtoptan.com.tr/",
-      "status": "official_homepage_prices_observed",
-      "priceAvailability": "observed",
-      "note": "Resmî ana sayfada ürün fiyatları mevcut. Teslimat/mağaza seçimi ve koli fiyatı ile tekli birim fiyatı ayrılmalı."
-    },
-    {
       "id": "tarim-kredi",
       "name": "Tarım Kredi",
       "officialUrl": "https://www.tkkoop.com.tr/",
@@ -88,7 +70,7 @@
       "BİM",
       "Tarım Kredi"
     ],
-    "coverageNote": "Resmî platformun yayımladığı market listesi; kullanıcı tarafından seçilen sekiz marketten altısı burada listeleniyor. Hakmar kullanıcı tarafından hariç tutulduğu için alınmıyor. Happy Center ve Bizim Toptan platformun listesinde görünmüyor.",
+    "coverageNote": "TÜBİTAK Market Fiyatı kamu platformunda listelenen ve kullanıcının onayladığı altı market. Hakmar kullanıcı tarafından hariç tutuldu.",
     "integrationStatus": "official_reference_link_only",
     "integrationNote": "Platformun halka açık sayfası kaynak olarak eklendi. Belgelenmiş, kullanımına izin verilmiş veri API'si doğrulanmadan gizli/tersine mühendislik API çağrısı yapılmaz."
   }
