@@ -1,127 +1,79 @@
 {
   "checkedOn": "2026-12-02",
-  "policy": "Only official retailer websites or explicitly authorized feeds. No third-party price aggregators, no CAPTCHA/auth bypass, no guessed prices.",
+  "policy": "Yalnızca kullanıcının seçtiği sekiz marketin resmî sitelerinde açıkça yayımlanan fiyatlar. Üçüncü taraf fiyat siteleri kaynak değildir. CAPTCHA, oturum veya erişim kısıtı aşılmaz. Otomatik çekim başarısızsa fiyat uydurulmaz.",
   "retailers": [
-    {
-      "id": "sok",
-      "name": "ŞOK",
-      "officialUrl": "https://www.sokmarket.com.tr/",
-      "catalogEvidence": [
-        "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
-        "https://www.sokmarket.com.tr/bunlari-kacirmayin-cms-mps53"
-      ],
-      "publicCatalogVisible": true,
-      "regionalPricingVerified": false,
-      "authorizedAutomatedFeedVerified": false,
-      "status": "public_catalog_observed_feed_permission_and_region_scope_unverified",
-      "notes": "Official pages expose product names, pack sizes and prices in public catalog pages. Do not assume these prices are specific to a selected physical store or that automated harvesting is authorized."
-    },
-    {
-      "id": "a101",
-      "name": "A101",
-      "officialUrl": "https://www.a101.com.tr/kapida",
-      "publicCatalogVisible": true,
-      "regionalPricingVerified": true,
-      "authorizedAutomatedFeedVerified": false,
-      "status": "region_dependent_catalog_feed_permission_unverified",
-      "notes": "Official A101 Kapıda pages expose categories/products; official campaign information says stock may vary by region. Region-level catalog and automated access must be verified."
-    },
-    {
-      "id": "bim",
-      "name": "BİM",
-      "officialUrl": "https://www.bim.com.tr/",
-      "catalogEvidence": [
-        "https://www.bim.com.tr/Categories/254/aktuel_urunler.aspx"
-      ],
-      "publicCatalogVisible": true,
-      "regionalPricingVerified": false,
-      "authorizedAutomatedFeedVerified": false,
-      "status": "aktuel_catalog_only_not_full_assortment",
-      "notes": "Official site states aktüel products are limited-stock weekly offers. This is not a complete all-products catalogue."
-    },
     {
       "id": "migros",
       "name": "Migros",
       "officialUrl": "https://www.migros.com.tr/",
-      "catalogEvidence": [
-        "https://www.migros.com.tr/islem-rehberi?id=778"
-      ],
-      "publicCatalogVisible": true,
-      "regionalPricingVerified": true,
-      "authorizedAutomatedFeedVerified": false,
-      "status": "region_selected_online_catalog_feed_permission_unverified",
-      "notes": "Official guide says customer selects province/district and online stock is tied to the store serving that region. This is online assortment/price, not guaranteed shelf price."
+      "fetchUrl": "https://www.migros.com.tr/migros-uht-yagli-sut-1-l-p-a805d5",
+      "status": "price_not_visible_in_public_product_snapshot",
+      "priceAvailability": "not_confirmed",
+      "note": "Resmî ürün detayında ürün ve gramaj görüldü; bu incelemede fiyat görünmedi. İl/ilçe seçimine bağlı çevrimiçi fiyatlar ayrı test edilecek."
     },
     {
       "id": "carrefoursa",
       "name": "CarrefourSA",
       "officialUrl": "https://www.carrefoursa.com/",
-      "catalogEvidence": [
-        "https://www.carrefoursa.com/siparis-verme"
-      ],
-      "publicCatalogVisible": true,
-      "regionalPricingVerified": true,
-      "authorizedAutomatedFeedVerified": false,
-      "status": "region_selected_online_catalog_feed_permission_unverified",
-      "notes": "Official guide says district selection determines operational store portfolio, prices and stock. Logged-out view defaults to Merter e-commerce operation."
+      "fetchUrl": "https://www.carrefoursa.com/sut-ve-sut-urunleri/c/9006",
+      "status": "official_category_prices_observed",
+      "priceAvailability": "observed",
+      "note": "Resmî süt kategorisinde ürün ve fiyatlar listeleniyor; kart fiyatları ayrı tutuluyor."
+    },
+    {
+      "id": "a101",
+      "name": "A101",
+      "officialUrl": "https://www.a101.com.tr/kapida",
+      "fetchUrl": "https://www.a101.com.tr/kapida/markalar/kahve-dunyasi",
+      "status": "official_online_prices_observed",
+      "priceAvailability": "observed",
+      "note": "A101 Kapıda marka sayfalarında ürün/fiyat listeleri mevcut. Fiyatlar A101 Kapıda, A101 Ekstra ve fiziksel mağazada farklı olabilir."
+    },
+    {
+      "id": "sok",
+      "name": "ŞOK",
+      "officialUrl": "https://www.sokmarket.com.tr/",
+      "fetchUrl": "https://www.sokmarket.com.tr/",
+      "status": "official_online_prices_observed",
+      "priceAvailability": "observed",
+      "note": "Resmî ana sayfada ürün, normal fiyat ve kampanyalı fiyatlar görüntüleniyor; bazı fiyatlar sepet koşuluna bağlı."
+    },
+    {
+      "id": "bim",
+      "name": "BİM",
+      "officialUrl": "https://www.bim.com.tr/",
+      "fetchUrl": "https://www.bim.com.tr/default?Bim_AktuelTarihKey=1721",
+      "status": "official_aktuel_catalog_observed_grocery_feed_incomplete",
+      "priceAvailability": "partial",
+      "note": "Resmî sitede aktüel katalog ve fiyatlar mevcut. Bu kontrolde gıda sepeti için yeterli ürün fiyatı doğrulanmadı; aktüel ürünler sürekli ürün fiyatı gibi gösterilmeyecek."
     },
     {
       "id": "happy-center",
       "name": "Happy Center",
       "officialUrl": "https://www.happycenter.com.tr/",
-      "catalogEvidence": [
-        "https://www.happycenter.com.tr/urunler"
-      ],
-      "publicCatalogVisible": true,
-      "regionalPricingVerified": false,
-      "authorizedAutomatedFeedVerified": false,
-      "status": "branch_selected_catalog_feed_permission_unverified",
-      "notes": "Resmî ürün sayfalarında ürün adı ve fiyatlar listeleniyor; ürünlerde şube seçimi bulunuyor. Fiyatların seçilen şubeye ait olduğu ve otomatik toplama izni ayrıca doğrulanmalı."
+      "fetchUrl": "https://www.happycenter.com.tr/",
+      "status": "official_homepage_prices_observed",
+      "priceAvailability": "observed",
+      "note": "Resmî ana sayfada bazı ürünlerin fiyatları ve şube adları görülüyor. Seçili şubeye göre fiyat/stok teyidi henüz tamamlanmadı."
     },
     {
       "id": "bizim-toptan",
       "name": "Bizim Toptan",
       "officialUrl": "https://www.bizimtoptan.com.tr/",
-      "catalogEvidence": [
-        "https://www.bizimtoptan.com.tr/bizim"
-      ],
-      "publicCatalogVisible": true,
-      "regionalPricingVerified": false,
-      "authorizedAutomatedFeedVerified": false,
-      "status": "delivery_or_pickup_region_catalog_feed_permission_unverified",
-      "notes": "Resmî sitede ürün, paket miktarı ve fiyat görüntüleniyor; mağaza/teslimat bölgesi seçimi mevcut. Tekli satış ve koliyle alım birim fiyatları ayrı saklanmalı; otomatik erişim izni doğrulanmadı."
+      "fetchUrl": "https://www.bizimtoptan.com.tr/",
+      "status": "official_homepage_prices_observed",
+      "priceAvailability": "observed",
+      "note": "Resmî ana sayfada ürün fiyatları mevcut. Teslimat/mağaza seçimi ve koli fiyatı ile tekli birim fiyatı ayrılmalı."
     },
     {
       "id": "tarim-kredi",
-      "name": "Tarım Kredi",
+      "name": "Tarım Kredi Market",
       "officialUrl": "https://www.tkkoop.com.tr/",
-      "catalogEvidence": [
-        "https://www.tkkoop.com.tr/urun/tk-un-2-kg",
-        "https://www.tkkoop.com.tr/urun/tk-tel-sehriye-500-g"
-      ],
-      "publicCatalogVisible": true,
-      "regionalPricingVerified": false,
-      "authorizedAutomatedFeedVerified": false,
-      "status": "public_product_prices_branch_scope_and_feed_permission_unverified",
-      "notes": "Resmî ürün sayfalarında ürün miktarı ve fiyatı bulunuyor. Sitenin fiyatların bilgilendirme amaçlı olduğu ve bağlayıcı güncel fiyatın satış noktasında geçerli olabileceği uyarısı var; mağaza/ilçe kapsamı ayrıca doğrulanmalı."
+      "fetchUrl": "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
+      "status": "official_product_prices_observed",
+      "priceAvailability": "observed",
+      "note": "Resmî ürün sayfalarında fiyat var; site fiyat/stok bilgisinin bilgilendirme amaçlı olduğunu ve bağlayıcı fiyatın satış noktasında geçerli olduğunu belirtiyor."
     }
   ],
-  "implementationGate": "Do not activate an automated adapter until a public official endpoint/feed is identified and its terms/permission and regional behavior are verified. No credentials, login sessions or anti-bot bypass.",
-  "marketComparisonReference": {
-    "name": "TÜBİTAK Market Fiyatı",
-    "url": "https://marketfiyati.org.tr/",
-    "officialAnnouncement": "https://tubitak.gov.tr/tr/haber/zincir-market-fiyatlarina-aninda-erisimin-onu-acildi",
-    "termsUrl": "https://marketfiyati.org.tr/kullanim-kosullari",
-    "reviewedOn": "2026-12-02",
-    "designNotes": [
-      "Ürün arama ve fiyat karşılaştırma odaklı sade akış",
-      "Konum seçimi ve ürün seçimi ile karşılaştırma",
-      "Ürünlerin market bazında fiyat satırları ve kaynak/zaman bilgisi"
-    ],
-    "reusePolicy": "Yalnızca genel kullanıcı akışından ilham alınır. TÜBİTAK'ın tasarımı, metinleri, kaynak kodu veya verileri kopyalanmaz. Kullanım koşulları yazılı izin olmadan içeriğin kopyalanması, işlenmesi veya türev sürüm oluşturulmasını yasakladığından bu site veri kazıma kaynağı olarak kullanılmaz.",
-    "supportEmail": "marketfiyati.destek@tubitak.gov.tr",
-    "dataAccessStatus": "no_public_authorized_api_or_reuse_license_verified_as_of_2026-12-02",
-    "accessRequestDocument": "docs/tubitak-data-access-request.md",
-    "notes": "Google Play listing identifies this as the official TÜBİTAK app and lists marketfiyati.destek@tubitak.gov.tr for support. An access request draft is stored in the repository but has not been sent. Do not ingest or republish this platform's data unless TÜBİTAK provides an authorized method and permission."
-  }
+  "implementationGate": "Public HTML/JSON-LD only. No login, CAPTCHA bypass, private API or anti-bot evasion. Each automatic fetch records last success and failure; manual/observed official page prices retain their original timestamp."
 }
