@@ -79,11 +79,14 @@ function extractProducts(html, pageUrl) {
 function extractProductLinks(html, pageUrl) {
   const origin = new URL(pageUrl).origin;
   const links = new Set();
-  for (const m of html.matchAll(/<a\\b[^>]*href=["']([^"'#]+)["']/gi)) {
+  for (const m of html.matchAll(/<a\b[^>]*href=["']([^"'#]+)["']/gi)) {
     const url = absoluteUrl(m[1], pageUrl);
     if (!url || new URL(url).origin !== origin) continue;
     const path = new URL(url).pathname;
-    if (/\\/(?:urun|product|p)\\//i.test(path) || /(?:_p-\\d{4,}|-p-\\d{4,}|\\/\\d{5,}\\/?$)/i.test(path)) links.add(url);
+    if (/\/(?:urun|product|p)\//i.test(path) || /(?:_p-\d{4,}|-p-\d{4,}|\/\d{5,}\/?$)/i.test(path)) links.add(url);
+  }
+  return [...links];
+}
   }
   return [...links];
 }
@@ -161,7 +164,7 @@ for (const retailer of registry.retailers) {
     let pages = await readPages(pageUrls);
     const categoryLinks = new Set();
     for (const page of pages) {
-      if (page.html && (page.url === seed || /\\/(?:kategori|category|c|kapida)\\//i.test(new URL(page.url).pathname))) {
+      if (page.html && (page.url === seed || /\/(?:kategori|category|c|kapida)\//i.test(new URL(page.url).pathname))) {
         for (const link of extractProductLinks(page.html, page.url)) if (!urls.has(link)) categoryLinks.add(link);
       }
     }
