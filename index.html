@@ -79,7 +79,7 @@ async function loadOffers(){
   if(!Array.isArray(offers))throw new Error("Teklif verisi geçersiz");
   const grouped=new Map();
   offers.forEach((o,i)=>{
-   if(!o||o.isDemo!==false||!["ŞOK","A101","BİM","Migros","CarrefourSA"].includes(o.market)||typeof o.price!=="number"||!Number.isFinite(o.price)||o.price<0||o.currency!=="TRY"||!o.sourceUrl||!o.checkedAt)return;
+   if(!o||o.isDemo!==false||!["ŞOK","A101","BİM","Migros","CarrefourSA"].includes(o.market)||typeof o.productName!=="string"||!o.productName.trim()||!("sourceProductId" in o)||(o.sourceProductId!==null&&typeof o.sourceProductId!=="string")||typeof o.price!=="number"||!Number.isFinite(o.price)||o.price<0||o.currency!=="TRY"||!["online","in_store","campaign","conditional_campaign","unknown"].includes(o.priceType)||!o.sourceUrl||!o.checkedAt||Number.isNaN(Date.parse(o.checkedAt)))return;
    const hosts={"ŞOK":["sokmarket.com.tr","www.sokmarket.com.tr"],"A101":["a101.com.tr","www.a101.com.tr"],"BİM":["bim.com.tr","www.bim.com.tr"],"Migros":["migros.com.tr","www.migros.com.tr"],"CarrefourSA":["carrefoursa.com","www.carrefoursa.com"]};
    let url;try{url=new URL(o.sourceUrl)}catch{return}
    if(url.protocol!=="https:"||!hosts[o.market].includes(url.hostname))return;
