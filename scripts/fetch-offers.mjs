@@ -87,9 +87,6 @@ function extractProductLinks(html, pageUrl) {
   }
   return [...links];
 }
-  }
-  return [...links];
-}
 
 async function request(url, accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8") {
   const response = await fetch(url, { headers: { "user-agent": UA, accept }, signal: AbortSignal.timeout(18000), redirect: "follow" });
