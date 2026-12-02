@@ -1,34 +1,26 @@
-# Market-Radar
+# MarketRadar
 
-Migros, CarrefourSA, A101, ŞOK, BİM, Happy Center, Bizim Toptan ve Tarım Kredi ürünlerini bölge, ürün çeşidi ve fiyat türüyle karşılaştırmayı amaçlayan proje.
+İstanbul odaklı market fiyat karşılaştırma uygulaması. Kullanıcının seçtiği sekiz marketin resmî internet sayfaları kaynak olarak tanımlıdır:
 
-## Mevcut durum
-- Mobil uyumlu arayüz önizlemesi: [GitHub Pages](https://volkancildir.github.io/Market-Radar/)
-- Arayüzde demo fiyatlar kaldırıldı; doğrulanmış canlı fiyat henüz gösterilmiyor.
-- `data/offers.json` canlı teklifler için boş veri dosyasıdır; örnek fiyat içermez.
-- GitHub Actions, resmî market alan adı, fiyat, kaynak bağlantısı, zaman ve demo kayıt yasağını otomatik doğrular.
-- Canlı veri kaynakları ve bölgesel fiyat kuralları için [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md) dosyasına bakın.
-- Standart ürün/fiyat kayıt yapısı: [data/offer.schema.json](data/offer.schema.json).
+Migros, CarrefourSA, A101, ŞOK, BİM, Happy Center, Bizim Toptan ve Tarım Kredi.
 
-## Temel hedefler
-- Sekiz marketin ürünlerini karşılaştırmak
-- Barkod, marka, ürün adı ve miktarla doğru ürün eşleştirmesi
-- İl/ilçe/mahalle veya hizmet veren mağaza bazında fiyat ayrımı
-- Normal fiyat ve koşullu kampanya fiyatını ayrı göstermek
-- Saatlik güncelleme hedefi ve fiyat geçmişi
-- Kaynak ve son kontrol zamanını görünür tutmak
+## Gerçek fiyat verisi ilkesi
+- Sadece marketlerin resmî sayfalarında açıkça görülen fiyatlar kaydedilir.
+- Fiyat türü (normal, indirimli, kartlı, koşullu, koli/paket) ayrı tutulur.
+- Ürün adı, gramaj ve varyant aynı değilse iki kayıt aynı ürünmüş gibi karşılaştırılmaz.
+- Kaynakta fiyat bulunamazsa fiyat uydurulmaz.
+- Şube/ilçe fiyatı doğrulanmadıkça Türkiye geneli veya çevrimiçi kaynak fiyatı olarak belirtilir.
+- Otomatik veri çekme CAPTCHA, giriş, özel oturum veya anti-bot aşımı yapmaz.
 
-Canlı fiyat entegrasyonu, marketlerin resmî/izinli veri erişim yöntemleri doğrulandıktan sonra etkinleştirilecektir. Doğrulama komutu: `node scripts/validate-data.mjs`.
+## Dosyalar
+- `index.html`: sıfırdan oluşturulmuş mobil uyumlu arayüz.
+- `data/offers.json`: resmî kaynak sayfalarında görülen fiyat kayıtları.
+- `data/source-registry.json`: sekiz marketin kaynak ve erişim durumu.
+- `data/fetch-report.json`: otomatik kaynak kontrolünün son raporu.
+- `data/categories.json`: ürün sınıflandırma ağacı.
+- `data/locations.json`: Türkiye il/ilçe listesi; İstanbul ilçeleri arayüzde seçilebilir.
+- `scripts/fetch-offers.mjs`: herkese açık sayfalardaki JSON-LD Product/Offer alanlarını kontrol eder.
+- `.github/workflows/sync-official-prices.yml`: altı saatte bir kaynak kontrolü yapar.
 
-- Resmî kaynak doğrulama tablosu: [data/source-registry.json](data/source-registry.json).
-- Marketlerden resmî veri erişim izni istemek için iletişim planı ve hazır talep metni: [docs/official-contact-plan.md](docs/official-contact-plan.md).
-
-
-## Yeni arayüz ve kategori sistemi
-- İstanbul dahil 81 il ve 973 ilçe; İstanbul seçildiğinde tüm ilçeler listelenir.
-- 12 ana kategori, 47 alt kategori ve 239 ürün tipiyle kademeli filtreleme.
-- Marka, market, fiyat türü ve veri güveni filtreleri.
-- Ürün kartlarında kaynak bağlantısı, son kontrol zamanı, barkod/konum/şube/kategori güven uyarıları.
-- TÜBİTAK Market Fiyatı'nın genel karşılaştırma akışı referans alınmıştır; tasarım veya veri kopyalanmamıştır. Kullanım koşulları nedeniyle TÜBİTAK sitesinden izinsiz veri çekilmez.
-
-**Canlı fiyat durumu:** Sekiz marketin hiçbirinde otomatik veri erişim izni doğrulanmış değildir. Bu nedenle ürün/fiyat kayıtları henüz çekilmiyor. Arayüz ve filtre sistemi çalışır; gerçek fiyatların gösterilmesi için marketlerden yetkili veri akışı veya yazılı izin gerekir.
+## Önemli sınır
+Kaynak sayfasına erişebilmek, marketin otomatik toplama izni verdiği anlamına gelmez. Bu ilk sürümde otomatik okuyucu yalnızca açık JSON-LD Product/Offer alanlarını kontrol eder. Şema yoksa rapora “ürün fiyat şeması bulunamadı” yazar; sayfa içeriğinden tahminle veri üretmez. Marketlerin bölgesel fiyat kapsamı ve otomatik veri paylaşım izni ayrıca doğrulanmalıdır.
