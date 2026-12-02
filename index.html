@@ -39,6 +39,26 @@ const activeStores=new Set(["ŞOK","A101","BİM","Migros","CarrefourSA"]);
 const $=id=>document.getElementById(id);
 function money(v){return v.toLocaleString("tr-TR",{style:"currency",currency:"TRY"})}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setOptions(id,values,placeholder,selected){
+ const el=$(id),unique=[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
+ el.innerHTML='<option value="">'+placeholder+'</option>'+unique.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
+ if(unique.includes(selected))el.value=selected;
+}
+function refreshDistrictOptions(){
+ const province=$("province").value,selected=$("district").value;
+ const values=products.flatMap(p=>p.prices.map(x=>x[2])).filter(o=>!province||o.province===province).map(o=>o.district);
+ const existing=[...$("district").options].map(o=>o.value).filter(Boolean);
+ setOptions("district",[...existing,...values],"Tüm ilçeler",selected);
+}
+function refreshFilterOptions(){
+ const current={province:$("province").value,category:$("category").value,brand:$("brand").value};
+ const records=products.flatMap(p=>p.prices.map(x=>x[2]));
+ const existing=(id)=>[...$(id).options].map(o=>o.value).filter(Boolean);
+ setOptions("province",[...existing("province"),...records.map(o=>o.province)],"İl seç",current.province);
+ setOptions("category",[...existing("category"),...products.map(p=>p.cat)],"Tüm kategoriler",current.category);
+ setOptions("brand",[...existing("brand"),...products.map(p=>p.brand)],"Tüm markalar",current.brand);
+ refreshDistrictOptions();
+}
 function render(){
  const q=$("search").value.toLocaleLowerCase("tr-TR").trim(),cat=$("category").value,brand=$("brand").value,province=$("province").value,district=$("district").value;
  let list=products.map(p=>({...p,prices:p.prices.filter(x=>activeStores.has(x[0])&&(!province||x[2].province===province)&&(!district||x[2].district===district))})).filter(p=>p.prices.length&&(!q||(p.name+" "+p.brand+" "+p.cat).toLocaleLowerCase("tr-TR").includes(q))&&(!cat||p.cat===cat)&&(!brand||p.brand===brand));
@@ -48,7 +68,7 @@ function render(){
  $("products").innerHTML=list.length?list.map(p=>{const ps=p.prices.sort((a,b)=>a[1]-b[1]);return '<article class="card"><div class="producttop"><div class="pic">🛒</div><div><div class="pname">'+esc(p.name)+'</div><div class="meta">'+esc(p.brand)+' · '+esc(p.qty)+' · '+esc(p.cat)+'</div></div></div><div class="prices">'+ps.map((x,i)=>{const o=x[2];return '<div class="price"><span class="market"><i class="dot" style="background:'+(['#e95c35','#ed6b27','#f2a900','#e53935','#1976b9'][['ŞOK','A101','BİM','Migros','CarrefourSA'].indexOf(x[0])])+'"></i>'+esc(x[0])+(i===0?' <span class="tag">EN UCUZ</span>':'')+'</span><span class="amount '+(i===0?'best':'')+'">'+money(x[1])+'</span></div><div class="meta"><a href="'+esc(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Resmî kaynak</a> · '+esc(o.priceType)+' · '+esc(new Date(o.checkedAt).toLocaleString("tr-TR"))+'</div>'}).join("")+'</div></article>'}).join(""):'<div class="empty">'+(products.length?'Seçtiğin il/ilçe ve filtrelerle eşleşen doğrulanmış fiyat bulunamadı.':'Henüz doğrulanmış canlı fiyat kaynağı bağlanmadı.<br>Marketlerin resmî kaynakları bağlandığında ürünler burada görünecek.')+'</div>';
 }
 $("stores").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset.store;if(s==="all"){const all=activeStores.size===5;activeStores.clear();if(!all)["ŞOK","A101","BİM","Migros","CarrefourSA"].forEach(x=>activeStores.add(x));$("stores").querySelectorAll(".store").forEach(x=>x.classList.toggle("active",!all));}else{activeStores.has(s)?activeStores.delete(s):activeStores.add(s);b.classList.toggle("active",activeStores.has(s));$("stores").querySelector('[data-store="all"]').classList.toggle("active",activeStores.size===5)}render()});
-["search","category","brand","sort","sortMobile","province","district"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="sort")$("sortMobile").value=$("sort").value;if(id==="sortMobile")$("sort").value=$("sortMobile").value;render()}));
+["search","category","brand","sort","sortMobile","province","district"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="sort")$("sortMobile").value=$("sort").value;if(id==="sortMobile")$("sort").value=$("sortMobile").value;if(id==="province")refreshDistrictOptions();render()}));
 render();
 async function loadOffers(){
  try{
@@ -67,6 +87,7 @@ async function loadOffers(){
    grouped.get(key).prices.push([o.market,o.price,o]);
   });
   products=[...grouped.values()];
+  refreshFilterOptions();
   render();
  }catch(error){
   $("count").textContent="Fiyat verisi şu anda okunamadı";
