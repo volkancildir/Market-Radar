@@ -95,6 +95,7 @@ for (const retailer of registry.retailers) {
         duplicate.automatedRefresh = "public-jsonld";
         if (imageUrl) duplicate.imageUrl = imageUrl;
         if (p.brand) duplicate.brand = p.brand;
+        if (p.sku) duplicate.sourceSku = p.sku;
         row.added++;
         continue;
       }
@@ -103,6 +104,7 @@ for (const retailer of registry.retailers) {
         market: retailer.name,
         productName: p.name,
         packSize: null,
+        sourceSku: p.sku,
         brand: p.brand,
         imageUrl,
         price: p.price,
