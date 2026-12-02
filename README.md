@@ -4,7 +4,7 @@
 
 ## Mevcut durum
 - Mobil uyumlu arayüz önizlemesi: [GitHub Pages](https://volkancildir.github.io/Market-Radar/)
-- Arayüzdeki fiyatlar şu an temsili demo veridir; canlı fiyat değildir.
+- Arayüzde demo fiyatlar kaldırıldı; doğrulanmış canlı fiyat henüz gösterilmiyor.
 - Canlı veri kaynakları ve bölgesel fiyat kuralları için [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md) dosyasına bakın.
 - Standart ürün/fiyat kayıt yapısı: [data/offer.schema.json](data/offer.schema.json).
 
@@ -17,3 +17,5 @@
 - Kaynak ve son kontrol zamanını görünür tutmak
 
 Canlı fiyat entegrasyonu, marketlerin resmî/izinli veri erişim yöntemleri doğrulandıktan sonra etkinleştirilecektir.
+
+- Resmî kaynak doğrulama tablosu: [data/source-registry.json](data/source-registry.json).
