@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
 const registry = await readJson("data/source-registry.json");
 const offers = await readJson("data/offers.json");
+const locations = await readJson("data/locations.json");
 
 const allowedMarkets = new Set(["ŞOK", "A101", "BİM", "Migros", "CarrefourSA"]);
 const officialHosts = {
@@ -16,6 +17,13 @@ const officialHosts = {
 
 assert.equal(registry.retailers.length, 5, "Kaynak kaydında beş market bulunmalı.");
 assert.ok(Array.isArray(offers), "data/offers.json bir dizi olmalı.");
+assert.equal(locations.provinces.length, 81, "Konum verisinde 81 il bulunmalı.");
+assert.equal(locations.districts.length, 973, "Konum verisinde 973 ilçe bulunmalı.");
+const provinceIds = new Set(locations.provinces.map((province) => province.id));
+assert.equal(provinceIds.size, 81, "İl kimlikleri benzersiz olmalı.");
+for (const district of locations.districts) {
+  assert.ok(provinceIds.has(district.provinceId), `İlçenin ili bulunamadı: ${district.name}`);
+}
 
 for (const market of allowedMarkets) {
   const entry = registry.retailers.find((item) => item.name === market);
