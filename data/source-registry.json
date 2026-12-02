@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-12-02",
-  "policy": "Yalnızca kullanıcının seçtiği sekiz marketin resmî sitelerinde açıkça yayımlanan fiyatlar. Üçüncü taraf fiyat siteleri kaynak değildir. CAPTCHA, oturum veya erişim kısıtı aşılmaz. Otomatik çekim başarısızsa fiyat uydurulmaz.",
+  "policy": "Yalnızca kullanıcının seçtiği sekiz marketin resmî sitelerinde açıkça yayımlanan fiyatlar ve ayrıca açıkça belirtilen TÜBİTAK Market Fiyatı kamu platformu. Üçüncü taraf fiyat siteleri kaynak değildir. CAPTCHA, oturum veya erişim kısıtı aşılmaz. Otomatik çekim başarısızsa fiyat uydurulmaz.",
   "retailers": [
     {
       "id": "migros",
@@ -75,5 +75,21 @@
       "note": "Resmî ürün sayfalarında fiyat var; site fiyat/stok bilgisinin bilgilendirme amaçlı olduğunu ve bağlayıcı fiyatın satış noktasında geçerli olduğunu belirtiyor."
     }
   ],
-  "implementationGate": "Public HTML/JSON-LD only. No login, CAPTCHA bypass, private API or anti-bot evasion. Each automatic fetch records last success and failure; manual/observed official page prices retain their original timestamp."
+  "implementationGate": "Public HTML/JSON-LD only. No login, CAPTCHA bypass, private API or anti-bot evasion. Each automatic fetch records last success and failure; manual/observed official page prices retain their original timestamp.",
+  "publicPricePlatform": {
+    "name": "TÜBİTAK Market Fiyatı",
+    "url": "https://marketfiyati.org.tr/",
+    "role": "Şube bazlı kamuya açık fiyat karşılaştırma platformu",
+    "coverage": [
+      "Migros",
+      "CarrefourSA",
+      "A101",
+      "ŞOK",
+      "BİM",
+      "Tarım Kredi"
+    ],
+    "coverageNote": "Resmî platformun yayımladığı market listesi; kullanıcı tarafından seçilen sekiz marketten altısı burada listeleniyor. Hakmar kullanıcı tarafından hariç tutulduğu için alınmıyor. Happy Center ve Bizim Toptan platformun listesinde görünmüyor.",
+    "integrationStatus": "official_reference_link_only",
+    "integrationNote": "Platformun halka açık sayfası kaynak olarak eklendi. Belgelenmiş, kullanımına izin verilmiş veri API'si doğrulanmadan gizli/tersine mühendislik API çağrısı yapılmaz."
+  }
 }
