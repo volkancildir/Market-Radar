@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate collector syntax
+        run: node --check scripts/fetch-offers.mjs
       - name: Read public official retailer pages
         run: node scripts/fetch-offers.mjs
       - name: Commit source fetch report
