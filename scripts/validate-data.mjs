@@ -1,10 +1,15 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
+import { Script } from "node:vm";
 const json = async p => JSON.parse(await readFile(p, "utf8"));
 const registry = await json("data/source-registry.json");
 const offers = await json("data/offers.json");
 const locations = await json("data/locations.json");
 const taxonomy = await json("data/categories.json");
+const html = await readFile("index.html", "utf8");
+const inlineScript = html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+assert.ok(inlineScript, "Ana sayfa JavaScript bölümü bulunmalı.");
+new Script(inlineScript, { filename: "index.html:inline-script" });
 const allowed = new Set(["Migros","CarrefourSA","A101","ŞOK","BİM","Happy Center","Bizim Toptan","Tarım Kredi"]);
 const hosts = {"Migros":["migros.com.tr","www.migros.com.tr"],"CarrefourSA":["carrefoursa.com","www.carrefoursa.com"],"A101":["a101.com.tr","www.a101.com.tr"],"ŞOK":["sokmarket.com.tr","www.sokmarket.com.tr"],"BİM":["bim.com.tr","www.bim.com.tr"],"Happy Center":["happycenter.com.tr","www.happycenter.com.tr"],"Bizim Toptan":["bizimtoptan.com.tr","www.bizimtoptan.com.tr"],"Tarım Kredi":["tkkoop.com.tr","www.tkkoop.com.tr"]};
 assert.equal(registry.retailers.length,8,"Sekiz resmî market tanımlı olmalı.");
