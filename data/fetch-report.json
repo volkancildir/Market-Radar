@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T15:38:28.913Z",
+  "checkedAt": "2026-12-02T15:38:58.355Z",
   "sources": [
     {
       "id": "migros",
@@ -8,7 +8,7 @@
       "status": "structured_products_found",
       "httpStatus": 200,
       "productsFound": 1,
-      "added": 1,
+      "added": 0,
       "error": null,
       "note": "Resmî JSON-LD Product/Offer alanları bulundu; otomatik kayıtlar eklendi.",
       "sampleProducts": [
