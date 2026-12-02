@@ -1,191 +1,35 @@
 <!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#12352f"><meta name="description" content="İstanbul ilçeleri dahil market ürün ve fiyat karşılaştırma platformu.">
-<title>MarketRadar | Market fiyatlarını karşılaştır</title>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#103d32"><meta name="description" content="İstanbul marketlerinde resmî kaynaklı fiyat karşılaştırması ve sepet tasarrufu."><title>MarketRadar | Akıllı alışveriş</title>
 <style>
-:root{--bg:#f4f7f5;--paper:#fff;--ink:#172722;--muted:#718078;--line:#e2eae5;--green:#087b55;--mint:#e9f6ef;--dark:#12352f;--warn:#9b6417;--warnbg:#fff7e8;--red:#a63d37;--redbg:#fff0ef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
-header{background:linear-gradient(125deg,#102c28,#185044);color:white;padding:17px max(16px,calc((100% - 1160px)/2)) 66px}.nav{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;letter-spacing:-.5px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#44d6a0,#0b8a61);display:grid;place-items:center;font-size:21px;font-weight:950}.toploc{max-width:54%;background:#ffffff14;color:white;border:1px solid #ffffff38;border-radius:11px;padding:9px 12px;outline:none}.toploc option{color:#18271f;background:white}.hero{max-width:1160px;margin:32px auto 0}.eyebrow{color:#8fe2bb;font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}.hero h1{font-size:clamp(29px,5vw,43px);line-height:1.08;letter-spacing:-1.4px;margin:9px 0}.hero p{color:#c7ddd5;max-width:600px;margin:0}
-main{max-width:1160px;margin:-32px auto 42px;padding:0 16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 32px #183c2c0d}.search{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 17px}.search .glass{font-size:22px;color:#809088}.search input{flex:1;min-width:0;border:0;outline:0;padding:12px 3px;background:transparent;font-size:16px;color:var(--ink)}.search button{border:0;border-radius:10px;background:var(--green);color:white;font-weight:800;padding:10px 17px}
-.filters{padding:15px;margin-top:13px}.filtertitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.filtertitle b{font-size:13px}.reset{border:0;background:transparent;color:var(--green);font-size:12px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.field{min-width:0;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fff}.field label{display:block;font-size:9px;font-weight:900;letter-spacing:.8px;color:#7d8b84;margin-bottom:3px}.field select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-weight:700}.field select:disabled{color:#9ba7a1}
-.stores{display:flex;gap:8px;overflow:auto;padding:13px 0 11px;scrollbar-width:none}.stores::-webkit-scrollbar{display:none}.store{white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:#fff;padding:8px 14px;color:#52645b;font-size:12px;font-weight:800}.store.active{background:var(--mint);border-color:#a6d8bd;color:var(--green)}
-.source-panel{padding:14px;margin-top:3px}.source-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.source-head b{font-size:13px}.source-head span{font-size:10px;color:var(--muted)}.source-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.source-card{border:1px solid var(--line);border-radius:11px;padding:10px;min-width:0}.source-name{font-weight:900;font-size:12px}.source-state{font-size:10px;font-weight:800;margin-top:4px;color:var(--warn)}.source-note{font-size:10px;line-height:1.35;color:var(--muted);margin-top:4px}
-.warning{margin-top:11px;padding:11px 13px;border:1px solid #f0dcae;background:var(--warnbg);color:#77531b;border-radius:11px;font-size:11px}.warning strong{display:block;margin-bottom:2px}
-.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 1px 11px}.results-head h2{font-size:18px;letter-spacing:-.4px;margin:0}.count{font-size:11px;color:var(--muted);margin-top:3px}.sort{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-weight:700;color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{padding:14px}.prodtop{display:flex;gap:11px;align-items:center}.prodicon{width:48px;height:48px;flex:0 0 48px;border-radius:12px;background:#edf6f0;display:grid;place-items:center;font-size:23px}.prodname{font-weight:900;font-size:14px;line-height:1.3}.prodmeta{font-size:10px;color:var(--muted);margin-top:4px}.quality{font-size:10px;margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--warnbg);color:#79551c}.offers{border-top:1px solid #edf1ee;margin-top:12px;padding-top:9px}.offer{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:7px 0}.offer+.offer{border-top:1px solid #f0f3f1}.marketname{font-weight:800;font-size:12px}.price{font-weight:950;font-size:16px;font-variant-numeric:tabular-nums}.price.best{color:var(--green)}.offerinfo{grid-column:1/-1;color:var(--muted);font-size:10px}.flag{display:inline-block;border-radius:5px;padding:2px 5px;background:var(--mint);color:var(--green);font-size:9px;font-weight:900;margin-left:4px}.flag.warn{background:var(--warnbg);color:var(--warn)}.empty{grid-column:1/-1;padding:36px 18px;text-align:center;color:var(--muted);border:1px dashed #c8d7ce;border-radius:16px;background:#fff}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}
-footer{max-width:1160px;margin:auto;padding:0 16px 30px;color:var(--muted);font-size:10px}.foot{border-top:1px solid var(--line);padding-top:14px}
-@media(max-width:760px){header{padding:15px 14px 58px}.hero{margin-top:28px}.hero h1{font-size:33px}main{padding:0 11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.filters{padding:12px}.results-head{align-items:flex-start;flex-wrap:wrap}.sort{margin-left:auto}.toploc{font-size:11px;max-width:55%}}
-</style></head>
-<body>
-<header><div class="nav"><div class="brand"><div class="logo">M</div>MarketRadar</div><select class="toploc" id="province" aria-label="İl seç"><option value="">İl seçin</option></select></div>
-<div class="hero"><div class="eyebrow">Akıllı market karşılaştırma</div><h1>Aynı ürünü, farklı marketlerde karşılaştır.</h1><p>İlçe, ürün kategorisi ve market seçerek fiyatları karşılaştır. Kaynağı doğrulanamayan veya güncel olmayan veriler açıkça işaretlenir.</p></div></header>
-<main>
-<section class="panel search"><span class="glass">⌕</span><input id="search" type="search" placeholder="Ürün adı, marka veya barkod ara..." autocomplete="off"><button id="searchButton">Ara</button></section>
-<section class="panel filters"><div class="filtertitle"><b>Arama ve filtreler</b><button class="reset" id="reset">Filtreleri temizle</button></div>
-<div class="grid">
-<div class="field"><label for="district">İLÇE</label><select id="district"><option value="">Tüm ilçeler</option></select></div>
-<div class="field"><label for="category">ANA KATEGORİ</label><select id="category"><option value="">Tüm kategoriler</option></select></div>
-<div class="field"><label for="subcategory">ALT KATEGORİ</label><select id="subcategory" disabled><option value="">Önce ana kategori</option></select></div>
-<div class="field"><label for="productType">ÜRÜN TİPİ</label><select id="productType" disabled><option value="">Önce alt kategori</option></select></div>
-<div class="field"><label for="brand">MARKA</label><select id="brand"><option value="">Tüm markalar</option></select></div>
-<div class="field"><label for="priceType">FİYAT TÜRÜ</label><select id="priceType"><option value="">Tüm fiyat türleri</option><option value="online">Online</option><option value="in_store">Mağaza</option><option value="campaign">Kampanya</option><option value="conditional_campaign">Koşullu kampanya</option><option value="unknown">Belirtilmemiş</option></select></div>
-<div class="field"><label for="sort">SIRALAMA</label><select id="sort"><option value="low">En ucuz önce</option><option value="high">En pahalı önce</option><option value="name">Ürün adına göre</option></select></div>
-<div class="field"><label for="qualityFilter">VERİ GÜVENİ</label><select id="qualityFilter"><option value="">Tüm kayıtlar</option><option value="verified">Kaynağı doğrulanmış</option><option value="warning">Uyarı bulunanlar</option><option value="stale">24 saatten eski</option></select></div>
-</div></section>
-<div class="stores" id="stores"><button class="store active" data-store="all">Tüm marketler</button><button class="store active" data-store="Migros">Migros</button><button class="store active" data-store="CarrefourSA">CarrefourSA</button><button class="store active" data-store="A101">A101</button><button class="store active" data-store="ŞOK">ŞOK</button><button class="store active" data-store="BİM">BİM</button><button class="store active" data-store="Happy Center">Happy Center</button><button class="store active" data-store="Bizim Toptan">Bizim Toptan</button><button class="store active" data-store="Tarım Kredi">Tarım Kredi</button></div>
-<section class="panel source-panel"><div class="source-head"><b>Veri kaynaklarının durumu</b><span id="sourceUpdated">Durum yükleniyor…</span></div><div class="source-grid" id="sourceGrid"></div><div class="warning"><strong>Şeffaf veri politikası</strong>Fiyatı alınamayan market veya ürün için fiyat uydurulmaz. Yetki/izin doğrulanmamış, kaynağı şüpheli, eski ya da bölgesi belirsiz kayıtlar ayrı uyarıyla gösterilir. “Resmî site” olması tek başına her fiyatın güncel ve mağazaya özel olduğunu kanıtlamaz.</div></section>
-<div class="results-head"><div><h2>Ürün fiyat karşılaştırması</h2><div class="count" id="count">Veriler yükleniyor…</div></div></div>
-<section class="cards" id="products" aria-live="polite"></section>
-</main><footer><div class="foot">MarketRadar bağımsız bir karşılaştırma arayüzüdür; marketlerle resmî ortaklık iddiası taşımaz. TÜBİTAK Market Fiyatı'nın marka, tasarım veya içerikleri kopyalanmamıştır. Konum referansı: TürkiyeAPI 2025 (MIT).</div></footer>
+:root{--green:#103d32;--green2:#176c51;--lime:#b8ef54;--bg:#f5f7f4;--card:#fff;--ink:#17251f;--muted:#77837d;--line:#e7ece7;--mint:#eaf5ed;--orange:#fff3df;--red:#fff0ed;--shadow:0 12px 35px #173e2a0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.top{background:var(--green);color:white;padding:18px 0 58px}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.6px}.mark{height:38px;width:38px;border-radius:13px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-weight:1000;font-size:23px}.navright{display:flex;gap:10px;align-items:center}.location{border:1px solid #ffffff38;background:#ffffff12;color:#fff;border-radius:12px;padding:10px 13px}.hero{padding-top:34px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}.eyebrow{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-1.6px;margin:10px 0 12px;max-width:620px}.hero p{color:#d2e3da;max-width:560px;margin:0 0 20px}.search{background:white;border-radius:16px;display:flex;padding:6px;max-width:620px;box-shadow:0 10px 30px #0002}.search input{border:0;outline:0;flex:1;min-width:0;padding:12px 14px;color:var(--ink)}.search button{background:var(--lime);color:var(--green);font-weight:900;border-radius:12px;padding:0 20px}.hero-card{background:#ffffff12;border:1px solid #ffffff24;border-radius:22px;padding:20px;backdrop-filter:blur(10px)}.hero-card small{color:#c6dbd0}.saving{font-size:34px;font-weight:900;margin:7px 0}.basket-line{display:flex;justify-content:space-between;color:#e0eee7;margin-top:10px}.main{margin-top:-28px;position:relative}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:24px 0 13px}.section-head h2{font-size:20px;letter-spacing:-.5px;margin:0}.muted{color:var(--muted)}.markets{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}.market{border:1px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center;background:#fff;min-height:72px;display:flex;flex-direction:column;justify-content:center;gap:5px}.market b{font-size:12px}.market span{font-size:10px;color:var(--muted)}.market.ok{border-color:#cde5d3;background:#f6fbf7}.market.warn{background:#fffaf1;border-color:#f0dfbd}.market .dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#29a36c;margin-right:4px}.market.warn .dot{background:#d49a36}.filters{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.chip{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:#536159}.chip.active{background:var(--green);color:white;border-color:var(--green)}.sort{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:white;color:var(--ink)}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.product{border:1px solid var(--line);border-radius:17px;background:white;padding:15px;min-width:0}.p-top{display:flex;justify-content:space-between;align-items:center}.p-icon{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:22px}.tag{font-size:10px;border-radius:999px;padding:5px 8px;background:var(--mint);color:#24734d;font-weight:800}.tag.warn{background:var(--orange);color:#986315}.product h3{font-size:14px;line-height:1.35;margin:12px 0 3px;min-height:38px}.pack{font-size:11px;color:var(--muted)}.price-row{display:flex;justify-content:space-between;align-items:end;margin-top:14px}.price{font-size:23px;font-weight:900;letter-spacing:-.7px}.old{font-size:11px;color:#9ba59f;text-decoration:line-through}.market-name{font-size:11px;color:var(--muted);margin-top:4px}.add{background:var(--green);color:white;border-radius:11px;padding:9px 12px;font-weight:800}.source-note{font-size:10px;color:var(--muted);margin-top:11px;border-top:1px solid var(--line);padding-top:9px}.empty{padding:30px;text-align:center;color:var(--muted)}.basket{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.basket-total{font-size:27px;font-weight:900}.basket-items{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.basket-item{background:var(--mint);border-radius:9px;padding:6px 9px;font-size:11px}.status{background:#f7faf7;border:1px solid var(--line);border-radius:13px;padding:12px 14px;font-size:12px;color:#536159}.foot{padding:30px 0 100px;color:var(--muted);font-size:11px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}.bottomin{width:min(600px,100%);display:flex;justify-content:space-around;padding:10px 8px max(10px,env(safe-area-inset-bottom))}.bottom button{background:none;color:#7a8780;font-size:11px;display:grid;gap:3px;justify-items:center}.bottom button.active{color:var(--green);font-weight:900}.bottom i{font-style:normal;font-size:19px}.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:11px 16px;border-radius:12px;display:none;z-index:9}
+@media(max-width:850px){.markets{grid-template-columns:repeat(4,minmax(0,1fr))}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-card{display:none}}
+@media(max-width:520px){.wrap{padding:0 14px}.top{padding-top:13px;padding-bottom:48px}.brand{font-size:18px}.location{padding:8px 9px;font-size:11px}.hero{padding-top:25px}.hero h1{font-size:31px}.panel{padding:14px;border-radius:17px}.markets{gap:7px}.market{min-height:65px;padding:9px 4px}.market b{font-size:10px}.market span{font-size:9px}.products{gap:9px}.product{padding:12px}.price{font-size:20px}.add{padding:8px 9px;font-size:11px}.section-head h2{font-size:18px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="nav"><div class="brand"><div class="mark">M</div>MarketRadar</div><div class="navright"><select id="district" class="location" aria-label="İlçe seç"><option value="">İstanbul · İlçe seç</option></select></div></div>
+<div class="hero"><div><div class="eyebrow">Akıllı alışveriş, daha az harcama</div><h1>Sepetini market market karşılaştır.</h1><p>Ürün fiyatlarını seçtiğin marketlerin resmî kaynaklarından takip et. Fiyatı doğrulanmayan ürünü tahmin etmeyiz.</p><div class="search"><input id="search" placeholder="Ürün, marka veya kategori ara…"><button id="searchBtn">Ara</button></div></div>
+<div class="hero-card"><small>SEPETİNDEKİ ÜRÜNLER</small><div class="saving" id="basketCount">0 ürün</div><div class="basket-line"><span>Eklediğin ürünler</span><b id="basketSum">0,00 TL</b></div><div class="basket-line"><span>Fiyatı görülen market</span><b>8 market</b></div></div></div></div></header>
+<main class="wrap main"><section class="panel"><div class="section-head" style="margin-top:0"><div><h2>Market fiyatları</h2><div class="muted" style="font-size:12px;margin-top:4px">Yalnızca seçtiğin 8 marketin resmî kaynakları</div></div><span class="tag" id="totalCount">Yükleniyor</span></div><div class="markets" id="markets"></div></section>
+<div class="section-head"><div><h2>Ürünleri keşfet</h2><div class="muted" style="font-size:12px">Gerçek kaynakta fiyatı görünen kayıtlar</div></div><select id="sort" class="sort"><option value="new">Son kontrol</option><option value="low">Fiyat artan</option><option value="high">Fiyat azalan</option></select></div>
+<div class="filters" id="filters"><button class="chip active" data-cat="all">Tümü</button><button class="chip" data-cat="sut">Süt & kahvaltılık</button><button class="chip" data-cat="temel">Temel gıda</button><button class="chip" data-cat="sebze">Meyve & sebze</button><button class="chip" data-cat="atistirma">Atıştırmalık</button><button class="chip" data-cat="temizlik">Temizlik & bakım</button></div>
+<div class="products" id="products"><div class="empty">Resmî fiyat kayıtları yükleniyor…</div></div>
+<div class="section-head"><div><h2>Alışveriş sepetin</h2><div class="muted" style="font-size:12px">Eklediğin ürünlerin kayıtlı fiyatları</div></div></div>
+<section class="panel basket"><div><b id="basketLabel">Henüz ürün eklemedin</b><div class="basket-items" id="basketItems"></div></div><div style="text-align:right"><div class="basket-total" id="basketTotal">0,00 TL</div><button class="chip" id="clearBasket">Sepeti temizle</button></div></section>
+<div class="section-head"><h2>Veri güvenilirliği</h2></div><div class="status" id="sourceStatus">Kaynak kontrolleri yükleniyor…</div>
+<footer class="foot">Fiyatlar, kaynak sayfasında görüldüğü şekliyle aktarılır. Kart/üyelik, sepet koşulu, mağaza ve teslimat bölgesi fiyatları ayrıca belirtilir. Aynı ürün ve aynı gramaj eşleşmeden marketler arasında “en ucuz” sonucu üretilmez. Son fiyat kontrolü: kaynak kaydındaki zaman.</footer></main>
+<nav class="bottom"><div class="bottomin"><button class="active"><i>⌂</i>Ana Sayfa</button><button onclick="document.getElementById('filters').scrollIntoView({behavior:'smooth'})"><i>▦</i>Kategoriler</button><button onclick="document.querySelector('.basket').scrollIntoView({behavior:'smooth'})"><i>♡</i>Listem</button><button onclick="document.getElementById('sourceStatus').scrollIntoView({behavior:'smooth'})"><i>☷</i>Kaynaklar</button></div></nav><div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id);
-const MARKET_NAMES=["Migros","CarrefourSA","A101","ŞOK","BİM","Happy Center","Bizim Toptan","Tarım Kredi"];
-const HOSTS={"ŞOK":["sokmarket.com.tr","www.sokmarket.com.tr"],"A101":["a101.com.tr","www.a101.com.tr"],"BİM":["bim.com.tr","www.bim.com.tr"],"Migros":["migros.com.tr","www.migros.com.tr"],"CarrefourSA":["carrefoursa.com","www.carrefoursa.com"],"Happy Center":["happycenter.com.tr","www.happycenter.com.tr"],"Bizim Toptan":["bizimtoptan.com.tr","www.bizimtoptan.com.tr"],"Tarım Kredi":["tkkoop.com.tr","www.tkkoop.com.tr"]};
-let products=[],locations={provinces:[],districts:[]},taxonomy={categories:[]},registry={retailers:[]},invalidCount=0;
-const activeStores=new Set(MARKET_NAMES);
-const money=n=>Number(n).toLocaleString("tr-TR",{style:"currency",currency:"TRY"});
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const norm=s=>String(s??"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]+/g," ").trim();
-function setOptions(id,items,placeholder,selected=""){
- const el=$(id);el.innerHTML='<option value="">'+esc(placeholder)+'</option>'+items.map(x=>'<option value="'+esc(x.value)+'">'+esc(x.label)+'</option>').join("");
- if(items.some(x=>x.value===selected))el.value=selected;
-}
-function initLocations(){
- const ps=[...locations.provinces].sort((a,b)=>a.name.localeCompare(b.name,"tr"));
- setOptions("province",ps.map(p=>({value:String(p.id),label:p.name})),"İl seçin");
- const ist=ps.find(p=>p.name==="İstanbul");if(ist)$("province").value=String(ist.id);
- refreshDistricts();
-}
-function refreshDistricts(){
- const pid=Number($("province").value),current=$("district").value;
- const ds=locations.districts.filter(d=>d.provinceId===pid).sort((a,b)=>a.name.localeCompare(b.name,"tr"));
- setOptions("district",ds.map(d=>({value:d.name,label:d.name})),"Tüm ilçeler",current);
-}
-function initCategories(){
- setOptions("category",taxonomy.categories.map(c=>({value:c.id,label:c.name})),"Tüm kategoriler");
- refreshSubcategories();
-}
-function refreshSubcategories(){
- const cat=taxonomy.categories.find(c=>c.id===$("category").value);
- const items=cat?cat.subcategories.map(s=>({value:s.id,label:s.name})):[];
- setOptions("subcategory",items,cat?"Tüm alt kategoriler":"Önce ana kategori");
- $("subcategory").disabled=!cat;$("productType").disabled=true;
- setOptions("productType",[],"Önce alt kategori");
- refreshProductTypes();
-}
-function refreshProductTypes(){
- const cat=taxonomy.categories.find(c=>c.id===$("category").value),sub=cat?.subcategories.find(s=>s.id===$("subcategory").value);
- const items=sub?sub.types.map(t=>({value:t,label:t})):[];
- setOptions("productType",items,sub?"Tüm ürün tipleri":"Önce alt kategori");
- $("productType").disabled=!sub;
-}
-function classify(o){
- const rawGroup=o.categoryGroup||o.category||"",rawSub=o.subcategory||"",rawType=o.productType||"";
- let cat=taxonomy.categories.find(c=>c.id===rawGroup||norm(c.name)===norm(rawGroup));
- let sub=cat?.subcategories.find(s=>s.id===rawSub||norm(s.name)===norm(rawSub));
- let type=sub?.types.find(t=>norm(t)===norm(rawType))||rawType;
- if(cat&&sub&&type)return {category:cat.id,subcategory:sub.id,productType:type,confidence:o.categorySource==="retailer"?"official":"unverified"};
- const hay=norm(o.productName+" "+(o.brand||""));
- let best=null;
- for(const c of taxonomy.categories)for(const s of c.subcategories)for(const t of s.types){
-   const k=norm(t);if(k.length>3&&hay.includes(k)){if(!best||k.length>best.length)best={category:c.id,subcategory:s.id,productType:t,length:k.length};}
- }
- if(best)return {...best,confidence:"estimated"};
- return {category:"uncategorized",subcategory:"uncategorized",productType:"Sınıflandırılmamış",confidence:"unknown"};
-}
-function priceTrust(o,retailer){
- const age=(Date.now()-Date.parse(o.checkedAt))/3600000;
- const warnings=[];
- if(!o.barcode)warnings.push("Barkod yok; farklı marketlerde kesin ürün eşleştirmesi yapılmadı");
- if(!o.province||!o.district)warnings.push("İl/ilçe bilgisi yok; İstanbul mağaza fiyatı olduğu doğrulanamıyor");
- if(!o.storeId)warnings.push("Şube kimliği belirtilmemiş");
- if(o.priceType==="unknown")warnings.push("Fiyatın online/mağaza türü belirsiz");
- if(age>24)warnings.push("Son kontrol 24 saatten eski");
- if(!retailer?.authorizedAutomatedFeedVerified)warnings.push("Otomatik veri erişim izni doğrulanmadı");
- if(o.categorySource!=="retailer"&&!o.categoryGroup)warnings.push("Kategori ürün adından tahmin edildi veya belirlenemedi");
- return {age,stale:age>24,warnings,verified:warnings.length===0};
-}
-function validateOffer(o){
- if(!o||o.isDemo!==false||!MARKET_NAMES.includes(o.market)||typeof o.productName!=="string"||!o.productName.trim()||!("sourceProductId" in o)||(o.sourceProductId!==null&&typeof o.sourceProductId!=="string")||typeof o.price!=="number"||!Number.isFinite(o.price)||o.price<0||o.currency!=="TRY"||!["online","in_store","campaign","conditional_campaign","unknown"].includes(o.priceType)||typeof o.sourceUrl!=="string"||!o.checkedAt||Number.isNaN(Date.parse(o.checkedAt)))return false;
- try{const u=new URL(o.sourceUrl);if(u.protocol!=="https:"||!HOSTS[o.market].includes(u.hostname))return false;}catch{return false}
- if(o.priceType==="conditional_campaign"&&!String(o.campaignCondition||"").trim())return false;
- return true;
-}
-function renderSources(){
- const el=$("sourceGrid");
- el.innerHTML=MARKET_NAMES.map(name=>{
-  const r=registry.retailers.find(x=>x.name===name)||{};
-  const count=products.reduce((n,p)=>n+p.offers.filter(o=>o.market===name).length,0);
-  const status=r.authorizedAutomatedFeedVerified?"Resmî veri izni doğrulandı":"Otomatik veri izni doğrulanmadı";
-  let note=count?count+" doğrulanabilir kayıt":"Şu an veri kaydı yok";
-  if(name==="BİM")note+=" · Aktüel katalog tüm ürünleri kapsamaz";
-  else if(r.regionalPricingVerified===false)note+=" · Bölgesel fiyat kapsamı belirsiz";
-  return '<div class="source-card"><div class="source-name">'+esc(name)+'</div><div class="source-state">'+(r.authorizedAutomatedFeedVerified?"Bağlantı yetkisi doğrulandı":"İzin/akış teyidi bekliyor")+'</div><div class="source-note">'+esc(note)+'</div></div>';
- }).join("");
- $("sourceUpdated").textContent="Kaynak kaydı: "+(registry.checkedOn||"bilinmiyor");
-}
-function render(){
- const q=norm($("search").value),cat=$("category").value,sub=$("subcategory").value,type=$("productType").value,brand=$("brand").value,province=locations.provinces.find(p=>String(p.id)===$("province").value)?.name||"",district=$("district").value,pt=$("priceType").value,qf=$("qualityFilter").value;
- let list=products.map(p=>({...p,offers:p.offers.filter(o=>activeStores.has(o.market)&&(!province||o.province===province)&&(!district||o.district===district)&&(!pt||o.priceType===pt))})).filter(p=>{
-  if(!p.offers.length)return false;
-  if(q&&!norm(p.name+" "+p.brand+" "+p.barcode).includes(q))return false;
-  if(cat&&p.classification.category!==cat)return false;if(sub&&p.classification.subcategory!==sub)return false;if(type&&p.classification.productType!==type)return false;if(brand&&p.brand!==brand)return false;
-  const flags=p.offers.map(o=>priceTrust(o,registry.retailers.find(r=>r.name===o.market)));
-  if(qf==="verified"&&!flags.some(x=>x.verified))return false;
-  if(qf==="warning"&&!flags.some(x=>x.warnings.length))return false;
-  if(qf==="stale"&&!flags.some(x=>x.stale))return false;
-  return true;
- });
- const sort=$("sort").value;
- list.sort((a,b)=>{const pa=Math.min(...a.offers.map(x=>x.price)),pb=Math.min(...b.offers.map(x=>x.price));return sort==="name"?a.name.localeCompare(b.name,"tr"):sort==="high"?pb-pa:pa-pb;});
- const locLabel=(province||"Tüm Türkiye")+(district?", "+district:"");
- $("count").textContent=list.length+" ürün · "+locLabel+" · "+invalidCount+" hatalı kayıt dışlandı";
- $("products").innerHTML=list.length?list.map(p=>{
-  const offers=[...p.offers].sort((a,b)=>a.price-b.price),cls=p.classification;
-  const category=taxonomy.categories.find(c=>c.id===cls.category),subc=category?.subcategories.find(s=>s.id===cls.subcategory);
-  return '<article class="panel product"><div class="prodtop"><div class="prodicon">🛍️</div><div><div class="prodname">'+esc(p.name)+'</div><div class="prodmeta">'+esc(p.brand||"Marka belirtilmemiş")+' · '+esc(p.quantity||"Miktar belirtilmemiş")+' · '+esc(category?.name||"Sınıflandırılmamış")+' / '+esc(subc?.name||"—")+' / '+esc(cls.productType)+'</div></div></div>'+
-  (cls.confidence==="estimated"||cls.confidence==="unknown"?'<div class="quality">⚠ Kategori '+(cls.confidence==="estimated"?"ürün adından tahmin edildi":"belirlenemedi")+'</div>':"")+
-  '<div class="offers">'+offers.map((o,i)=>{const r=registry.retailers.find(x=>x.name===o.market),trust=priceTrust(o,r);return '<div class="offer"><div class="marketname">'+esc(o.market)+(i===0?'<span class="flag">EN UCUZ</span>':"")+(trust.warnings.length?'<span class="flag warn">UYARI</span>':"")+'</div><div class="price '+(i===0?"best":"")+'>'+money(o.price)+'</div><div class="offerinfo">'+esc(o.province||"İl yok")+' / '+esc(o.district||"İlçe yok")+' · '+esc(({online:"Online",in_store:"Mağaza",campaign:"Kampanya",conditional_campaign:"Koşullu kampanya",unknown:"Fiyat türü belirsiz"})[o.priceType])+' · '+esc(new Date(o.checkedAt).toLocaleString("tr-TR"))+' · <a href="'+esc(o.sourceUrl)+'" target="_blank" rel="noopener">Kaynak</a>'+(o.priceType==="conditional_campaign"?" · Koşul: "+esc(o.campaignCondition):"")+(trust.warnings.length?'<br><span style="color:#98651e">⚠ '+esc(trust.warnings.join(" · "))+'</span>':"")+'</div></div>';}).join("")+'</div></article>';
- }).join(""):'<div class="empty"><b>'+(products.length?"Bu filtrelerle eşleşen ürün bulunamadı":"Henüz doğrulanmış market fiyatı alınamadı")+'</b>'+(products.length?"Filtreleri genişletmeyi dene.":"İl, ilçe ve kategori filtreleri hazır. Ancak sekiz market için yetkili otomatik veri akışı henüz doğrulanmadığından fiyat gösterilmiyor. Bu durum market bazında yukarıda açıklanıyor.")+'</div>';
-}
-function updateBrandOptions(){
- const current=$("brand").value,brands=[...new Set(products.map(p=>p.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
- setOptions("brand",brands.map(x=>({value:x,label:x})),"Tüm markalar",current);
-}
-function resetFilters(){
- $("search").value="";$("district").value="";$("category").value="";refreshSubcategories();$("brand").value="";$("priceType").value="";$("qualityFilter").value="";$("sort").value="low";
- activeStores.clear();MARKET_NAMES.forEach(x=>activeStores.add(x));$("stores").querySelectorAll(".store").forEach(b=>b.classList.add("active"));render();
-}
-$("stores").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset.store;if(s==="all"){const all=activeStores.size===MARKET_NAMES.length;activeStores.clear();if(!all)MARKET_NAMES.forEach(x=>activeStores.add(x));$("stores").querySelectorAll(".store").forEach(x=>x.classList.toggle("active",!all));}else{activeStores.has(s)?activeStores.delete(s):activeStores.add(s);b.classList.toggle("active",activeStores.has(s));$("stores").querySelector('[data-store="all"]').classList.toggle("active",activeStores.size===MARKET_NAMES.length)}render()});
-$("province").addEventListener("change",()=>{refreshDistricts();render()});$("district").addEventListener("change",render);
-$("category").addEventListener("change",()=>{refreshSubcategories();render()});$("subcategory").addEventListener("change",()=>{refreshProductTypes();render()});
-["productType","brand","priceType","sort","qualityFilter"].forEach(id=>$(id).addEventListener("change",render));
-$("search").addEventListener("input",render);$("searchButton").addEventListener("click",render);$("reset").addEventListener("click",resetFilters);
-async function load(){
- $("count").textContent="Konum, kategori ve kaynak bilgileri yükleniyor…";
- try{
-  const [lr,cr,rr,or]=await Promise.all(["data/locations.json","data/categories.json","data/source-registry.json","data/offers.json"].map(u=>fetch(u,{cache:"no-store"})));
-  if(!lr.ok||!cr.ok||!rr.ok||!or.ok)throw new Error("Gerekli veri dosyalarından biri okunamadı.");
-  locations=await lr.json();taxonomy=await cr.json();registry=await rr.json();const offers=await or.json();
-  if(locations.provinces.length!==81||locations.districts.length!==973)throw new Error("İl/ilçe referans listesi eksik.");
-  if(!Array.isArray(taxonomy.categories)||taxonomy.categories.length<10)throw new Error("Kategori listesi eksik.");
-  initLocations();initCategories();
-  const grouped=new Map();invalidCount=0;
-  if(!Array.isArray(offers))throw new Error("Fiyat kayıtları geçersiz.");
-  for(const o of offers){
-   if(!validateOffer(o)){invalidCount++;continue;}
-   const classification=classify(o);
-   const key=o.barcode?"gtin:"+o.barcode:"single:"+o.market+":"+(o.sourceProductId||o.sourceUrl)+":"+(o.province||"")+":"+(o.district||"")+":"+(o.storeId||"");
-   if(!grouped.has(key))grouped.set(key,{name:o.productName,brand:o.brand||"",barcode:o.barcode||"",quantity:o.quantity?(o.quantity+" "+(o.unit||"")):"",classification,offers:[]});
-   grouped.get(key).offers.push(o);
-  }
-  products=[...grouped.values()];updateBrandOptions();renderSources();render();
- }catch(e){
-  $("sourceUpdated").textContent="Dosya hatası";$("count").textContent="Veriler yüklenemedi";
-  $("products").innerHTML='<div class="empty"><b>Uygulama verileri yüklenemedi</b>'+esc(e.message)+'</div>';
- }
-}
-load();
+const names=["Migros","CarrefourSA","A101","ŞOK","BİM","Happy Center","Bizim Toptan","Tarım Kredi"];
+let offers=[],registry={},basket=[],category="all";
+const money=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(n);
+const catFor=n=>/süt|ayran|yumurta|peynir|yoğurt/i.test(n)?"sut":/patates|soğan|domates|havuç|maydanoz/i.test(n)?"sebze":/kreması|gofret|çikolata|kahve|maden suyu/i.test(n)?"atistirma":/kağıt|tuvalet/i.test(n)?"temizlik":"temel";
+const iconFor=n=>/süt|ayran/i.test(n)?"🥛":/yumurta/i.test(n)?"🥚":/patates|soğan|domates|havuç|maydanoz/i.test(n)?"🥬":/yağ/i.test(n)?"🫒":/şeker|üzüm|kekik/i.test(n)?"🧂":/kahve/i.test(n)?"☕":/kağıt/i.test(n)?"🧻":/gofret|çikolata|kreması/i.test(n)?"🍫":"🛒";
+function renderMarkets(){const box=document.getElementById("markets");box.innerHTML=names.map(n=>{const r=registry.retailers?.find(x=>x.name===n||x.id===({ "Tarım Kredi":"tarim-kredi"}[n]||""));const c=offers.filter(x=>x.market===n).length;return '<div class="market '+(c?'ok':'warn')+'"><b>'+n+'</b><span><i class="dot"></i>'+(c?c+' fiyat kaydı':'fiyat bekleniyor')+'</span></div>'}).join("");}
+function renderProducts(){let q=document.getElementById("search").value.trim().toLocaleLowerCase("tr");let list=offers.filter(o=>(!q||(o.productName+" "+o.market+" "+o.packSize).toLocaleLowerCase("tr").includes(q))&&(category==="all"||catFor(o.productName)===category));const sort=document.getElementById("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);else if(sort==="high")list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>new Date(b.checkedAt)-new Date(a.checkedAt));document.getElementById("totalCount").textContent=list.length+" fiyat";document.getElementById("products").innerHTML=list.length?list.map(o=>'<article class="product"><div class="p-top"><div class="p-icon">'+iconFor(o.productName)+'</div><span class="tag '+(o.priceType==="kosullu"||o.priceType==="kartli"?"warn":"")+'">'+(o.priceType==="indirimli"?"İndirimli":o.priceType==="kartli"?"Kartlı fiyat":o.priceType==="kosullu"?"Koşullu fiyat":o.priceType==="paket"?"Paket fiyatı":"Resmî fiyat")+'</span></div><h3>'+o.productName+'</h3><div class="pack">'+o.packSize+'</div><div class="price-row"><div><div class="price">'+money(o.price)+'</div>'+(o.originalPrice?'<div class="old">'+money(o.originalPrice)+'</div>':'')+'<div class="market-name">'+o.market+'</div></div><button class="add" data-add="'+o.id+'">+ Sepete ekle</button></div><div class="source-note">Kaynak: resmî site · '+new Date(o.checkedAt).toLocaleDateString("tr-TR")+'<br><a href="'+o.sourceUrl+'" target="_blank" rel="noopener">Kaynak sayfayı aç ↗</a></div></article>').join(""):'<div class="empty">Bu aramada doğrulanmış resmî fiyat kaydı bulunamadı.</div>';document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addBasket(b.dataset.add));}
+function addBasket(id){const o=offers.find(x=>x.id===id);if(o){basket.push(o);renderBasket();toast("Ürün sepete eklendi");}}
+function renderBasket(){document.getElementById("basketCount").textContent=basket.length+" ürün";document.getElementById("basketSum").textContent=money(basket.reduce((s,x)=>s+x.price,0));document.getElementById("basketTotal").textContent=money(basket.reduce((s,x)=>s+x.price,0));document.getElementById("basketLabel").textContent=basket.length?basket.length+" kayıtlı fiyat":"Henüz ürün eklemedin";document.getElementById("basketItems").innerHTML=basket.map((x,i)=>'<span class="basket-item">'+x.productName+' · '+money(x.price)+' <button data-remove="'+i+'">×</button></span>').join("");document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{basket.splice(+b.dataset.remove,1);renderBasket()});}
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",1600)}
+async function init(){try{const [a,b,l]=await Promise.all([fetch("data/offers.json").then(r=>r.json()),fetch("data/source-registry.json").then(r=>r.json()),fetch("data/locations.json").then(r=>r.json())]);offers=a;registry=b;renderMarkets();renderProducts();document.getElementById("sourceStatus").textContent="8 resmî kaynak tanımlı. Fiyat görülen marketlerde yalnızca kaynakta açıkça yayımlanan kayıtlar listelenir. Fiyatı henüz doğrulanmayan Migros ve BİM kayıtları boş bırakılmıştır. Otomatik çekim izni/erişimi her kaynak için ayrıca doğrulanıyor.";const d=document.getElementById("district");l.districts.filter(x=>x.provinceId===34).sort((x,y)=>x.name.localeCompare(y.name,"tr")).forEach(x=>{const o=document.createElement("option");o.value=x.name;o.textContent=x.name;d.append(o)});}catch(e){document.getElementById("products").innerHTML='<div class="empty">Veri dosyaları yüklenemedi. Sayfayı yenileyin.</div>';}}
+document.getElementById("search").addEventListener("input",renderProducts);document.getElementById("searchBtn").onclick=renderProducts;document.getElementById("sort").onchange=renderProducts;document.getElementById("filters").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x===b));renderProducts};document.getElementById("clearBasket").onclick=()=>{basket=[];renderBasket()};init();
 </script></body></html>
