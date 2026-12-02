@@ -1,0 +1,54 @@
+# MarketRadar veri altyapısı
+
+## Amaç
+ŞOK, A101, BİM, Migros ve CarrefourSA ürünlerini; ürün kimliği, bölge, fiyat türü ve gözlem zamanı korunarak karşılaştırmak.
+
+## Önemli veri kuralları
+- Örnek/demo fiyatları gerçek fiyat olarak sunulmaz.
+- Ürün eşleştirmesinde önce barkod (GTIN/EAN), sonra marka + ürün adı + net miktar + varyant kullanılır.
+- Farklı gramaj, aroma, yağ oranı veya paket adedi olan ürünler aynı ürün sayılmaz.
+- Kampanya fiyatı ve normal fiyat ayrı saklanır; koşullu kampanyanın koşulu da kaydedilir.
+- Bölgesel fiyatlar il/ilçe/mahalle veya hizmet veren mağaza düzeyinde tutulur.
+- Her fiyatın kaynağı, son görülme zamanı ve mümkünse kaynak ürün bağlantısı bulunur.
+- Kaynakta bulunmayan alanlar tahmin edilmez; null bırakılır.
+
+## İlk kaynak incelemesi (2 Aralık 2026)
+| Market | Kamuya açık kaynakta görülen durum | Bölge notu |
+|---|---|---|
+| ŞOK | Cepte ŞOK sitesinde ürün listeleri, miktar ve fiyatlar görüntülenebiliyor. | Bölgesel fiyat/stok kapsamı ayrıca doğrulanmalı. |
+| A101 | A101 Kapıda ürün ve kategori sayfaları mevcut. | Stokların bölgeye göre değişebildiği belirtiliyor. |
+| BİM | Resmî aktüel ürün kataloglarında ürün, miktar ve kampanya fiyatı var. | Bu katalog tüm mağazalardaki tüm ürünlerin tam listesi değildir. |
+| Migros | Sanal Market ürün arama ve fiyatları mevcut. | Teslimat bölgesi seçimi ilgili mağazanın stoklarına bağlanıyor. |
+| CarrefourSA | Ürün portföyü ve sipariş fiyatları çevrimiçi görüntülenebiliyor. | Semt seçimi portföy/fiyatı değiştiriyor; internet fiyatı mağaza fiyatından farklı olabilir. |
+
+Resmî başlangıç sayfaları:
+- ŞOK: https://www.sokmarket.com.tr/
+- A101 Kapıda: https://www.a101.com.tr/kapida
+- BİM aktüel: https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx
+- Migros: https://www.migros.com.tr/
+- CarrefourSA: https://www.carrefoursa.com/
+
+## Entegrasyon yaklaşımı
+Her market için ayrı bir adapter yazılacak. Adapter yalnızca resmî/izinli ve erişilebilir kaynaklardan veri alacak; giriş, CAPTCHA veya erişim kısıtlarını aşmaya çalışmayacak. Resmî API/iş ortaklığı akışı bulunmayan kaynaklarda otomatik toplama başlatılmadan önce kullanım koşulları ve izin durumu kontrol edilecek.
+
+Önerilen işlem hattı:
+1. Kaynak kataloğu / izinli API'den ham ürünleri al.
+2. Kaynak kayıtlarını standart ürün şemasına dönüştür.
+3. GTIN ile eşleştir; GTIN yoksa kontrollü isim/marka/miktar eşleştirmesi yap.
+4. Bölge ve fiyat türü bilgilerini koru.
+5. Fiyat gözlemini zaman damgasıyla kaydet.
+6. Saatlik görevde yalnızca başarıyla alınan kayıtları güncelle; hata halinde eski fiyatı yeni fiyatmış gibi gösterme.
+7. Arayüzde kaynak, bölge ve son kontrol zamanını göster.
+
+## Önerilen depolama
+- products: ortak ürün kimliği, marka, ad, miktar, barkod, kategori
+- offers: market, kaynak ürün kimliği, ürün kimliği, fiyat, eski fiyat, kampanya koşulu, fiyat türü
+- locations: il, ilçe, mahalle, mağaza/hizmet alanı kimliği
+- price_observations: teklif, fiyat, stok, kaynak zamanı, kontrol zamanı
+- ingestion_runs: market, başlangıç/bitiş, durum, ürün sayısı, hata özeti
+
+## Güncelleme ve güvenilirlik
+Hedef güncelleme sıklığı saatte birdir; ancak her marketin erişim ve yayınlama koşulları buna izin vermeyebilir. Başarısız güncellemede son başarılı gözlem korunur ve arayüzde eski olduğu açıkça belirtilir. Fiyat geçmişi silinmez.
+
+## Şu anki uygulama durumu
+GitHub Pages sürümü yalnızca arayüz önizlemesidir ve içindeki fiyatlar temsili demo veridir. Bu belge canlı veri entegrasyonunun tasarımını tanımlar; henüz beş market için çalışan veri toplayıcı bulunduğu anlamına gelmez.
