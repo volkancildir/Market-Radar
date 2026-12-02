@@ -1,0 +1,51 @@
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+
+const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
+const registry = await readJson("data/source-registry.json");
+const offers = await readJson("data/offers.json");
+
+const allowedMarkets = new Set(["ŞOK", "A101", "BİM", "Migros", "CarrefourSA"]);
+const officialHosts = {
+  "ŞOK": ["sokmarket.com.tr", "www.sokmarket.com.tr"],
+  "A101": ["a101.com.tr", "www.a101.com.tr"],
+  "BİM": ["bim.com.tr", "www.bim.com.tr"],
+  "Migros": ["migros.com.tr", "www.migros.com.tr"],
+  "CarrefourSA": ["carrefoursa.com", "www.carrefoursa.com"]
+};
+
+assert.equal(registry.retailers.length, 5, "Kaynak kaydında beş market bulunmalı.");
+assert.ok(Array.isArray(offers), "data/offers.json bir dizi olmalı.");
+
+for (const market of allowedMarkets) {
+  const entry = registry.retailers.find((item) => item.name === market);
+  assert.ok(entry, `Kaynak kaydı eksik: ${market}`);
+  assert.ok(entry.officialUrl, `Resmî adres eksik: ${market}`);
+}
+
+const seen = new Set();
+for (const [index, offer] of offers.entries()) {
+  const at = `offers[${index}]`;
+  assert.ok(allowedMarkets.has(offer.market), `${at}: bilinmeyen market`);
+  assert.equal(offer.isDemo, false, `${at}: demo kayıt yayımlanamaz`);
+  assert.equal(offer.currency, "TRY", `${at}: para birimi TRY olmalı`);
+  assert.equal(typeof offer.productName, "string");
+  assert.ok(offer.productName.trim(), `${at}: ürün adı boş`);
+  assert.equal(typeof offer.price, "number");
+  assert.ok(Number.isFinite(offer.price) && offer.price >= 0, `${at}: fiyat geçersiz`);
+  assert.ok(["online", "in_store", "campaign", "conditional_campaign", "unknown"].includes(offer.priceType), `${at}: fiyat türü geçersiz`);
+  assert.ok(typeof offer.checkedAt === "string" && !Number.isNaN(Date.parse(offer.checkedAt)), `${at}: kontrol zamanı geçersiz`);
+  assert.ok(typeof offer.sourceUrl === "string", `${at}: kaynak URL zorunlu`);
+  const url = new URL(offer.sourceUrl);
+  assert.equal(url.protocol, "https:", `${at}: kaynak HTTPS olmalı`);
+  assert.ok(officialHosts[offer.market].includes(url.hostname), `${at}: kaynak marketin resmî alan adı değil`);
+  if (offer.barcode) assert.match(offer.barcode, /^[0-9]{8,14}$/, `${at}: barkod biçimi geçersiz`);
+  if (offer.priceType === "conditional_campaign") {
+    assert.ok(offer.campaignCondition?.trim(), `${at}: koşullu kampanyanın şartı yazılmalı`);
+  }
+  const identity = [offer.market, offer.sourceProductId ?? "", offer.barcode ?? "", offer.province ?? "", offer.district ?? "", offer.storeId ?? ""].join("|");
+  assert.ok(!seen.has(identity), `${at}: aynı mağaza/ürün/bölge kaydı tekrarlanmış`);
+  seen.add(identity);
+}
+
+console.log(`Veri kontrolü başarılı: ${offers.length} doğrulanmış teklif.`);
