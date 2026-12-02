@@ -18,6 +18,9 @@ assert.ok(Array.isArray(offers),"Teklif listesi dizi olmalı.");
 assert.equal(locations.provinces.length,81,"81 il bulunmalı.");
 assert.ok(locations.districts.some(x=>x.provinceId===34&&x.name==="Kadıköy"),"İstanbul ilçe verisi eksik.");
 assert.ok(taxonomy.categories.length>=10,"Kategori ağacı eksik.");
+assert.ok(html.includes("function renderFilters()") && html.includes("data/categories.json"),"Arayüz tüm kategori ağacını yüklemeli.");
+assert.ok(html.includes("marketfiyati.org.tr"),"TÜBİTAK Market Fiyatı resmî referansı arayüzde bulunmalı.");
+assert.ok(registry.publicPricePlatform?.url==="https://marketfiyati.org.tr/","TÜBİTAK resmî kaynak kaydı eksik.");
 for(const r of registry.retailers){assert.ok(allowed.has(r.name));assert.ok(r.officialUrl.startsWith("https://"));}
 const seen=new Set();
 for(const [i,o] of offers.entries()){
@@ -35,4 +38,7 @@ for(const [i,o] of offers.entries()){
  const k=[o.market,o.productName,o.packSize||"",o.price,o.sourceUrl].join("|");
  assert.ok(!seen.has(k),at+" yinelenen fiyat kaydı");seen.add(k);
 }
-console.log("Kontrol başarılı:",offers.length,"resmî kaynak gözlem kaydı;",registry.retailers.length,"market;",locations.districts.filter(x=>x.provinceId===34).length,"İstanbul ilçesi.");
+const automated=offers.filter(o=>String(o.automatedRefresh||"").startsWith("public-"));
+const autoKeys=new Set();
+for(const o of automated){const k=[o.market,o.sourceSku||o.productName.toLocaleLowerCase("tr")].join("|");assert.ok(!autoKeys.has(k),"Otomatik güncel fiyat yinelenmemeli: "+k);autoKeys.add(k);}
+console.log("Kontrol başarılı:",offers.length,"fiyat gözlemi;",automated.length,"otomatik doğrulanmış kayıt;",taxonomy.categories.length,"ana kategori;",registry.retailers.length,"market;",locations.districts.filter(x=>x.provinceId===34).length,"İstanbul ilçesi.");
