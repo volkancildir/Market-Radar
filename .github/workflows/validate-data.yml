@@ -19,5 +19,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate collector syntax
+        run: node --check scripts/fetch-offers.mjs
       - name: Validate official-source data
         run: node scripts/validate-data.mjs
