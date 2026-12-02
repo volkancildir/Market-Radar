@@ -62,3 +62,17 @@ GitHub Pages sürümünde demo fiyatlar kaldırılmıştır; doğrulanmış canl
 - CarrefourSA'nın resmî sipariş rehberi, il/ilçe/mahalle seçiminin operasyon mağazasının portföy, fiyat ve stoklarını değiştirdiğini açıklıyor.
 
 Kaynakların URL'leri, doğrulama durumları ve entegrasyon engelleri `data/source-registry.json` içindedir. Bugün itibarıyla beş market için de otomatik kullanımına izin verilmiş bir API/feed doğrulanmış değildir. Bu nedenle hiçbir otomatik çekici etkinleştirilmemiştir. Veri dosyasına kayıt eklenmeden önce resmî kaynak, fiyat türü ve bölge bilgisi doğrulanmalı; CI doğrulaması da bu kayıtların temel bütünlüğünü denetlemelidir.
+
+
+## TÜBİTAK Market Fiyatı incelemesi (2 Aralık 2026)
+İncelenen referans: https://marketfiyati.org.tr/ . TÜBİTAK'ın 11 Şubat 2025 tarihli duyurusu, platformun yaklaşık 50 bin ürün için A101, BİM, CarrefourSA, Hakmar, Migros, Tarım Kredi ve ŞOK verilerini bir araya getirdiğini açıklıyor. Kullanıcı akışından alınan genel fikirler; ürün arama, konum seçimi, ürün bazında market fiyatlarını karşılaştırma ve kaynak/veri kalitesini görünür tutmadır. MarketRadar bu genel iş akışını kendi arayüzü ve veri modeliyle uygular; TÜBİTAK'ın görsel tasarımını, metinlerini veya kodunu kopyalamaz.
+
+**Önemli hukuki/teknik sınır:** Market Fiyatı kullanım koşulları, TÜBİTAK BİLGEM'in yazılı izni olmadan sitedeki içeriğin kopyalanmasını, işlenmesini, çoğaltılmasını ve türev sürüm oluşturulmasını yasaklıyor. Bu nedenle siteyi kazıyarak veri çekmek veya arka uç uç noktalarını tersine mühendislikle kullanmak entegrasyon yöntemi değildir. MarketRadar yalnızca marketlerin kendi resmî ve izinli veri akışlarını veya yazılı izin alınmış veri paylaşımını kullanacaktır.
+
+## Ürün taksonomisi ve kalite uyarıları
+- `data/categories.json` içinde 12 ana kategori, 47 alt kategori ve 239 ürün tipi bulunur.
+- Ana kategori → alt kategori → ürün tipi filtreleri birbirine bağlıdır.
+- Marketin verdiği kategori bilgisi varsa kaynağı saklanır. Ürün adından otomatik sınıflandırma yapılırsa arayüz bunu tahmin olarak işaretler; eşleşmeyen ürün “Sınıflandırılmamış” kalır.
+- Her marketin veri erişim izni ve kapsamı ayrı gösterilir. BİM aktüel kataloğu tam ürün kataloğu gibi sunulmaz.
+- Fiyat kaydında barkod yoksa farklı marketlerde kesin eşleştirme yapılmadığı; il/ilçe/şube yoksa mağaza bazlı kapsamın doğrulanamadığı; 24 saatten eskiyse verinin eski olduğu uyarılır.
+- Geçersiz veya resmî olmayan alan adından gelen kayıtlar listeden çıkarılır ve dışlanan kayıt sayısı görünür.
