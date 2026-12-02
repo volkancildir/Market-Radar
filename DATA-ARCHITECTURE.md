@@ -52,3 +52,13 @@ Hedef güncelleme sıklığı saatte birdir; ancak her marketin erişim ve yayı
 
 ## Şu anki uygulama durumu
 GitHub Pages sürümü yalnızca arayüz önizlemesidir ve içindeki fiyatlar temsili demo veridir. Bu belge canlı veri entegrasyonunun tasarımını tanımlar; henüz beş market için çalışan veri toplayıcı bulunduğu anlamına gelmez.
+
+
+## Resmî kaynak doğrulama notları (2 Aralık 2026)
+- ŞOK'un resmî Cepte ŞOK katalog sayfalarında ürün adı, miktar ve fiyat alanları görülebiliyor. Bu, otomatik toplama izni veya seçilen fiziksel mağazaya özel fiyat kanıtı değildir.
+- A101 Kapıda'nın resmî sayfaları ürün/kategori içerikleri sunuyor; A101'in resmî kampanya sayfası stokların bölgeye göre değişebileceğini belirtiyor.
+- BİM'in resmî sitesi aktüel ürünlerin haftalık ve sınırlı stoklu olduğunu söylüyor. Bu nedenle aktüel katalog, tüm BİM ürün portföyü yerine kullanılamaz.
+- Migros'un resmî işlem rehberi, il/semt seçimiyle hizmet veren mağazanın çevrimiçi stoklarına bağlanıldığını açıklıyor.
+- CarrefourSA'nın resmî sipariş rehberi, il/ilçe/mahalle seçiminin operasyon mağazasının portföy, fiyat ve stoklarını değiştirdiğini açıklıyor.
+
+Kaynakların URL'leri, doğrulama durumları ve entegrasyon engelleri `data/source-registry.json` içindedir. Bugün itibarıyla beş market için de otomatik kullanımına izin verilmiş bir API/feed doğrulanmış değildir. Bu nedenle hiçbir otomatik çekici etkinleştirilmemiştir.
