@@ -60,8 +60,8 @@ for (const retailer of registry.retailers) {
     for (const p of unique) {
       const productUrl = p.url ? new URL(p.url, url).href : url;
       const key = p.name.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
-      const duplicate = offers.some(o => o.market === retailer.name && o.productName.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === key && o.price === p.price);
-      if (duplicate) continue;
+      const duplicate = offers.find(o => o.market === retailer.name && o.productName.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === key && o.price === p.price);
+      if (duplicate) { if (p.image && /^https:\/\//i.test(p.image)) duplicate.imageUrl = p.image; continue; }
       offers.push({
         id: "auto-" + retailer.id + "-" + (p.sku || Buffer.from(key).toString("base64url").slice(0, 18)),
         market: retailer.name,
