@@ -42,7 +42,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
  <div class="summary"><div><h2>Ürün karşılaştırma</h2><div class="count" id="count">Canlı veri kaynakları bekleniyor</div></div><select class="sort" id="sortMobile" aria-label="Fiyat sıralaması"><option value="low">En ucuz önce</option><option value="high">En pahalı önce</option><option value="name">İsme göre</option></select></div>
  <section class="cards" id="products" aria-live="polite"></section>
 </main>
-<footer><div class="footrow"><span>© 2026 MarketRadar · Bağımsız fiyat karşılaştırma projesi</span><span>Fiyatı görmeden sepete atma.</span></div></footer>
+<footer><div class="footrow"><span>© 2026 MarketRadar · Konum verisi: TürkiyeAPI 2025 (MIT)</span><span>Fiyatı görmeden sepete atma.</span></div></footer>
 <script>
 let products=[]; let locationData={provinces:[],districts:[]}; // Verified offers only; location reference data is bundled separately.
 const activeStores=new Set(["ŞOK","A101","BİM","Migros","CarrefourSA"]);
@@ -74,7 +74,8 @@ function render(){
  $("products").innerHTML=list.length?list.map(p=>{const ps=p.prices.sort((a,b)=>a[1]-b[1]);return '<article class="card"><div class="producttop"><div class="pic">🛒</div><div><div class="pname">'+esc(p.name)+'</div><div class="meta">'+esc(p.brand)+' · '+esc(p.qty)+' · '+esc(p.cat)+'</div></div></div><div class="prices">'+ps.map((x,i)=>{const o=x[2];return '<div class="price"><span class="market"><i class="dot" style="background:'+(['#e95c35','#ed6b27','#f2a900','#e53935','#1976b9'][['ŞOK','A101','BİM','Migros','CarrefourSA'].indexOf(x[0])])+'"></i>'+esc(x[0])+(i===0?' <span class="tag">EN UCUZ</span>':'')+'</span><span class="amount '+(i===0?'best':'')+'">'+money(x[1])+'</span></div><div class="meta"><a href="'+esc(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Resmî kaynak</a> · '+esc(o.priceType)+' · '+esc(new Date(o.checkedAt).toLocaleString("tr-TR"))+'</div>'}).join("")+'</div></article>'}).join(""):'<div class="empty">'+(products.length?'Seçtiğin il/ilçe ve filtrelerle eşleşen doğrulanmış fiyat bulunamadı.':'<strong>Henüz doğrulanmış fiyat verisi yok</strong>Konum seçimi hazır. Gerçek fiyatlar, marketlerin izinli resmî veri bağlantıları kurulduğunda görünecek.')+'</div>';
 }
 $("stores").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset.store;if(s==="all"){const all=activeStores.size===5;activeStores.clear();if(!all)["ŞOK","A101","BİM","Migros","CarrefourSA"].forEach(x=>activeStores.add(x));$("stores").querySelectorAll(".store").forEach(x=>x.classList.toggle("active",!all));}else{activeStores.has(s)?activeStores.delete(s):activeStores.add(s);b.classList.toggle("active",activeStores.has(s));$("stores").querySelector('[data-store="all"]').classList.toggle("active",activeStores.size===5)}render()});
-["search","category","brand","sort","sortMobile","province","district"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="sort")$("sortMobile").value=$("sort").value;if(id==="sortMobile")$("sort").value=$("sortMobile").value;if(id==="province")refreshDistrictOptions();render()}));
+["search","category","brand","sort","sortMobile"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="sort")$("sortMobile").value=$("sort").value;if(id==="sortMobile")$("sort").value=$("sortMobile").value;render()}));
+["province","district"].forEach(id=>$(id).addEventListener("change",()=>{if(id==="province")refreshDistrictOptions();render()}));
 render();
 async function loadOffers(){
  try{
