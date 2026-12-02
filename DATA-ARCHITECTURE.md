@@ -14,6 +14,9 @@
 ## Uygulama
 `index.html` yeni mobil uyumlu arayüzdür. `data/offers.json` resmî kaynaklardan gözlemlenen fiyatları tutar. `data/source-registry.json` her marketin resmî sayfasını ve erişim durumunu kaydeder. `scripts/fetch-offers.mjs` herkese açık sayfalardaki JSON-LD Product/Offer verilerini kontrol edip yalnızca açıkça sunulan fiyatları ekler. `.github/workflows/sync-official-prices.yml` altı saatte bir kontrol yapar.
 
+## Kamuya açık resmî fiyat karşılaştırma kaynağı
+TÜBİTAK'ın Market Fiyatı platformu (https://marketfiyati.org.tr/) şube bazlı fiyatlar sunan resmî referans olarak arayüze eklendi. Platformun kendi açıklamasına göre seçili listemizdeki Migros, CarrefourSA, A101, ŞOK, BİM ve Tarım Kredi burada bulunuyor; Happy Center ve Bizim Toptan için bu platform veri sağlamıyor. Belgelenmiş/izinli API erişimi doğrulanmadan gizli uç nokta veya oturum verisi kullanılmaz.
+
 ## Otomatik çekim sınırı
 Bu sürüm CAPTCHA, oturum açma, özel API veya erişim kısıtlaması aşmaz. Sayfa erişilebilir ama yapılandırılmış fiyat verisi yoksa bunu raporlar; HTML metninden tahmini ürün/fiyat eşleştirmesi yapmaz. Marketlerden otomatik veri paylaşım izni ve bölgesel fiyat kapsamı ayrıca teyit edilmelidir.
 
