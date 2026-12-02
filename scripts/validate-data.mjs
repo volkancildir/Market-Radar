@@ -5,6 +5,7 @@ const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
 const registry = await readJson("data/source-registry.json");
 const offers = await readJson("data/offers.json");
 const locations = await readJson("data/locations.json");
+const taxonomy = await readJson("data/categories.json");
 
 const allowedMarkets = new Set(["ŞOK", "A101", "BİM", "Migros", "CarrefourSA"]);
 const officialHosts = {
@@ -19,6 +20,19 @@ assert.equal(registry.retailers.length, 5, "Kaynak kaydında beş market bulunma
 assert.ok(Array.isArray(offers), "data/offers.json bir dizi olmalı.");
 assert.equal(locations.provinces.length, 81, "Konum verisinde 81 il bulunmalı.");
 assert.equal(locations.districts.length, 973, "Konum verisinde 973 ilçe bulunmalı.");
+assert.ok(Array.isArray(taxonomy.categories) && taxonomy.categories.length >= 10, "Ürün kategori ağacı eksik.");
+const categoryIds = new Set();
+const subcategoryIds = new Set();
+let productTypeCount = 0;
+for (const category of taxonomy.categories) {
+  assert.ok(!categoryIds.has(category.id), `Tekrarlanan kategori: ${category.id}`); categoryIds.add(category.id);
+  for (const subcategory of category.subcategories) {
+    assert.ok(!subcategoryIds.has(category.id + "/" + subcategory.id), `Tekrarlanan alt kategori: ${subcategory.id}`); subcategoryIds.add(category.id + "/" + subcategory.id);
+    assert.ok(Array.isArray(subcategory.types) && subcategory.types.length > 0, `Ürün tipi eksik: ${subcategory.name}`);
+    productTypeCount += subcategory.types.length;
+  }
+}
+assert.ok(productTypeCount >= 200, "Ürün tipi taksonomisi eksik.");
 const provinceIds = new Set(locations.provinces.map((province) => province.id));
 assert.equal(provinceIds.size, 81, "İl kimlikleri benzersiz olmalı.");
 for (const district of locations.districts) {
