@@ -7,7 +7,7 @@ const offers = await json("data/offers.json");
 const locations = await json("data/locations.json");
 const taxonomy = await json("data/categories.json");
 const html = await readFile("index.html", "utf8");
-const inlineScript = html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+const inlineScript = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(inlineScript, "Ana sayfa JavaScript bölümü bulunmalı.");
 new Script(inlineScript, { filename: "index.html:inline-script" });
 const allowed = new Set(["Migros","CarrefourSA","A101","ŞOK","BİM","Happy Center","Bizim Toptan","Tarım Kredi"]);
