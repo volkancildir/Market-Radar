@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T15:37:30.980Z",
+  "checkedAt": "2026-12-02T15:38:28.913Z",
   "sources": [
     {
       "id": "migros",
@@ -86,7 +86,7 @@
     },
     {
       "id": "tarim-kredi",
-      "name": "Tarım Kredi Market",
+      "name": "Tarım Kredi",
       "url": "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
       "status": "page_reached_no_public_product_schema",
       "httpStatus": 200,
