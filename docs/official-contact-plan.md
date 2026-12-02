@@ -10,7 +10,7 @@ Bu sayfadaki formlar marketlerin resmî alan adlarındadır. Tedarikçi başvuru
 |---|---|---|
 | ŞOK | https://kurumsal.sokmarket.com.tr/tr/iletisim | Kurumsal iletişimden e-ticaret/dijital kanal ekibine yönlendirme ve yazılı veri erişim izni talebi. |
 | A101 | https://www.a101.com.tr/iletisim ve https://www.a101.com.tr/tedarikci-olmak-istiyorum | Genel iletişimden doğru ekibe yönlendirme. Tedarikçi formu ürün tedarik başvurusudur; veri erişim izni vermez. |
-| BİM | https://www.bim.com.tr/Categories/679/bize-ulasin.aspx ve https://www.bim.com.tr/Categories/683/tedarikciniz-olmak-istiyorum.aspx | Resmî iletişim/tedarikçi kanalı üzerinden dijital sistemler veya kurumsal iş geliştirmeye yönlendirme. Tedarikçi formu veri feed'i izni değildir. |
+| BİM | https://www.bim.com.tr/Categories/679/bize-ulasin.aspx ve https://www.bim.com.tr/Categories/683/tedarikciniz-olmak-istiyorum.aspx | Genel müşteri iletişim kanalı üzerinden kurumsal/dijital ekibe yönlendirme istenebilir. Mobil uygulama iletişim formu yalnızca BİM uygulaması talep/şikâyetleri içindir; tedarikçi formu veri feed'i izni değildir. |
 | Migros | https://b2b.migros.com.tr/Home/Basvuru | Resmî iş ortakları başvuru kanalı; veri paylaşımı/entegrasyon için uygun departman ve şartları sorma. |
 | CarrefourSA | https://kurumsal.carrefoursa.com/tr/tedarikci-formu ve https://www.carrefoursa.com/iletisim | Resmî kurumsal kanal üzerinden e-ticaret/veri iş ortaklığı ekibine yönlendirme. Tedarikçi formu tek başına katalog verisi izni değildir. |
 
