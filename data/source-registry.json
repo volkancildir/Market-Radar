@@ -78,6 +78,10 @@
       "Konum seçimi ve ürün seçimi ile karşılaştırma",
       "Ürünlerin market bazında fiyat satırları ve kaynak/zaman bilgisi"
     ],
-    "reusePolicy": "Yalnızca genel kullanıcı akışından ilham alınır. TÜBİTAK'ın tasarımı, metinleri, kaynak kodu veya verileri kopyalanmaz. Kullanım koşulları yazılı izin olmadan içeriğin kopyalanması, işlenmesi veya türev sürüm oluşturulmasını yasakladığından bu site veri kazıma kaynağı olarak kullanılmaz."
+    "reusePolicy": "Yalnızca genel kullanıcı akışından ilham alınır. TÜBİTAK'ın tasarımı, metinleri, kaynak kodu veya verileri kopyalanmaz. Kullanım koşulları yazılı izin olmadan içeriğin kopyalanması, işlenmesi veya türev sürüm oluşturulmasını yasakladığından bu site veri kazıma kaynağı olarak kullanılmaz.",
+    "supportEmail": "marketfiyati.destek@tubitak.gov.tr",
+    "dataAccessStatus": "no_public_authorized_api_or_reuse_license_verified_as_of_2026-12-02",
+    "accessRequestDocument": "docs/tubitak-data-access-request.md",
+    "notes": "Google Play listing identifies this as the official TÜBİTAK app and lists marketfiyati.destek@tubitak.gov.tr for support. An access request draft is stored in the repository but has not been sent. Do not ingest or republish this platform's data unless TÜBİTAK provides an authorized method and permission."
   }
 }
