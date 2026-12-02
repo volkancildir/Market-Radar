@@ -1,138 +1,178 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const registry = JSON.parse(await readFile("data/source-registry.json", "utf8"));
-const offers = JSON.parse(await readFile("data/offers.json", "utf8"));
-const report = { checkedAt: new Date().toISOString(), sources: [] };
+const oldOffers = JSON.parse(await readFile("data/offers.json", "utf8"));
+const report = { checkedAt: new Date().toISOString(), strategy: "official-sitemap-category-product-pages", limits: { maxProductPagesPerRetailer: 180, concurrency: 3 }, sources: [] };
+const UA = "MarketRadarPublicPriceReader/2.0 (+https://volkancildir.github.io/Market-Radar/)";
+const MAX_HTML = 8_000_000;
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+function cleanText(value) {
+  return String(value ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/\s+/g, " ").trim();
+}
 function parsePrice(value) {
-  if (typeof value === "number") return value;
+  if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value : null;
   if (typeof value !== "string") return null;
-  const normalized = value.replace(/[^0-9,.-]/g, "").replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", ".");
+  const s = value.replace(/[^\d,.-]/g, "").trim();
+  if (!s) return null;
+  let normalized = s;
+  if (s.includes(",") && s.includes(".")) normalized = s.lastIndexOf(",") > s.lastIndexOf(".") ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+  else if (s.includes(",")) normalized = s.replace(/\./g, "").replace(",", ".");
+  else normalized = s.replace(/\.(?=\d{3}(?:\D|$))/g, "");
   const n = Number(normalized);
   return Number.isFinite(n) && n > 0 ? n : null;
 }
-function walk(node, out = []) {
-  if (!node || typeof node !== "object") return out;
-  if (Array.isArray(node)) { for (const item of node) walk(item, out); return out; }
-  const type = node["@type"];
-  const isProduct = type === "Product" || (Array.isArray(type) && type.includes("Product"));
-  if (isProduct && node.name) {
-    const rawOffers = Array.isArray(node.offers) ? node.offers : [node.offers ?? {}];
-    const priceOffer = rawOffers.find(x => x && (x.price != null || x.lowPrice != null));
-    const price = parsePrice(priceOffer?.price ?? priceOffer?.lowPrice ?? node.price);
-    const currency = String(priceOffer?.priceCurrency ?? "TRY").toUpperCase();
-    if (price != null && currency === "TRY") out.push({
-      name: String(node.name).trim(),
-      price,
-      sku: node.sku ?? node.gtin13 ?? node.productID ?? null,
-      url: node.url ?? priceOffer?.url ?? null,
+function absoluteUrl(value, base) {
+  try { const u = new URL(value, base); return u.protocol === "https:" && !/\.(?:jpg|jpeg|png|webp|gif|svg|pdf|mp4|zip)(?:$|\?)/i.test(u.pathname) ? u.href : null; } catch { return null; }
+}
+function typeHas(type, expected) { return type === expected || (Array.isArray(type) && type.includes(expected)); }
+function imageValue(value) {
+  if (Array.isArray(value)) return imageValue(value[0]);
+  if (typeof value === "object" && value) return value.url ?? value.contentUrl ?? null;
+  return typeof value === "string" ? value : null;
+}
+function walkJsonLd(node, out, pageUrl) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) { for (const child of node) walkJsonLd(child, out, pageUrl); return; }
+  if (typeHas(node["@type"], "Product") && node.name) {
+    const offers = Array.isArray(node.offers) ? node.offers : [node.offers ?? {}];
+    const offer = offers.find(x => x && (x.price != null || x.lowPrice != null)) ?? {};
+    const price = parsePrice(offer.price ?? offer.lowPrice ?? node.price);
+    const currency = String(offer.priceCurrency ?? node.priceCurrency ?? "TRY").toUpperCase();
+    if (price && currency === "TRY") out.push({
+      name: cleanText(node.name), price, currency, sku: node.sku ?? node.gtin13 ?? node.gtin ?? node.productID ?? null,
       brand: typeof node.brand === "string" ? node.brand : node.brand?.name ?? null,
-      image: Array.isArray(node.image) ? node.image[0] : (typeof node.image === "string" ? node.image : node.image?.url ?? null),
-      currency
+      image: imageValue(node.image), url: absoluteUrl(node.url ?? offer.url ?? pageUrl, pageUrl),
+      sourceMethod: "jsonld-product-offer"
     });
   }
-  for (const value of Object.values(node)) if (value && typeof value === "object") walk(value, out);
-  return out;
+  for (const value of Object.values(node)) if (value && typeof value === "object") walkJsonLd(value, out, pageUrl);
 }
-
-async function findPageImage(url) {
-  try {
-    const response = await fetch(url, {
-      headers: { "user-agent": "MarketRadarPublicPriceReader/1.0 (+https://volkancildir.github.io/Market-Radar/)", "accept": "text/html" },
-      signal: AbortSignal.timeout(12000)
-    });
-    if (!response.ok) return null;
-    const html = (await response.text()).slice(0, 2_000_000);
-    const match = html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/i)
-      || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/i);
-    if (!match?.[1]) return null;
-    const imageUrl = new URL(match[1], url).href;
-    return imageUrl.startsWith("https://") ? imageUrl : null;
-  } catch { return null; }
+function extractProducts(html, pageUrl) {
+  const found = [];
+  for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try { walkJsonLd(JSON.parse(m[1].replace(/^\s*<!--|-->\s*$/g, "")), found, pageUrl); } catch {}
+  }
+  const productBlocks = [...html.matchAll(/<([a-z][\w:-]*)\b(?=[^>]*\bitemtype=["']https?:\/\/schema\.org\/Product["'])[^>]*>([\s\S]*?)<\/\1>/gi)];
+  for (const block of productBlocks) {
+    const body = block[2];
+    const name = cleanText(body.match(/itemprop=["']name["'][^>]*>([\s\S]*?)<\//i)?.[1] ?? body.match(/<[^>]*itemprop=["']name["'][^>]*content=["']([^"']+)/i)?.[1]);
+    const priceRaw = body.match(/itemprop=["']price["'][^>]*content=["']([^"']+)/i)?.[1] ?? body.match(/itemprop=["']price["'][^>]*>([^<]+)/i)?.[1];
+    const currency = (body.match(/itemprop=["']priceCurrency["'][^>]*content=["']([^"']+)/i)?.[1] ?? "TRY").toUpperCase();
+    const price = parsePrice(priceRaw);
+    if (name && price && currency === "TRY") found.push({ name, price, currency, sku: body.match(/itemprop=["'](?:sku|gtin13|productID)["'][^>]*content=["']([^"']+)/i)?.[1] ?? null, brand: null, image: body.match(/itemprop=["']image["'][^>]*content=["']([^"']+)/i)?.[1] ?? null, url: pageUrl, sourceMethod: "schema-microdata-product-offer" });
+  }
+  if (/\/(?:urun|product|p|kapida\/[^?#]+_p-|[^/]+-p-\d+|[^/]+-p\d+)\b/i.test(new URL(pageUrl).pathname)) {
+    const meta = key => {
+      const a = html.match(new RegExp('<meta[^>]+(?:property|name)=["\\']' + key + '["\\'][^>]+content=["\\']([^"\\']+)["\\']', "i"));
+      if (a) return a[1];
+      return html.match(new RegExp('<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+(?:property|name)=["\\']' + key + '["\\']', "i"))?.[1] ?? null;
+    };
+    const name = cleanText(meta("og:title") ?? meta("twitter:title"));
+    const price = parsePrice(meta("product:price:amount") ?? meta("og:price:amount"));
+    const currency = String(meta("product:price:currency") ?? meta("og:price:currency") ?? "TRY").toUpperCase();
+    if (name && price && currency === "TRY" && !found.some(x => x.name === name && x.price === price)) found.push({ name, price, currency, sku: meta("product:retailer_item_id"), brand: null, image: meta("og:image"), url: pageUrl, sourceMethod: "open-graph-product-price" });
+  }
+  return found.filter(x => x.name && x.price > 0);
 }
-
-for (const retailer of registry.retailers) {
-  const url = retailer.fetchUrl ?? retailer.officialUrl;
-  const row = { id: retailer.id, name: retailer.name, url, status: "failed", httpStatus: null, productsFound: 0, added: 0, error: null };
-  try {
-    const response = await fetch(url, {
-      headers: {
-        "user-agent": "MarketRadarPublicPriceReader/1.0 (+https://volkancildir.github.io/Market-Radar/)",
-        "accept": "text/html,application/xhtml+xml"
-      },
-      signal: AbortSignal.timeout(25000)
-    });
-    row.httpStatus = response.status;
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    const html = await response.text();
-    if (html.length > 8_000_000) throw new Error("HTML size limit exceeded");
-    const scripts = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-    const found = [];
-    for (const match of scripts) {
-      try { walk(JSON.parse(match[1]), found); } catch { /* invalid JSON-LD is ignored, not guessed */ }
-    }
-    const unique = [...new Map(found.map(p => [p.sku || p.name, p])).values()];
-    row.productsFound = unique.length;
-    const checkedAt = new Date().toISOString();
-    for (const p of unique) {
-      const productUrl = p.url ? new URL(p.url, url).href : url;
-      const key = p.name.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
-      let imageUrl = p.image && /^https:\/\//i.test(p.image) ? p.image : null;
-      if (!imageUrl && productUrl !== url) imageUrl = await findPageImage(productUrl);
-      const duplicate = offers.find(o => o.market === retailer.name && o.productName.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === key && (!o.packSize || !p.packSize || o.packSize === p.packSize));
-      if (duplicate) {
-        if (duplicate.price !== p.price) {
-          duplicate.previousPrice = duplicate.price;
-          duplicate.priceChangedAt = checkedAt;
+async function request(url, accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8") {
+  const response = await fetch(url, { headers: { "user-agent": UA, accept }, signal: AbortSignal.timeout(18000), redirect: "follow" });
+  if (!response.ok) throw Object.assign(new Error("HTTP " + response.status), { status: response.status });
+  const text = await response.text();
+  if (text.length > MAX_HTML) throw new Error("Response size limit exceeded");
+  return { text, finalUrl: response.url || url, status: response.status };
+}
+async function discoverSitemapUrls(baseUrl, row) {
+  const origin = new URL(baseUrl).origin;
+  const queue = [origin + "/robots.txt", origin + "/sitemap.xml", origin + "/sitemap_index.xml"];
+  const visited = new Set(), productUrls = new Set();
+  while (queue.length && visited.size < 12) {
+    const url = queue.shift();
+    if (visited.has(url)) continue;
+    visited.add(url);
+    try {
+      const { text: body } = await request(url, "text/plain,application/xml,text/xml,*/*");
+      if (/robots\.txt$/i.test(url)) {
+        for (const m of body.matchAll(/^\s*Sitemap:\s*(\S+)/gim)) {
+          const next = absoluteUrl(m[1], origin);
+          if (next && new URL(next).origin === origin) queue.push(next);
         }
-        duplicate.price = p.price;
-        duplicate.currency = "TRY";
-        duplicate.checkedAt = checkedAt;
-        duplicate.sourceUrl = productUrl;
-        duplicate.sourceMethod = "official-jsonld-product-offer";
-        duplicate.sourceNote = "Otomatik okuyucu tarafından resmî sayfadaki JSON-LD Product/Offer alanından son kontrolde güncellendi.";
-        duplicate.verification = "official-structured-data";
-        duplicate.automatedRefresh = "public-jsonld";
-        if (imageUrl) duplicate.imageUrl = imageUrl;
-        if (p.brand) duplicate.brand = p.brand;
-        if (p.sku) duplicate.sourceSku = p.sku;
-        row.added++;
         continue;
       }
-      offers.push({
-        id: "auto-" + retailer.id + "-" + (p.sku || Buffer.from(key).toString("base64url").slice(0, 18)),
-        market: retailer.name,
-        productName: p.name,
-        packSize: null,
-        sourceSku: p.sku,
-        brand: p.brand,
-        imageUrl,
-        price: p.price,
-        originalPrice: null,
-        currency: "TRY",
-        priceType: "normal",
-        sourceUrl: productUrl,
-        checkedAt,
-        region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı",
-        district: null,
-        sourceMethod: "official-jsonld-product-offer",
-        sourceNote: "Otomatik okuyucu tarafından resmî sayfadaki JSON-LD Product/Offer alanından alındı.",
-        verification: "official-structured-data",
-        automatedRefresh: "public-jsonld"
-      });
-      row.added++;
+      for (const m of body.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)) {
+        const next = absoluteUrl(cleanText(m[1]), origin);
+        if (!next || new URL(next).origin !== origin) continue;
+        if (/\.xml(?:\?|$)/i.test(new URL(next).pathname)) queue.push(next);
+        else if (/\/(?:urun|product|p)\//i.test(new URL(next).pathname) || /(?:_p-|[-_]p\d{5,}|-p-\d{5,})/i.test(new URL(next).pathname)) productUrls.add(next);
+      }
+    } catch (error) { row.discoveryWarnings.push({ url, error: String(error.message ?? error) }); }
+  }
+  return [...productUrls].slice(0, report.limits.maxProductPagesPerRetailer);
+}
+async function mapLimit(items, limit, fn) {
+  const results = new Array(items.length); let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (true) { const i = next++; if (i >= items.length) return; results[i] = await fn(items[i], i); }
+  }));
+  return results;
+}
+function productKey(p) { return String(p.sku || p.name).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim(); }
+function packFromName(name) { return name.match(/\b\d+(?:[.,]\d+)?\s?(?:kg|gr|g|ml|lt|l|adet|'li|lı|x)\b/i)?.[0] ?? null; }
+function toOffer(retailer, p, pageUrl, checkedAt) {
+  const productUrl = absoluteUrl(p.url, pageUrl) ?? pageUrl;
+  const key = productKey(p);
+  return {
+    id: "auto-" + retailer.id + "-" + Buffer.from(key).toString("base64url").slice(0, 28),
+    market: retailer.name, productName: p.name, packSize: packFromName(p.name), sourceSku: p.sku ?? null, brand: p.brand ?? null,
+    imageUrl: absoluteUrl(p.image, pageUrl), price: p.price, originalPrice: null, currency: "TRY", priceType: "normal",
+    sourceUrl: productUrl, checkedAt, region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı", district: null,
+    sourceMethod: p.sourceMethod, sourceNote: "Resmî alan adında herkese açık ürün sayfasındaki yapılandırılmış ürün/fiyat alanından alındı.",
+    verification: "official-structured-data", automatedRefresh: "public-catalog-crawl"
+  };
+}
+
+const nextOffers = oldOffers.filter(o => !String(o.automatedRefresh ?? "").startsWith("public-catalog-crawl"));
+for (const retailer of registry.retailers) {
+  const seed = retailer.fetchUrl ?? retailer.officialUrl;
+  const row = { id: retailer.id, name: retailer.name, seedUrl: seed, status: "started", httpStatus: null, sitemapUrlsFound: 0, pagesAttempted: 0, pagesRead: 0, productsFound: 0, added: 0, blocked: 0, errors: [], discoveryWarnings: [] };
+  try {
+    const urls = new Set([seed, ...await discoverSitemapUrls(retailer.officialUrl, row)]);
+    row.sitemapUrlsFound = Math.max(0, urls.size - 1);
+    const pageUrls = [...urls].slice(0, report.limits.maxProductPagesPerRetailer + 1);
+    const checkedAt = new Date().toISOString();
+    const pages = await mapLimit(pageUrls, report.limits.concurrency, async url => {
+      await sleep(350);
+      try { const { text: html, status } = await request(url); return { url, status, products: extractProducts(html, url) }; }
+      catch (error) { return { url, status: error.status ?? null, error: String(error.message ?? error), products: [] }; }
+    });
+    row.pagesAttempted = pages.length;
+    row.pagesRead = pages.filter(x => !x.error).length;
+    row.blocked = pages.filter(x => x.status === 403 || x.status === 429).length;
+    row.httpStatus = pages[0]?.status ?? null;
+    for (const page of pages) {
+      if (page.error) { row.errors.push({ url: page.url, status: page.status, error: page.error }); continue; }
+      for (const p of page.products) {
+        const key = productKey(p);
+        const duplicateIndex = nextOffers.findIndex(o => o.market === retailer.name && ((p.sku && String(o.sourceSku ?? "").toLocaleLowerCase("tr") === String(p.sku).toLocaleLowerCase("tr")) || productKey({ name: o.productName, sku: null }) === key));
+        const incoming = toOffer(retailer, p, page.url, checkedAt);
+        if (duplicateIndex >= 0) {
+          const existing = nextOffers[duplicateIndex];
+          if (existing.price !== incoming.price) { incoming.previousPrice = existing.price; incoming.priceChangedAt = checkedAt; }
+          nextOffers[duplicateIndex] = { ...existing, ...incoming };
+        } else nextOffers.push(incoming);
+        row.productsFound++;
+      }
     }
-    row.status = unique.length ? "structured_products_found" : "page_reached_no_public_product_schema";
-    row.note = unique.length
-      ? "Resmî JSON-LD Product/Offer alanları bulundu; otomatik kayıtlar eklendi."
-      : "Sayfa açıldı ancak güvenilir Product+Offer şeması bulunamadı. Fiyat üretilmedi.";
-    row.sampleProducts = unique.slice(0, 5).map(p => ({ name: p.name, price: p.price }));
+    row.added = row.productsFound;
+    row.status = row.productsFound ? "products_extracted" : row.blocked ? "blocked_or_limited" : row.pagesRead ? "pages_read_no_verified_prices" : "source_unavailable";
+    row.note = row.productsFound ? "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı." : "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.";
+    row.sampleProducts = nextOffers.filter(o => o.market === retailer.name && o.automatedRefresh === "public-catalog-crawl").slice(-5).map(o => ({ name: o.productName, price: o.price }));
   } catch (error) {
-    row.error = String(error?.message ?? error);
-    row.status = "fetch_failed";
+    row.status = "source_unavailable";
+    row.errors.push({ url: seed, error: String(error.message ?? error) });
   }
   report.sources.push(row);
 }
-await writeFile("data/offers.json", JSON.stringify(offers, null, 2) + "\n");
+await writeFile("data/offers.json", JSON.stringify(nextOffers, null, 2) + "\n");
 await writeFile("data/fetch-report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));
