@@ -25,7 +25,7 @@ function walk(node, out = []) {
       price,
       sku: node.sku ?? node.gtin13 ?? node.productID ?? null,
       url: node.url ?? priceOffer?.url ?? null,
-      brand: typeof node.brand === "string" ? node.brand : node.brand?.name ?? null,
+      brand: typeof node.brand === "string" ? node.brand : node.brand?.name ?? null,\n      image: Array.isArray(node.image) ? node.image[0] : (typeof node.image === "string" ? node.image : node.image?.url ?? null),
       currency: priceOffer?.priceCurrency ?? "TRY"
     });
   }
