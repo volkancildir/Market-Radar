@@ -51,7 +51,7 @@ Her market için ayrı bir adapter yazılacak. Adapter yalnızca resmî/izinli v
 Hedef güncelleme sıklığı saatte birdir; ancak her marketin erişim ve yayınlama koşulları buna izin vermeyebilir. Başarısız güncellemede son başarılı gözlem korunur ve arayüzde eski olduğu açıkça belirtilir. Fiyat geçmişi silinmez.
 
 ## Şu anki uygulama durumu
-GitHub Pages sürümü yalnızca arayüz önizlemesidir ve içindeki fiyatlar temsili demo veridir. Bu belge canlı veri entegrasyonunun tasarımını tanımlar; henüz beş market için çalışan veri toplayıcı bulunduğu anlamına gelmez.
+GitHub Pages sürümünde demo fiyatlar kaldırılmıştır; doğrulanmış canlı teklif bulunmadığı için liste boş görünür. `data/offers.json` canlı tekliflerin yayımlanacağı veri dosyasıdır ve şu anda boştur. `scripts/validate-data.mjs` yalnızca izin verilen beş marketin resmî HTTPS alan adlarından gelen kayıtları, zorunlu fiyat/kaynak/zaman alanlarını ve demo kayıt yasağını kontrol eder. GitHub Actions bu doğrulamayı push, pull request ve manuel çalıştırmada yürütür. Bu testler veri kaynağına erişim veya otomatik fiyat çekimi sağlamaz; henüz beş market için çalışan ve yetkilendirilmiş veri toplayıcı yoktur.
 
 
 ## Resmî kaynak doğrulama notları (2 Aralık 2026)
@@ -61,4 +61,4 @@ GitHub Pages sürümü yalnızca arayüz önizlemesidir ve içindeki fiyatlar te
 - Migros'un resmî işlem rehberi, il/semt seçimiyle hizmet veren mağazanın çevrimiçi stoklarına bağlanıldığını açıklıyor.
 - CarrefourSA'nın resmî sipariş rehberi, il/ilçe/mahalle seçiminin operasyon mağazasının portföy, fiyat ve stoklarını değiştirdiğini açıklıyor.
 
-Kaynakların URL'leri, doğrulama durumları ve entegrasyon engelleri `data/source-registry.json` içindedir. Bugün itibarıyla beş market için de otomatik kullanımına izin verilmiş bir API/feed doğrulanmış değildir. Bu nedenle hiçbir otomatik çekici etkinleştirilmemiştir.
+Kaynakların URL'leri, doğrulama durumları ve entegrasyon engelleri `data/source-registry.json` içindedir. Bugün itibarıyla beş market için de otomatik kullanımına izin verilmiş bir API/feed doğrulanmış değildir. Bu nedenle hiçbir otomatik çekici etkinleştirilmemiştir. Veri dosyasına kayıt eklenmeden önce resmî kaynak, fiyat türü ve bölge bilgisi doğrulanmalı; CI doğrulaması da bu kayıtların temel bütünlüğünü denetlemelidir.
