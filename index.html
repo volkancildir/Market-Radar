@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251d">
+<meta name="description" content="ŞOK, A101, BİM, Migros ve CarrefourSA market fiyatlarını karşılaştırın.">
+<title>MarketRadar | Akıllı Fiyat Karşılaştırma</title>
+<style>
+:root{--bg:#f4f7f5;--panel:#fff;--ink:#17251e;--muted:#75827a;--line:#e5ece7;--green:#137a4b;--mint:#e4f5eb;--dark:#10251d;--orange:#ffb454;--shadow:0 8px 28px #183b2710}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.top{background:var(--dark);color:white;padding:22px max(18px,calc((100% - 1120px)/2)) 28px}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px;margin:auto}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:-.6px}.logo{width:37px;height:37px;border-radius:12px;background:#1e9b63;display:grid;place-items:center;font-size:22px;font-weight:900}.loc{border:1px solid #ffffff35;background:#ffffff12;color:#fff;border-radius:12px;padding:9px 12px;max-width:48%}.hero{max-width:1120px;margin:28px auto 0}.eyebrow{color:#80d5a8;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.12;letter-spacing:-1.3px;margin:9px 0}.hero p{color:#c2d2c8;margin:0;max-width:580px}.wrap{max-width:1120px;margin: -18px auto 50px;padding:0 16px}.searchbox{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:17px;padding:13px;display:flex;gap:10px;align-items:center}.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:8px;font-size:16px}.searchicon{font-size:20px;padding-left:5px}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.field{background:white;border:1px solid var(--line);border-radius:12px;padding:9px 11px}.field label{display:block;color:var(--muted);font-size:11px;font-weight:750;margin-bottom:3px}.field select{border:0;background:transparent;width:100%;outline:0;color:var(--ink);font-weight:650}.stores{display:flex;gap:8px;overflow:auto;padding:2px 0 13px}.store{white-space:nowrap;border:1px solid var(--line);background:white;color:#506057;border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px}.store.active{background:var(--mint);border-color:#a8d9bb;color:var(--green)}.notice{background:#fff8e9;border:1px solid #f3dfb9;color:#78521c;border-radius:12px;padding:11px 13px;font-size:12px;margin:7px 0 18px}.notice b{display:block;margin-bottom:2px}.summary{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 11px}.summary h2{font-size:18px;margin:0;letter-spacing:-.3px}.count{color:var(--muted);font-size:12px}.sort{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;color:var(--ink)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 14px #183b2707}.producttop{display:flex;gap:12px;align-items:center}.pic{width:58px;height:58px;flex:0 0 58px;border-radius:13px;background:#f1f6f2;display:grid;place-items:center;font-size:29px}.pname{font-weight:800;line-height:1.25}.meta{color:var(--muted);font-size:12px;margin-top:4px}.prices{border-top:1px solid var(--line);margin-top:13px;padding-top:11px;display:grid;gap:8px}.price{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.market{display:flex;align-items:center;gap:7px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:#168b55}.amount{font-weight:850;font-variant-numeric:tabular-nums}.best{color:var(--green)}.unit{color:var(--muted);font-size:11px}.empty{grid-column:1/-1;text-align:center;padding:38px 16px;background:white;border:1px dashed #cbd8cf;border-radius:15px;color:var(--muted)}footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}.footrow{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.tag{background:#f0f4f1;border-radius:6px;padding:3px 7px;font-size:10px;font-weight:800;color:#647269}
+@media(max-width:650px){.top{padding:17px 16px 27px}.hero{margin-top:23px}.filters{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.summary{align-items:flex-start;flex-wrap:wrap}.sort{margin-left:auto}.wrap{padding:0 12px}.loc{font-size:12px}.producttop{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="nav"><div class="brand"><div class="logo">M</div>MarketRadar</div><select class="loc" id="province" aria-label="İl seç"><option value="İstanbul">📍 İstanbul</option><option>İzmir</option><option>Ankara</option><option>Bursa</option><option>Antalya</option><option>Adana</option><option>Gaziantep</option><option>Konya</option><option>Kırklareli</option></select></div>
+ <div class="hero"><div class="eyebrow">Akıllı market karşılaştırma</div><h1>Alışverişte en iyi fiyatı bul.</h1><p>ŞOK, A101, BİM, Migros ve CarrefourSA fiyatlarını tek ekranda karşılaştırma hedefiyle.</p></div>
+</header>
+<main class="wrap">
+ <section class="searchbox"><span class="searchicon">⌕</span><input id="search" type="search" placeholder="Ürün, marka veya kategori ara..." autocomplete="off"><span class="tag">ARA</span></section>
+ <section class="filters">
+  <div class="field"><label for="district">İLÇE</label><select id="district"><option value="">Tüm ilçeler</option><option>Kadıköy</option><option>Üsküdar</option><option>Beşiktaş</option><option>Şişli</option><option>Başakşehir</option><option>Bakırköy</option><option>Esenyurt</option><option>Çankaya</option><option>Bornova</option><option>Konak</option></select></div>
+  <div class="field"><label for="category">KATEGORİ</label><select id="category"><option value="">Tüm kategoriler</option><option>Temel gıda</option><option>Süt ürünleri</option><option>İçecek</option><option>Temizlik</option></select></div>
+  <div class="field"><label for="brand">MARKA</label><select id="brand"><option value="">Tüm markalar</option><option>Ülker</option><option>Sütaş</option><option>Eti</option><option>Yudum</option><option>Fairy</option></select></div>
+  <div class="field"><label for="sort">SIRALAMA</label><select id="sort"><option value="low">En ucuz önce</option><option value="high">En pahalı önce</option><option value="name">Ürün adına göre</option></select></div>
+ </section>
+ <div class="stores" id="stores">
+  <button class="store active" data-store="all">Tüm marketler</button><button class="store active" data-store="ŞOK">ŞOK</button><button class="store active" data-store="A101">A101</button><button class="store active" data-store="BİM">BİM</button><button class="store active" data-store="Migros">Migros</button><button class="store active" data-store="CarrefourSA">CarrefourSA</button>
+ </div>
+ <div class="notice"><b>Önizleme sürümü – fiyatlar temsili veridir.</b> Henüz marketlerden canlı fiyat çekilmiyor. Gerçek fiyatlar ve saatlik güncelleme, market veri kaynakları entegre edildikten sonra gösterilecek.</div>
+ <div class="summary"><div><h2>Ürün karşılaştırma</h2><div class="count" id="count">Ürünler yükleniyor…</div></div><select class="sort" id="sortMobile" aria-label="Fiyat sıralaması"><option value="low">En ucuz önce</option><option value="high">En pahalı önce</option><option value="name">İsme göre</option></select></div>
+ <section class="cards" id="products" aria-live="polite"></section>
+</main>
+<footer><div class="footrow"><span>© 2026 MarketRadar · Bağımsız fiyat karşılaştırma projesi</span><span>Fiyatı görmeden sepete atma.</span></div></footer>
+<script>
+const products=[
+ {name:"Tam Yağlı Süt",brand:"Sütaş",qty:"1 L",cat:"Süt ürünleri",emoji:"🥛",prices:[["ŞOK",34.90],["A101",32.50],["BİM",33.75],["Migros",36.95],["CarrefourSA",35.90]]},
+ {name:"Sütlü Çikolata",brand:"Ülker",qty:"60 g",cat:"Temel gıda",emoji:"🍫",prices:[["ŞOK",22.50],["A101",21.90],["BİM",23.25],["Migros",24.90],["CarrefourSA",23.90]]},
+ {name:"Çay",brand:"Çaykur",qty:"1 kg",cat:"Temel gıda",emoji:"🍵",prices:[["ŞOK",189.90],["A101",184.50],["BİM",192.00],["Migros",199.95],["CarrefourSA",194.90]]},
+ {name:"Ayçiçek Yağı",brand:"Yudum",qty:"1 L",cat:"Temel gıda",emoji:"🫒",prices:[["ŞOK",79.90],["A101",76.50],["BİM",78.75],["Migros",82.90],["CarrefourSA",80.50]]},
+ {name:"Bulaşık Deterjanı",brand:"Fairy",qty:"650 ml",cat:"Temizlik",emoji:"🧴",prices:[["ŞOK",89.90],["A101",85.00],["BİM",87.50],["Migros",94.90],["CarrefourSA",91.90]]},
+ {name:"Bisküvi",brand:"Eti",qty:"125 g",cat:"Temel gıda",emoji:"🍪",prices:[["ŞOK",18.90],["A101",17.50],["BİM",18.25],["Migros",19.90],["CarrefourSA",18.75]]},
+ {name:"Yoğurt",brand:"Sütaş",qty:"1 kg",cat:"Süt ürünleri",emoji:"🥣",prices:[["ŞOK",69.90],["A101",67.50],["BİM",66.90],["Migros",72.50],["CarrefourSA",70.90]]},
+ {name:"Maden Suyu",brand:"Kızılay",qty:"6 x 200 ml",cat:"İçecek",emoji:"💧",prices:[["ŞOK",39.90],["A101",37.50],["BİM",38.90],["Migros",42.90],["CarrefourSA",40.50]]}
+];
+const activeStores=new Set(["ŞOK","A101","BİM","Migros","CarrefourSA"]);
+const $=id=>document.getElementById(id);
+function money(v){return v.toLocaleString("tr-TR",{style:"currency",currency:"TRY"})}
+function render(){
+ const q=$("search").value.toLocaleLowerCase("tr-TR").trim(),cat=$("category").value,brand=$("brand").value;
+ let list=products.filter(p=>(!q||(p.name+" "+p.brand+" "+p.cat).toLocaleLowerCase("tr-TR").includes(q))&&(!cat||p.cat===cat)&&(!brand||p.brand===brand));
+ const sort=$("sortMobile").value||$("sort").value;
+ list.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name,"tr"):sort==="high"?Math.max(...b.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),0)-Math.max(...a.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),0):Math.min(...a.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),Infinity)-Math.min(...b.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),Infinity));
+ $("count").textContent=list.length+" ürün · "+$("province").value+($("district").value?", "+$("district").value:"");
+ $("products").innerHTML=list.length?list.map(p=>{const ps=p.prices.filter(x=>activeStores.has(x[0])).sort((a,b)=>a[1]-b[1]);return '<article class="card"><div class="producttop"><div class="pic">'+p.emoji+'</div><div><div class="pname">'+p.name+'</div><div class="meta">'+p.brand+' · '+p.qty+' · '+p.cat+'</div></div></div><div class="prices">'+(ps.length?ps.map((x,i)=>'<div class="price"><span class="market"><i class="dot" style="background:'+(["#e95c35","#ed6b27","#f2a900","#e53935","#1976b9"][["ŞOK","A101","BİM","Migros","CarrefourSA"].indexOf(x[0])])+'"></i>'+x[0]+(i===0?' <span class="tag">EN UCUZ</span>':'')+'</span><span class="amount '+(i===0?'best':'')+'">'+money(x[1])+'</span></div>').join(""):'<div class="meta">Market seçilmedi</div>')+'</div></article>'}).join(""):'<div class="empty">Aramana uygun ürün bulunamadı.<br>Filtreleri değiştirmeyi deneyebilirsin.</div>';
+}
+$("stores").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset.store;if(s==="all"){const all=activeStores.size===5;activeStores.clear();if(!all)["ŞOK","A101","BİM","Migros","CarrefourSA"].forEach(x=>activeStores.add(x));$("stores").querySelectorAll(".store").forEach(x=>x.classList.toggle("active",!all));}else{activeStores.has(s)?activeStores.delete(s):activeStores.add(s);b.classList.toggle("active",activeStores.has(s));$("stores").querySelector('[data-store="all"]').classList.toggle("active",activeStores.size===5)}render()});
+["search","category","brand","sort","sortMobile","province","district"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="sort")$("sortMobile").value=$("sort").value;if(id==="sortMobile")$("sort").value=$("sortMobile").value;render()}));
+render();
+</script>
+</body>
+</html>
