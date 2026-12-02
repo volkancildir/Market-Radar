@@ -25,7 +25,8 @@ function walk(node, out = []) {
       price,
       sku: node.sku ?? node.gtin13 ?? node.productID ?? null,
       url: node.url ?? priceOffer?.url ?? null,
-      brand: typeof node.brand === "string" ? node.brand : node.brand?.name ?? null,\n      image: Array.isArray(node.image) ? node.image[0] : (typeof node.image === "string" ? node.image : node.image?.url ?? null),
+      brand: typeof node.brand === "string" ? node.brand : node.brand?.name ?? null,
+      image: Array.isArray(node.image) ? node.image[0] : (typeof node.image === "string" ? node.image : node.image?.url ?? null),
       currency: priceOffer?.priceCurrency ?? "TRY"
     });
   }
@@ -67,6 +68,7 @@ for (const retailer of registry.retailers) {
         productName: p.name,
         packSize: null,
         brand: p.brand,
+        imageUrl: p.image && /^https:\/\//i.test(p.image) ? p.image : null,
         price: p.price,
         originalPrice: null,
         currency: p.currency,
