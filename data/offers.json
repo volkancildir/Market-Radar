@@ -550,11 +550,11 @@
     "currency": "TRY",
     "priceType": "normal",
     "sourceUrl": "https://www.migros.com.tr/migros-3-yagli-uht-sut-1-l-p-a805d5",
-    "checkedAt": "2026-12-02T15:38:30.244Z",
+    "checkedAt": "2026-12-02T20:04:53.221Z",
     "region": "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı",
     "district": null,
     "sourceMethod": "official-jsonld-product-offer",
-    "sourceNote": "Otomatik okuyucu tarafından resmî sayfadaki JSON-LD Product/Offer alanından alındı.",
+    "sourceNote": "Otomatik okuyucu tarafından resmî sayfadaki JSON-LD Product/Offer alanından son kontrolde güncellendi.",
     "verification": "official-structured-data",
     "automatedRefresh": "public-jsonld",
     "imageUrl": "https://images.migrosone.com/sanalmarket/product/11011541/11011541-428cd0-1650x1650.JPG"
