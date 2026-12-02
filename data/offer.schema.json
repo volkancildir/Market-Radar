@@ -156,7 +156,38 @@
         "string",
         "null"
       ],
-      "description": "Retailer-provided product category; do not infer if absent."
+      "description": "Original retailer-provided category text, if supplied."
+    },
+    "categoryGroup": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Stable id from data/categories.json."
+    },
+    "subcategory": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Stable subcategory id from data/categories.json."
+    },
+    "productType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Specific product type from the controlled taxonomy."
+    },
+    "categorySource": {
+      "enum": [
+        "retailer",
+        "verified_mapping",
+        "rule_based",
+        "unknown",
+        null
+      ],
+      "description": "Origin of classification; rule_based must be displayed as an estimate."
     }
   },
   "additionalProperties": false
