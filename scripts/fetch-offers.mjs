@@ -64,9 +64,9 @@ function extractProducts(html, pageUrl) {
   }
   if (/\/(?:urun|product|p|kapida\/[^?#]+_p-|[^/]+-p-\d+|[^/]+-p\d+)\b/i.test(new URL(pageUrl).pathname)) {
     const meta = key => {
-      const a = html.match(new RegExp('<meta[^>]+(?:property|name)=["\\']' + key + '["\\'][^>]+content=["\\']([^"\\']+)["\\']', "i"));
+      const a = html.match(new RegExp("<meta[^>]+(?:property|name)=[\"']" + key + "[\"'][^>]+content=[\"']([^\"']+)[\"']", "i"));
       if (a) return a[1];
-      return html.match(new RegExp('<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+(?:property|name)=["\\']' + key + '["\\']', "i"))?.[1] ?? null;
+      return html.match(new RegExp("<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+(?:property|name)=[\"']" + key + "[\"']", "i"))?.[1] ?? null;
     };
     const name = cleanText(meta("og:title") ?? meta("twitter:title"));
     const price = parsePrice(meta("product:price:amount") ?? meta("og:price:amount"));
