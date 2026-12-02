@@ -21,3 +21,4 @@
 Canlı fiyat entegrasyonu, marketlerin resmî/izinli veri erişim yöntemleri doğrulandıktan sonra etkinleştirilecektir. Doğrulama komutu: `node scripts/validate-data.mjs`.
 
 - Resmî kaynak doğrulama tablosu: [data/source-registry.json](data/source-registry.json).
+- Marketlerden resmî veri erişim izni istemek için iletişim planı ve hazır talep metni: [docs/official-contact-plan.md](docs/official-contact-plan.md).
