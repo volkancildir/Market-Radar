@@ -150,6 +150,13 @@
     "isDemo": {
       "type": "boolean",
       "default": false
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Retailer-provided product category; do not infer if absent."
     }
   },
   "additionalProperties": false
