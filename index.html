@@ -28,22 +28,13 @@
  <div class="stores" id="stores">
   <button class="store active" data-store="all">Tüm marketler</button><button class="store active" data-store="ŞOK">ŞOK</button><button class="store active" data-store="A101">A101</button><button class="store active" data-store="BİM">BİM</button><button class="store active" data-store="Migros">Migros</button><button class="store active" data-store="CarrefourSA">CarrefourSA</button>
  </div>
- <div class="notice"><b>Önizleme sürümü – fiyatlar temsili veridir.</b> Henüz marketlerden canlı fiyat çekilmiyor. Gerçek fiyatlar ve saatlik güncelleme, market veri kaynakları entegre edildikten sonra gösterilecek.</div>
- <div class="summary"><div><h2>Ürün karşılaştırma</h2><div class="count" id="count">Ürünler yükleniyor…</div></div><select class="sort" id="sortMobile" aria-label="Fiyat sıralaması"><option value="low">En ucuz önce</option><option value="high">En pahalı önce</option><option value="name">İsme göre</option></select></div>
+ <div class="notice"><b>Canlı fiyat bağlantısı henüz etkin değil.</b> Şu an listelenen gerçek fiyat yoktur. Yalnızca marketlerin resmî ve doğrulanmış kaynaklarından alınan fiyatlar gösterilecektir.</div>
+ <div class="summary"><div><h2>Ürün karşılaştırma</h2><div class="count" id="count">Canlı veri kaynakları bekleniyor</div></div><select class="sort" id="sortMobile" aria-label="Fiyat sıralaması"><option value="low">En ucuz önce</option><option value="high">En pahalı önce</option><option value="name">İsme göre</option></select></div>
  <section class="cards" id="products" aria-live="polite"></section>
 </main>
 <footer><div class="footrow"><span>© 2026 MarketRadar · Bağımsız fiyat karşılaştırma projesi</span><span>Fiyatı görmeden sepete atma.</span></div></footer>
 <script>
-const products=[
- {name:"Tam Yağlı Süt",brand:"Sütaş",qty:"1 L",cat:"Süt ürünleri",emoji:"🥛",prices:[["ŞOK",34.90],["A101",32.50],["BİM",33.75],["Migros",36.95],["CarrefourSA",35.90]]},
- {name:"Sütlü Çikolata",brand:"Ülker",qty:"60 g",cat:"Temel gıda",emoji:"🍫",prices:[["ŞOK",22.50],["A101",21.90],["BİM",23.25],["Migros",24.90],["CarrefourSA",23.90]]},
- {name:"Çay",brand:"Çaykur",qty:"1 kg",cat:"Temel gıda",emoji:"🍵",prices:[["ŞOK",189.90],["A101",184.50],["BİM",192.00],["Migros",199.95],["CarrefourSA",194.90]]},
- {name:"Ayçiçek Yağı",brand:"Yudum",qty:"1 L",cat:"Temel gıda",emoji:"🫒",prices:[["ŞOK",79.90],["A101",76.50],["BİM",78.75],["Migros",82.90],["CarrefourSA",80.50]]},
- {name:"Bulaşık Deterjanı",brand:"Fairy",qty:"650 ml",cat:"Temizlik",emoji:"🧴",prices:[["ŞOK",89.90],["A101",85.00],["BİM",87.50],["Migros",94.90],["CarrefourSA",91.90]]},
- {name:"Bisküvi",brand:"Eti",qty:"125 g",cat:"Temel gıda",emoji:"🍪",prices:[["ŞOK",18.90],["A101",17.50],["BİM",18.25],["Migros",19.90],["CarrefourSA",18.75]]},
- {name:"Yoğurt",brand:"Sütaş",qty:"1 kg",cat:"Süt ürünleri",emoji:"🥣",prices:[["ŞOK",69.90],["A101",67.50],["BİM",66.90],["Migros",72.50],["CarrefourSA",70.90]]},
- {name:"Maden Suyu",brand:"Kızılay",qty:"6 x 200 ml",cat:"İçecek",emoji:"💧",prices:[["ŞOK",39.90],["A101",37.50],["BİM",38.90],["Migros",42.90],["CarrefourSA",40.50]]}
-];
+const products=[]; // Live offers will be loaded only from verified official-source adapters.
 const activeStores=new Set(["ŞOK","A101","BİM","Migros","CarrefourSA"]);
 const $=id=>document.getElementById(id);
 function money(v){return v.toLocaleString("tr-TR",{style:"currency",currency:"TRY"})}
@@ -53,7 +44,7 @@ function render(){
  const sort=$("sortMobile").value||$("sort").value;
  list.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name,"tr"):sort==="high"?Math.max(...b.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),0)-Math.max(...a.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),0):Math.min(...a.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),Infinity)-Math.min(...b.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),Infinity));
  $("count").textContent=list.length+" ürün · "+$("province").value+($("district").value?", "+$("district").value:"");
- $("products").innerHTML=list.length?list.map(p=>{const ps=p.prices.filter(x=>activeStores.has(x[0])).sort((a,b)=>a[1]-b[1]);return '<article class="card"><div class="producttop"><div class="pic">'+p.emoji+'</div><div><div class="pname">'+p.name+'</div><div class="meta">'+p.brand+' · '+p.qty+' · '+p.cat+'</div></div></div><div class="prices">'+(ps.length?ps.map((x,i)=>'<div class="price"><span class="market"><i class="dot" style="background:'+(["#e95c35","#ed6b27","#f2a900","#e53935","#1976b9"][["ŞOK","A101","BİM","Migros","CarrefourSA"].indexOf(x[0])])+'"></i>'+x[0]+(i===0?' <span class="tag">EN UCUZ</span>':'')+'</span><span class="amount '+(i===0?'best':'')+'">'+money(x[1])+'</span></div>').join(""):'<div class="meta">Market seçilmedi</div>')+'</div></article>'}).join(""):'<div class="empty">Aramana uygun ürün bulunamadı.<br>Filtreleri değiştirmeyi deneyebilirsin.</div>';
+ $("products").innerHTML=list.length?list.map(p=>{const ps=p.prices.filter(x=>activeStores.has(x[0])).sort((a,b)=>a[1]-b[1]);return '<article class="card"><div class="producttop"><div class="pic">'+p.emoji+'</div><div><div class="pname">'+p.name+'</div><div class="meta">'+p.brand+' · '+p.qty+' · '+p.cat+'</div></div></div><div class="prices">'+(ps.length?ps.map((x,i)=>'<div class="price"><span class="market"><i class="dot" style="background:'+(["#e95c35","#ed6b27","#f2a900","#e53935","#1976b9"][["ŞOK","A101","BİM","Migros","CarrefourSA"].indexOf(x[0])])+'"></i>'+x[0]+(i===0?' <span class="tag">EN UCUZ</span>':'')+'</span><span class="amount '+(i===0?'best':'')+'">'+money(x[1])+'</span></div>').join(""):'<div class="meta">Market seçilmedi</div>')+'</div></article>'}).join(""):'<div class="empty">Henüz doğrulanmış canlı fiyat kaynağı bağlanmadı.<br>Marketlerin resmî kaynakları bağlandığında ürünler burada görünecek.</div>';
 }
 $("stores").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset.store;if(s==="all"){const all=activeStores.size===5;activeStores.clear();if(!all)["ŞOK","A101","BİM","Migros","CarrefourSA"].forEach(x=>activeStores.add(x));$("stores").querySelectorAll(".store").forEach(x=>x.classList.toggle("active",!all));}else{activeStores.has(s)?activeStores.delete(s):activeStores.add(s);b.classList.toggle("active",activeStores.has(s));$("stores").querySelector('[data-store="all"]').classList.toggle("active",activeStores.size===5)}render()});
 ["search","category","brand","sort","sortMobile","province","district"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="sort")$("sortMobile").value=$("sort").value;if(id==="sortMobile")$("sort").value=$("sortMobile").value;render()}));
