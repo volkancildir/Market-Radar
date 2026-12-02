@@ -20,14 +20,15 @@ function walk(node, out = []) {
     const rawOffers = Array.isArray(node.offers) ? node.offers : [node.offers ?? {}];
     const priceOffer = rawOffers.find(x => x && (x.price != null || x.lowPrice != null));
     const price = parsePrice(priceOffer?.price ?? priceOffer?.lowPrice ?? node.price);
-    if (price != null) out.push({
+    const currency = String(priceOffer?.priceCurrency ?? "TRY").toUpperCase();
+    if (price != null && currency === "TRY") out.push({
       name: String(node.name).trim(),
       price,
       sku: node.sku ?? node.gtin13 ?? node.productID ?? null,
       url: node.url ?? priceOffer?.url ?? null,
       brand: typeof node.brand === "string" ? node.brand : node.brand?.name ?? null,
       image: Array.isArray(node.image) ? node.image[0] : (typeof node.image === "string" ? node.image : node.image?.url ?? null),
-      currency: priceOffer?.priceCurrency ?? "TRY"
+      currency
     });
   }
   for (const value of Object.values(node)) if (value && typeof value === "object") walk(value, out);
@@ -78,8 +79,25 @@ for (const retailer of registry.retailers) {
       const key = p.name.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
       let imageUrl = p.image && /^https:\/\//i.test(p.image) ? p.image : null;
       if (!imageUrl && productUrl !== url) imageUrl = await findPageImage(productUrl);
-      const duplicate = offers.find(o => o.market === retailer.name && o.productName.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === key && o.price === p.price);
-      if (duplicate) { if (imageUrl) duplicate.imageUrl = imageUrl; continue; }
+      const duplicate = offers.find(o => o.market === retailer.name && o.productName.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === key && (!o.packSize || !p.packSize || o.packSize === p.packSize));
+      if (duplicate) {
+        if (duplicate.price !== p.price) {
+          duplicate.previousPrice = duplicate.price;
+          duplicate.priceChangedAt = checkedAt;
+        }
+        duplicate.price = p.price;
+        duplicate.currency = "TRY";
+        duplicate.checkedAt = checkedAt;
+        duplicate.sourceUrl = productUrl;
+        duplicate.sourceMethod = "official-jsonld-product-offer";
+        duplicate.sourceNote = "Otomatik okuyucu tarafından resmî sayfadaki JSON-LD Product/Offer alanından son kontrolde güncellendi.";
+        duplicate.verification = "official-structured-data";
+        duplicate.automatedRefresh = "public-jsonld";
+        if (imageUrl) duplicate.imageUrl = imageUrl;
+        if (p.brand) duplicate.brand = p.brand;
+        row.added++;
+        continue;
+      }
       offers.push({
         id: "auto-" + retailer.id + "-" + (p.sku || Buffer.from(key).toString("base64url").slice(0, 18)),
         market: retailer.name,
@@ -89,7 +107,7 @@ for (const retailer of registry.retailers) {
         imageUrl,
         price: p.price,
         originalPrice: null,
-        currency: p.currency,
+        currency: "TRY",
         priceType: "normal",
         sourceUrl: productUrl,
         checkedAt,
