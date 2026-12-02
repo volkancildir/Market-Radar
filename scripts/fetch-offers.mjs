@@ -75,6 +75,19 @@ function extractProducts(html, pageUrl) {
   }
   return found.filter(x => x.name && x.price > 0);
 }
+
+function extractProductLinks(html, pageUrl) {
+  const origin = new URL(pageUrl).origin;
+  const links = new Set();
+  for (const m of html.matchAll(/<a\\b[^>]*href=["']([^"'#]+)["']/gi)) {
+    const url = absoluteUrl(m[1], pageUrl);
+    if (!url || new URL(url).origin !== origin) continue;
+    const path = new URL(url).pathname;
+    if (/\\/(?:urun|product|p)\\//i.test(path) || /(?:_p-\\d{4,}|-p-\\d{4,}|\\/\\d{5,}\\/?$)/i.test(path)) links.add(url);
+  }
+  return [...links];
+}
+
 async function request(url, accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8") {
   const response = await fetch(url, { headers: { "user-agent": UA, accept }, signal: AbortSignal.timeout(18000), redirect: "follow" });
   if (!response.ok) throw Object.assign(new Error("HTTP " + response.status), { status: response.status });
@@ -140,11 +153,22 @@ for (const retailer of registry.retailers) {
     row.sitemapUrlsFound = Math.max(0, urls.size - 1);
     const pageUrls = [...urls].slice(0, report.limits.maxProductPagesPerRetailer + 1);
     const checkedAt = new Date().toISOString();
-    const pages = await mapLimit(pageUrls, report.limits.concurrency, async url => {
+    const readPages = async list => mapLimit(list, report.limits.concurrency, async url => {
       await sleep(350);
-      try { const { text: html, status } = await request(url); return { url, status, products: extractProducts(html, url) }; }
+      try { const { text: html, status } = await request(url); return { url, status, html, products: extractProducts(html, url) }; }
       catch (error) { return { url, status: error.status ?? null, error: String(error.message ?? error), products: [] }; }
     });
+    let pages = await readPages(pageUrls);
+    const categoryLinks = new Set();
+    for (const page of pages) {
+      if (page.html && (page.url === seed || /\\/(?:kategori|category|c|kapida)\\//i.test(new URL(page.url).pathname))) {
+        for (const link of extractProductLinks(page.html, page.url)) if (!urls.has(link)) categoryLinks.add(link);
+      }
+    }
+    const remaining = Math.max(0, report.limits.maxProductPagesPerRetailer + 1 - pages.length);
+    const extraUrls = [...categoryLinks].slice(0, remaining);
+    if (extraUrls.length) pages = pages.concat(await readPages(extraUrls));
+    row.categoryProductLinksFound = categoryLinks.size;
     row.pagesAttempted = pages.length;
     row.pagesRead = pages.filter(x => !x.error).length;
     row.blocked = pages.filter(x => x.status === 403 || x.status === 429).length;
