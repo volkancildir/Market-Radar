@@ -176,8 +176,9 @@ for (const retailer of registry.retailers) {
     for (const page of pages) {
       if (page.error) { row.errors.push({ url: page.url, status: page.status, error: page.error }); continue; }
       for (const p of page.products) {
-        const key = productKey(p);
-        const duplicateIndex = nextOffers.findIndex(o => o.market === retailer.name && ((p.sku && String(o.sourceSku ?? "").toLocaleLowerCase("tr") === String(p.sku).toLocaleLowerCase("tr")) || productKey({ name: o.productName, sku: null }) === key));
+        const nameKey = String(p.name).toLocaleLowerCase("tr").replace(/\\s+/g, " ").trim();
+        const skuKey = String(p.sku ?? "").toLocaleLowerCase("tr");
+        const duplicateIndex = nextOffers.findIndex(o => o.market === retailer.name && ((skuKey && String(o.sourceSku ?? "").toLocaleLowerCase("tr") === skuKey) || String(o.productName).toLocaleLowerCase("tr").replace(/\\s+/g, " ").trim() === nameKey));
         const incoming = toOffer(retailer, p, page.url, checkedAt);
         if (duplicateIndex >= 0) {
           const existing = nextOffers[duplicateIndex];
