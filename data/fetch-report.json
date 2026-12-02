@@ -1,75 +1,200 @@
 {
-  "checkedAt": "2026-12-02T22:34:24.050Z",
+  "checkedAt": "2026-12-02T22:40:45.958Z",
+  "strategy": "official-sitemap-category-product-pages",
+  "limits": {
+    "maxProductPagesPerRetailer": 180,
+    "concurrency": 3
+  },
   "sources": [
     {
       "id": "migros",
       "name": "Migros",
-      "url": "https://www.migros.com.tr/migros-uht-yagli-sut-1-l-p-a805d5",
-      "status": "structured_products_found",
+      "seedUrl": "https://www.migros.com.tr/migros-uht-yagli-sut-1-l-p-a805d5",
+      "status": "products_extracted",
       "httpStatus": 200,
-      "productsFound": 1,
-      "added": 1,
-      "error": null,
-      "note": "Resmî JSON-LD Product/Offer alanları bulundu; otomatik kayıtlar eklendi.",
+      "sitemapUrlsFound": 180,
+      "pagesAttempted": 181,
+      "pagesRead": 181,
+      "productsFound": 181,
+      "added": 181,
+      "blocked": 0,
+      "errors": [],
+      "discoveryWarnings": [],
+      "categoryProductLinksFound": 0,
+      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Migros %3 Yağlı Uht Süt 1 L",
-          "price": 52.75
+          "name": "Hasek Kuzu Kokoreç 200 G",
+          "price": 299.95
+        },
+        {
+          "name": "Pınar EkoBurger 545 G",
+          "price": 649.95
+        },
+        {
+          "name": "Pınar Gurme Burger 450 G",
+          "price": 866.95
+        },
+        {
+          "name": "Pınar Akçaabat Köfte 400 G",
+          "price": 699.95
+        },
+        {
+          "name": "Pınar Köfte Tekirdağ 390 G",
+          "price": 713.95
         }
       ]
     },
     {
       "id": "carrefoursa",
       "name": "CarrefourSA",
-      "url": "https://www.carrefoursa.com/sut-ve-sut-urunleri/c/9006",
-      "status": "fetch_failed",
+      "seedUrl": "https://www.carrefoursa.com/sut-ve-sut-urunleri/c/9006",
+      "status": "blocked_or_limited",
       "httpStatus": 403,
+      "sitemapUrlsFound": 0,
+      "pagesAttempted": 1,
+      "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
-      "error": "HTTP 403"
+      "blocked": 1,
+      "errors": [
+        {
+          "url": "https://www.carrefoursa.com/sut-ve-sut-urunleri/c/9006",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
+      "discoveryWarnings": [
+        {
+          "url": "https://www.carrefoursa.com/robots.txt",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.carrefoursa.com/sitemap.xml",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.carrefoursa.com/sitemap_index.xml",
+          "error": "HTTP 403"
+        }
+      ],
+      "categoryProductLinksFound": 0,
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "a101",
       "name": "A101",
-      "url": "https://www.a101.com.tr/kapida/markalar/kahve-dunyasi",
-      "status": "fetch_failed",
+      "seedUrl": "https://www.a101.com.tr/kapida/markalar/kahve-dunyasi",
+      "status": "blocked_or_limited",
       "httpStatus": 403,
+      "sitemapUrlsFound": 0,
+      "pagesAttempted": 1,
+      "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
-      "error": "HTTP 403"
+      "blocked": 1,
+      "errors": [
+        {
+          "url": "https://www.a101.com.tr/kapida/markalar/kahve-dunyasi",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
+      "discoveryWarnings": [
+        {
+          "url": "https://www.a101.com.tr/sitemap.xml",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/sitemap_index.xml",
+          "error": "HTTP 403"
+        }
+      ],
+      "categoryProductLinksFound": 0,
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "sok",
       "name": "ŞOK",
-      "url": "https://www.sokmarket.com.tr/",
-      "status": "fetch_failed",
+      "seedUrl": "https://www.sokmarket.com.tr/",
+      "status": "blocked_or_limited",
       "httpStatus": 403,
+      "sitemapUrlsFound": 0,
+      "pagesAttempted": 1,
+      "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
-      "error": "HTTP 403"
+      "blocked": 1,
+      "errors": [
+        {
+          "url": "https://www.sokmarket.com.tr/",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
+      "discoveryWarnings": [
+        {
+          "url": "https://www.sokmarket.com.tr/robots.txt",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.sokmarket.com.tr/sitemap.xml",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.sokmarket.com.tr/sitemap_index.xml",
+          "error": "HTTP 403"
+        }
+      ],
+      "categoryProductLinksFound": 0,
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "bim",
       "name": "BİM",
-      "url": "https://www.bim.com.tr/default?Bim_AktuelTarihKey=1721",
-      "status": "page_reached_no_public_product_schema",
+      "seedUrl": "https://www.bim.com.tr/default?Bim_AktuelTarihKey=1721",
+      "status": "pages_read_no_verified_prices",
       "httpStatus": 200,
+      "sitemapUrlsFound": 0,
+      "pagesAttempted": 1,
+      "pagesRead": 1,
       "productsFound": 0,
       "added": 0,
-      "error": null,
-      "note": "Sayfa açıldı ancak güvenilir Product+Offer şeması bulunamadı. Fiyat üretilmedi.",
+      "blocked": 0,
+      "errors": [],
+      "discoveryWarnings": [
+        {
+          "url": "https://www.bim.com.tr/sitemap.xml",
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.bim.com.tr/sitemap_index.xml",
+          "error": "HTTP 404"
+        }
+      ],
+      "categoryProductLinksFound": 0,
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
       "sampleProducts": []
     },
     {
       "id": "tarim-kredi",
       "name": "Tarım Kredi",
-      "url": "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
-      "status": "page_reached_no_public_product_schema",
+      "seedUrl": "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
+      "status": "pages_read_no_verified_prices",
       "httpStatus": 200,
+      "sitemapUrlsFound": 0,
+      "pagesAttempted": 12,
+      "pagesRead": 12,
       "productsFound": 0,
       "added": 0,
-      "error": null,
-      "note": "Sayfa açıldı ancak güvenilir Product+Offer şeması bulunamadı. Fiyat üretilmedi.",
+      "blocked": 0,
+      "errors": [],
+      "discoveryWarnings": [],
+      "categoryProductLinksFound": 11,
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
       "sampleProducts": []
     }
   ]
