@@ -116,6 +116,13 @@
         "null"
       ],
       "format": "date-time"
+    },
+    "sourceSku": {
+      "type": [
+        "string",
+        "number",
+        "null"
+      ]
     }
   }
 }
