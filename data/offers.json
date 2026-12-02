@@ -556,6 +556,7 @@
     "sourceMethod": "official-jsonld-product-offer",
     "sourceNote": "Otomatik okuyucu tarafından resmî sayfadaki JSON-LD Product/Offer alanından alındı.",
     "verification": "official-structured-data",
-    "automatedRefresh": "public-jsonld"
+    "automatedRefresh": "public-jsonld",
+    "imageUrl": "https://images.migrosone.com/sanalmarket/product/11011541/11011541-428cd0-1650x1650.JPG"
   }
 ]
