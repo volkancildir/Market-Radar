@@ -28,6 +28,8 @@ for (const [index, offer] of offers.entries()) {
   const at = `offers[${index}]`;
   assert.ok(allowedMarkets.has(offer.market), `${at}: bilinmeyen market`);
   assert.equal(offer.isDemo, false, `${at}: demo kayıt yayımlanamaz`);
+  assert.ok(Object.hasOwn(offer, "sourceProductId"), `${at}: sourceProductId alanı zorunlu`);
+  assert.ok(offer.sourceProductId === null || typeof offer.sourceProductId === "string", `${at}: sourceProductId geçersiz`);
   assert.equal(offer.currency, "TRY", `${at}: para birimi TRY olmalı`);
   assert.equal(typeof offer.productName, "string");
   assert.ok(offer.productName.trim(), `${at}: ürün adı boş`);
@@ -43,7 +45,7 @@ for (const [index, offer] of offers.entries()) {
   if (offer.priceType === "conditional_campaign") {
     assert.ok(offer.campaignCondition?.trim(), `${at}: koşullu kampanyanın şartı yazılmalı`);
   }
-  const identity = [offer.market, offer.sourceProductId ?? "", offer.barcode ?? "", offer.province ?? "", offer.district ?? "", offer.storeId ?? ""].join("|");
+  const identity = [offer.market, offer.sourceProductId || offer.barcode || offer.sourceUrl, offer.province ?? "", offer.district ?? "", offer.storeId ?? ""].join("|");
   assert.ok(!seen.has(identity), `${at}: aynı mağaza/ürün/bölge kaydı tekrarlanmış`);
   seen.add(identity);
 }
