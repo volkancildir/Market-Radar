@@ -73,7 +73,7 @@
         "https://www.happycenter.com.tr/urunler"
       ],
       "publicCatalogVisible": true,
-      "regionalPricingVerified": true,
+      "regionalPricingVerified": false,
       "authorizedAutomatedFeedVerified": false,
       "status": "branch_selected_catalog_feed_permission_unverified",
       "notes": "Resmî ürün sayfalarında ürün adı ve fiyatlar listeleniyor; ürünlerde şube seçimi bulunuyor. Fiyatların seçilen şubeye ait olduğu ve otomatik toplama izni ayrıca doğrulanmalı."
@@ -86,7 +86,7 @@
         "https://www.bizimtoptan.com.tr/bizim"
       ],
       "publicCatalogVisible": true,
-      "regionalPricingVerified": true,
+      "regionalPricingVerified": false,
       "authorizedAutomatedFeedVerified": false,
       "status": "delivery_or_pickup_region_catalog_feed_permission_unverified",
       "notes": "Resmî sitede ürün, paket miktarı ve fiyat görüntüleniyor; mağaza/teslimat bölgesi seçimi mevcut. Tekli satış ve koliyle alım birim fiyatları ayrı saklanmalı; otomatik erişim izni doğrulanmadı."
