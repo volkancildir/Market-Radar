@@ -14,11 +14,14 @@
   "properties": {
     "market": {
       "enum": [
-        "ŞOK",
-        "A101",
-        "BİM",
         "Migros",
-        "CarrefourSA"
+        "CarrefourSA",
+        "A101",
+        "ŞOK",
+        "BİM",
+        "Happy Center",
+        "Bizim Toptan",
+        "Tarım Kredi"
       ]
     },
     "sourceProductId": {
