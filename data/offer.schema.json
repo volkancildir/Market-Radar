@@ -1,17 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "MarketRadar Offer",
+  "title": "MarketRadar Official Price Observation",
   "type": "object",
   "required": [
+    "id",
     "market",
-    "sourceProductId",
     "productName",
     "price",
     "currency",
     "priceType",
-    "checkedAt"
+    "sourceUrl",
+    "checkedAt",
+    "sourceMethod",
+    "verification"
   ],
   "properties": {
+    "id": {
+      "type": "string"
+    },
     "market": {
       "enum": [
         "Migros",
@@ -24,55 +30,10 @@
         "Tarım Kredi"
       ]
     },
-    "sourceProductId": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "sourceUrl": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "uri"
-    },
-    "barcode": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "pattern": "^[0-9]{8,14}$"
-    },
     "productName": {
-      "type": "string",
-      "minLength": 1
+      "type": "string"
     },
-    "brand": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "quantity": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "exclusiveMinimum": 0
-    },
-    "unit": {
-      "enum": [
-        "g",
-        "kg",
-        "ml",
-        "L",
-        "adet",
-        "paket",
-        null
-      ]
-    },
-    "variant": {
+    "packSize": {
       "type": [
         "string",
         "null"
@@ -80,34 +41,35 @@
     },
     "price": {
       "type": "number",
-      "minimum": 0
+      "exclusiveMinimum": 0
     },
-    "oldPrice": {
+    "originalPrice": {
       "type": [
         "number",
         "null"
-      ],
-      "minimum": 0
+      ]
     },
     "currency": {
       "const": "TRY"
     },
     "priceType": {
       "enum": [
-        "online",
-        "in_store",
-        "campaign",
-        "conditional_campaign",
-        "unknown"
+        "normal",
+        "indirimli",
+        "kartli",
+        "kosullu",
+        "paket"
       ]
     },
-    "campaignCondition": {
-      "type": [
-        "string",
-        "null"
-      ]
+    "sourceUrl": {
+      "type": "string",
+      "format": "uri"
     },
-    "province": {
+    "checkedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "region": {
       "type": [
         "string",
         "null"
@@ -119,79 +81,20 @@
         "null"
       ]
     },
-    "neighborhood": {
-      "type": [
-        "string",
-        "null"
-      ]
+    "sourceMethod": {
+      "type": "string"
     },
-    "storeId": {
-      "type": [
-        "string",
-        "null"
-      ]
+    "sourceNote": {
+      "type": "string"
     },
-    "stockStatus": {
+    "verification": {
       "enum": [
-        "in_stock",
-        "out_of_stock",
-        "unknown",
-        null
+        "official-page-observed",
+        "official-structured-data"
       ]
     },
-    "checkedAt": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "sourceUpdatedAt": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date-time"
-    },
-    "isDemo": {
-      "type": "boolean",
-      "default": false
-    },
-    "category": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Original retailer-provided category text, if supplied."
-    },
-    "categoryGroup": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Stable id from data/categories.json."
-    },
-    "subcategory": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Stable subcategory id from data/categories.json."
-    },
-    "productType": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Specific product type from the controlled taxonomy."
-    },
-    "categorySource": {
-      "enum": [
-        "retailer",
-        "verified_mapping",
-        "rule_based",
-        "unknown",
-        null
-      ],
-      "description": "Origin of classification; rule_based must be displayed as an estimate."
+    "automatedRefresh": {
+      "type": "string"
     }
-  },
-  "additionalProperties": false
+  }
 }
