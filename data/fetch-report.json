@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T22:29:56.376Z",
+  "checkedAt": "2026-12-02T22:34:24.050Z",
   "sources": [
     {
       "id": "migros",
@@ -52,30 +52,6 @@
       "id": "bim",
       "name": "BİM",
       "url": "https://www.bim.com.tr/default?Bim_AktuelTarihKey=1721",
-      "status": "page_reached_no_public_product_schema",
-      "httpStatus": 200,
-      "productsFound": 0,
-      "added": 0,
-      "error": null,
-      "note": "Sayfa açıldı ancak güvenilir Product+Offer şeması bulunamadı. Fiyat üretilmedi.",
-      "sampleProducts": []
-    },
-    {
-      "id": "happy-center",
-      "name": "Happy Center",
-      "url": "https://www.happycenter.com.tr/",
-      "status": "page_reached_no_public_product_schema",
-      "httpStatus": 200,
-      "productsFound": 0,
-      "added": 0,
-      "error": null,
-      "note": "Sayfa açıldı ancak güvenilir Product+Offer şeması bulunamadı. Fiyat üretilmedi.",
-      "sampleProducts": []
-    },
-    {
-      "id": "bizim-toptan",
-      "name": "Bizim Toptan",
-      "url": "https://www.bizimtoptan.com.tr/",
       "status": "page_reached_no_public_product_schema",
       "httpStatus": 200,
       "productsFound": 0,
