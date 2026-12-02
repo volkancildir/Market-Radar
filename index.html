@@ -46,9 +46,10 @@ function setOptions(id,values,placeholder,selected){
 }
 function refreshDistrictOptions(){
  const province=$("province").value,selected=$("district").value;
- const values=products.flatMap(p=>p.prices.map(x=>x[2])).filter(o=>!province||o.province===province).map(o=>o.district);
+ const records=products.flatMap(p=>p.prices.map(x=>x[2]));
+ const values=records.filter(o=>!province||o.province===province).map(o=>o.district);
  const existing=[...$("district").options].map(o=>o.value).filter(Boolean);
- setOptions("district",[...existing,...values],"Tüm ilçeler",selected);
+ setOptions("district",records.length?values:existing,"Tüm ilçeler",selected);
 }
 function refreshFilterOptions(){
  const current={province:$("province").value,category:$("category").value,brand:$("brand").value};
