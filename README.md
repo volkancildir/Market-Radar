@@ -17,10 +17,11 @@ Migros, CarrefourSA, A101, ŞOK, BİM, Happy Center, Bizim Toptan ve Tarım Kred
 - `data/offers.json`: resmî kaynak sayfalarında görülen fiyat kayıtları.
 - `data/source-registry.json`: sekiz marketin kaynak ve erişim durumu.
 - `data/fetch-report.json`: otomatik kaynak kontrolünün son raporu.
+- TÜBİTAK Market Fiyatı (https://marketfiyati.org.tr/): altı seçili market için şube bazlı kamu fiyatlarını kontrol etmek üzere resmî referans bağlantısı; API entegrasyonu belgelenmiş ve izinli erişim doğrulanana kadar etkin değildir.
 - `data/categories.json`: ürün sınıflandırma ağacı.
 - `data/locations.json`: Türkiye il/ilçe listesi; İstanbul ilçeleri arayüzde seçilebilir.
 - `scripts/fetch-offers.mjs`: herkese açık sayfalardaki JSON-LD Product/Offer alanlarını kontrol eder.
 - `.github/workflows/sync-official-prices.yml`: altı saatte bir kaynak kontrolü yapar.
 
 ## Önemli sınır
-Kaynak sayfasına erişebilmek, marketin otomatik toplama izni verdiği anlamına gelmez. Bu ilk sürümde otomatik okuyucu yalnızca açık JSON-LD Product/Offer alanlarını kontrol eder. Şema yoksa rapora “ürün fiyat şeması bulunamadı” yazar; sayfa içeriğinden tahminle veri üretmez. Marketlerin bölgesel fiyat kapsamı ve otomatik veri paylaşım izni ayrıca doğrulanmalıdır.
+Kaynak sayfasına erişebilmek, marketin otomatik toplama izni verdiği anlamına gelmez. Bu ilk sürümde otomatik okuyucu yalnızca açık JSON-LD Product/Offer alanlarını kontrol eder; erişilebilir JSON-LD fiyatı aynı üründe değişirse eski fiyatı ikinci bir güncel kayıt gibi çoğaltmak yerine mevcut kaydı günceller. Para birimi TRY değilse kayıt eklemez. TÜBİTAK Market Fiyatı resmî referans olarak görünür, ancak belgelenmiş API izni doğrulanmadan otomatik sorgulanmaz. Şema yoksa rapora “ürün fiyat şeması bulunamadı” yazar; sayfa içeriğinden tahminle veri üretmez. Marketlerin bölgesel fiyat kapsamı ve otomatik veri paylaşım izni ayrıca doğrulanmalıdır.
