@@ -1,0 +1,70 @@
+{
+  "checkedOn": "2026-12-02",
+  "policy": "Only official retailer websites or explicitly authorized feeds. No third-party price aggregators, no CAPTCHA/auth bypass, no guessed prices.",
+  "retailers": [
+    {
+      "id": "sok",
+      "name": "ŞOK",
+      "officialUrl": "https://www.sokmarket.com.tr/",
+      "catalogEvidence": [
+        "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
+        "https://www.sokmarket.com.tr/bunlari-kacirmayin-cms-mps53"
+      ],
+      "publicCatalogVisible": true,
+      "regionalPricingVerified": false,
+      "authorizedAutomatedFeedVerified": false,
+      "status": "public_catalog_observed_feed_permission_and_region_scope_unverified",
+      "notes": "Official pages expose product names, pack sizes and prices in public catalog pages. Do not assume these prices are specific to a selected physical store or that automated harvesting is authorized."
+    },
+    {
+      "id": "a101",
+      "name": "A101",
+      "officialUrl": "https://www.a101.com.tr/kapida",
+      "publicCatalogVisible": true,
+      "regionalPricingVerified": true,
+      "authorizedAutomatedFeedVerified": false,
+      "status": "region_dependent_catalog_feed_permission_unverified",
+      "notes": "Official A101 Kapıda pages expose categories/products; official campaign information says stock may vary by region. Region-level catalog and automated access must be verified."
+    },
+    {
+      "id": "bim",
+      "name": "BİM",
+      "officialUrl": "https://www.bim.com.tr/",
+      "catalogEvidence": [
+        "https://www.bim.com.tr/Categories/254/aktuel_urunler.aspx"
+      ],
+      "publicCatalogVisible": true,
+      "regionalPricingVerified": false,
+      "authorizedAutomatedFeedVerified": false,
+      "status": "aktuel_catalog_only_not_full_assortment",
+      "notes": "Official site states aktüel products are limited-stock weekly offers. This is not a complete all-products catalogue."
+    },
+    {
+      "id": "migros",
+      "name": "Migros",
+      "officialUrl": "https://www.migros.com.tr/",
+      "catalogEvidence": [
+        "https://www.migros.com.tr/islem-rehberi?id=778"
+      ],
+      "publicCatalogVisible": true,
+      "regionalPricingVerified": true,
+      "authorizedAutomatedFeedVerified": false,
+      "status": "region_selected_online_catalog_feed_permission_unverified",
+      "notes": "Official guide says customer selects province/district and online stock is tied to the store serving that region. This is online assortment/price, not guaranteed shelf price."
+    },
+    {
+      "id": "carrefoursa",
+      "name": "CarrefourSA",
+      "officialUrl": "https://www.carrefoursa.com/",
+      "catalogEvidence": [
+        "https://www.carrefoursa.com/siparis-verme"
+      ],
+      "publicCatalogVisible": true,
+      "regionalPricingVerified": true,
+      "authorizedAutomatedFeedVerified": false,
+      "status": "region_selected_online_catalog_feed_permission_unverified",
+      "notes": "Official guide says district selection determines operational store portfolio, prices and stock. Logged-out view defaults to Merter e-commerce operation."
+    }
+  ],
+  "implementationGate": "Do not activate an automated adapter until a public official endpoint/feed is identified and its terms/permission and regional behavior are verified. No credentials, login sessions or anti-bot bypass."
+}
