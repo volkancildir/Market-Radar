@@ -1,7 +1,7 @@
 # MarketRadar veri altyapısı
 
 ## Amaç
-ŞOK, A101, BİM, Migros ve CarrefourSA ürünlerini; ürün kimliği, bölge, fiyat türü ve gözlem zamanı korunarak karşılaştırmak.
+Migros, CarrefourSA, A101, ŞOK, BİM, Happy Center, Bizim Toptan ve Tarım Kredi ürünlerini; ürün kimliği, bölge, fiyat türü ve gözlem zamanı korunarak karşılaştırmak.
 
 ## Önemli veri kuralları
 - Örnek/demo fiyatları gerçek fiyat olarak sunulmaz.
@@ -51,7 +51,7 @@ Her market için ayrı bir adapter yazılacak. Adapter yalnızca resmî/izinli v
 Hedef güncelleme sıklığı saatte birdir; ancak her marketin erişim ve yayınlama koşulları buna izin vermeyebilir. Başarısız güncellemede son başarılı gözlem korunur ve arayüzde eski olduğu açıkça belirtilir. Fiyat geçmişi silinmez.
 
 ## Şu anki uygulama durumu
-GitHub Pages sürümünde demo fiyatlar kaldırılmıştır; doğrulanmış canlı teklif bulunmadığı için liste boş görünür. `data/offers.json` canlı tekliflerin yayımlanacağı veri dosyasıdır ve şu anda boştur. `scripts/validate-data.mjs` yalnızca izin verilen beş marketin resmî HTTPS alan adlarından gelen kayıtları, zorunlu fiyat/kaynak/zaman alanlarını ve demo kayıt yasağını kontrol eder. GitHub Actions bu doğrulamayı push, pull request ve manuel çalıştırmada yürütür. Bu testler veri kaynağına erişim veya otomatik fiyat çekimi sağlamaz; henüz beş market için çalışan ve yetkilendirilmiş veri toplayıcı yoktur.
+GitHub Pages sürümünde demo fiyatlar kaldırılmıştır; doğrulanmış canlı teklif bulunmadığı için liste boş görünür. `data/offers.json` canlı tekliflerin yayımlanacağı veri dosyasıdır ve şu anda boştur. `scripts/validate-data.mjs` yalnızca izin verilen sekiz marketin resmî HTTPS alan adlarından gelen kayıtları, zorunlu fiyat/kaynak/zaman alanlarını ve demo kayıt yasağını kontrol eder. GitHub Actions bu doğrulamayı push, pull request ve manuel çalıştırmada yürütür. Bu testler veri kaynağına erişim veya otomatik fiyat çekimi sağlamaz; henüz beş market için çalışan ve yetkilendirilmiş veri toplayıcı yoktur.
 
 
 ## Resmî kaynak doğrulama notları (2 Aralık 2026)
@@ -76,3 +76,10 @@ Kaynakların URL'leri, doğrulama durumları ve entegrasyon engelleri `data/sour
 - Her marketin veri erişim izni ve kapsamı ayrı gösterilir. BİM aktüel kataloğu tam ürün kataloğu gibi sunulmaz.
 - Fiyat kaydında barkod yoksa farklı marketlerde kesin eşleştirme yapılmadığı; il/ilçe/şube yoksa mağaza bazlı kapsamın doğrulanamadığı; 24 saatten eskiyse verinin eski olduğu uyarılır.
 - Geçersiz veya resmî olmayan alan adından gelen kayıtlar listeden çıkarılır ve dışlanan kayıt sayısı görünür.
+
+
+## Kullanıcı tarafından seçilen güncel market kapsamı (2 Aralık 2026)
+
+Aktif karşılaştırma listesi: Migros, CarrefourSA, A101, ŞOK, BİM, Happy Center, Bizim Toptan ve Tarım Kredi. File Market, Seç Market, Metro Market ve Hakmar kapsam dışıdır. `data/source-registry.json`, `data/offer.schema.json`, `index.html` ve `scripts/validate-data.mjs` bu sekiz markete göre güncellenmiştir.
+
+Yeni resmî kaynak incelemesi: Happy Center ürün sayfalarında fiyat ve şube seçimi; Bizim Toptan'da ürün/paket fiyatı ve koliyle alım fiyatı; Tarım Kredi ürün sayfalarında ürün ve fiyat alanları görülebilir. Bu görünürlük otomatik veri toplama izni anlamına gelmez. Tarım Kredi kendi sayfalarında fiyat ve stok bilgisinin bilgilendirme amaçlı olabileceğini ve bağlayıcı fiyatın satış noktasında geçerli olduğunu belirtir. Bu nedenle üç market için de `authorizedAutomatedFeedVerified=false` bırakılmıştır.
