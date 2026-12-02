@@ -64,6 +64,46 @@
       "authorizedAutomatedFeedVerified": false,
       "status": "region_selected_online_catalog_feed_permission_unverified",
       "notes": "Official guide says district selection determines operational store portfolio, prices and stock. Logged-out view defaults to Merter e-commerce operation."
+    },
+    {
+      "id": "happy-center",
+      "name": "Happy Center",
+      "officialUrl": "https://www.happycenter.com.tr/",
+      "catalogEvidence": [
+        "https://www.happycenter.com.tr/urunler"
+      ],
+      "publicCatalogVisible": true,
+      "regionalPricingVerified": true,
+      "authorizedAutomatedFeedVerified": false,
+      "status": "branch_selected_catalog_feed_permission_unverified",
+      "notes": "Resmî ürün sayfalarında ürün adı ve fiyatlar listeleniyor; ürünlerde şube seçimi bulunuyor. Fiyatların seçilen şubeye ait olduğu ve otomatik toplama izni ayrıca doğrulanmalı."
+    },
+    {
+      "id": "bizim-toptan",
+      "name": "Bizim Toptan",
+      "officialUrl": "https://www.bizimtoptan.com.tr/",
+      "catalogEvidence": [
+        "https://www.bizimtoptan.com.tr/bizim"
+      ],
+      "publicCatalogVisible": true,
+      "regionalPricingVerified": true,
+      "authorizedAutomatedFeedVerified": false,
+      "status": "delivery_or_pickup_region_catalog_feed_permission_unverified",
+      "notes": "Resmî sitede ürün, paket miktarı ve fiyat görüntüleniyor; mağaza/teslimat bölgesi seçimi mevcut. Tekli satış ve koliyle alım birim fiyatları ayrı saklanmalı; otomatik erişim izni doğrulanmadı."
+    },
+    {
+      "id": "tarim-kredi",
+      "name": "Tarım Kredi",
+      "officialUrl": "https://www.tkkoop.com.tr/",
+      "catalogEvidence": [
+        "https://www.tkkoop.com.tr/urun/tk-un-2-kg",
+        "https://www.tkkoop.com.tr/urun/tk-tel-sehriye-500-g"
+      ],
+      "publicCatalogVisible": true,
+      "regionalPricingVerified": false,
+      "authorizedAutomatedFeedVerified": false,
+      "status": "public_product_prices_branch_scope_and_feed_permission_unverified",
+      "notes": "Resmî ürün sayfalarında ürün miktarı ve fiyatı bulunuyor. Sitenin fiyatların bilgilendirme amaçlı olduğu ve bağlayıcı güncel fiyatın satış noktasında geçerli olabileceği uyarısı var; mağaza/ilçe kapsamı ayrıca doğrulanmalı."
     }
   ],
   "implementationGate": "Do not activate an automated adapter until a public official endpoint/feed is identified and its terms/permission and regional behavior are verified. No credentials, login sessions or anti-bot bypass.",
