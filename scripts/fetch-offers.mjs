@@ -34,6 +34,22 @@ function walk(node, out = []) {
   return out;
 }
 
+async function findPageImage(url) {
+  try {
+    const response = await fetch(url, {
+      headers: { "user-agent": "MarketRadarPublicPriceReader/1.0 (+https://volkancildir.github.io/Market-Radar/)", "accept": "text/html" },
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!response.ok) return null;
+    const html = (await response.text()).slice(0, 2_000_000);
+    const match = html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/i)
+      || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/i);
+    if (!match?.[1]) return null;
+    const imageUrl = new URL(match[1], url).href;
+    return imageUrl.startsWith("https://") ? imageUrl : null;
+  } catch { return null; }
+}
+
 for (const retailer of registry.retailers) {
   const url = retailer.fetchUrl ?? retailer.officialUrl;
   const row = { id: retailer.id, name: retailer.name, url, status: "failed", httpStatus: null, productsFound: 0, added: 0, error: null };
@@ -60,15 +76,17 @@ for (const retailer of registry.retailers) {
     for (const p of unique) {
       const productUrl = p.url ? new URL(p.url, url).href : url;
       const key = p.name.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
+      let imageUrl = p.image && /^https:\/\//i.test(p.image) ? p.image : null;
+      if (!imageUrl && productUrl !== url) imageUrl = await findPageImage(productUrl);
       const duplicate = offers.find(o => o.market === retailer.name && o.productName.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === key && o.price === p.price);
-      if (duplicate) { if (p.image && /^https:\/\//i.test(p.image)) duplicate.imageUrl = p.image; continue; }
+      if (duplicate) { if (imageUrl) duplicate.imageUrl = imageUrl; continue; }
       offers.push({
         id: "auto-" + retailer.id + "-" + (p.sku || Buffer.from(key).toString("base64url").slice(0, 18)),
         market: retailer.name,
         productName: p.name,
         packSize: null,
         brand: p.brand,
-        imageUrl: p.image && /^https:\/\//i.test(p.image) ? p.image : null,
+        imageUrl,
         price: p.price,
         originalPrice: null,
         currency: p.currency,
