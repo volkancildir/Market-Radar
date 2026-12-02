@@ -34,21 +34,46 @@
 </main>
 <footer><div class="footrow"><span>© 2026 MarketRadar · Bağımsız fiyat karşılaştırma projesi</span><span>Fiyatı görmeden sepete atma.</span></div></footer>
 <script>
-const products=[]; // Live offers will be loaded only from verified official-source adapters.
+let products=[]; // Loaded only from data/offers.json after official-source validation.
 const activeStores=new Set(["ŞOK","A101","BİM","Migros","CarrefourSA"]);
 const $=id=>document.getElementById(id);
 function money(v){return v.toLocaleString("tr-TR",{style:"currency",currency:"TRY"})}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){
- const q=$("search").value.toLocaleLowerCase("tr-TR").trim(),cat=$("category").value,brand=$("brand").value;
- let list=products.filter(p=>(!q||(p.name+" "+p.brand+" "+p.cat).toLocaleLowerCase("tr-TR").includes(q))&&(!cat||p.cat===cat)&&(!brand||p.brand===brand));
+ const q=$("search").value.toLocaleLowerCase("tr-TR").trim(),cat=$("category").value,brand=$("brand").value,province=$("province").value,district=$("district").value;
+ let list=products.map(p=>({...p,prices:p.prices.filter(x=>activeStores.has(x[0])&&(!province||x[2].province===province)&&(!district||x[2].district===district))})).filter(p=>p.prices.length&&(!q||(p.name+" "+p.brand+" "+p.cat).toLocaleLowerCase("tr-TR").includes(q))&&(!cat||p.cat===cat)&&(!brand||p.brand===brand));
  const sort=$("sortMobile").value||$("sort").value;
  list.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name,"tr"):sort==="high"?Math.max(...b.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),0)-Math.max(...a.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),0):Math.min(...a.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),Infinity)-Math.min(...b.prices.filter(x=>activeStores.has(x[0])).map(x=>x[1]),Infinity));
  $("count").textContent=list.length+" ürün · "+$("province").value+($("district").value?", "+$("district").value:"");
- $("products").innerHTML=list.length?list.map(p=>{const ps=p.prices.filter(x=>activeStores.has(x[0])).sort((a,b)=>a[1]-b[1]);return '<article class="card"><div class="producttop"><div class="pic">'+p.emoji+'</div><div><div class="pname">'+p.name+'</div><div class="meta">'+p.brand+' · '+p.qty+' · '+p.cat+'</div></div></div><div class="prices">'+(ps.length?ps.map((x,i)=>'<div class="price"><span class="market"><i class="dot" style="background:'+(["#e95c35","#ed6b27","#f2a900","#e53935","#1976b9"][["ŞOK","A101","BİM","Migros","CarrefourSA"].indexOf(x[0])])+'"></i>'+x[0]+(i===0?' <span class="tag">EN UCUZ</span>':'')+'</span><span class="amount '+(i===0?'best':'')+'">'+money(x[1])+'</span></div>').join(""):'<div class="meta">Market seçilmedi</div>')+'</div></article>'}).join(""):'<div class="empty">Henüz doğrulanmış canlı fiyat kaynağı bağlanmadı.<br>Marketlerin resmî kaynakları bağlandığında ürünler burada görünecek.</div>';
+ $("products").innerHTML=list.length?list.map(p=>{const ps=p.prices.sort((a,b)=>a[1]-b[1]);return '<article class="card"><div class="producttop"><div class="pic">🛒</div><div><div class="pname">'+esc(p.name)+'</div><div class="meta">'+esc(p.brand)+' · '+esc(p.qty)+' · '+esc(p.cat)+'</div></div></div><div class="prices">'+ps.map((x,i)=>{const o=x[2];return '<div class="price"><span class="market"><i class="dot" style="background:'+(['#e95c35','#ed6b27','#f2a900','#e53935','#1976b9'][['ŞOK','A101','BİM','Migros','CarrefourSA'].indexOf(x[0])])+'"></i>'+esc(x[0])+(i===0?' <span class="tag">EN UCUZ</span>':'')+'</span><span class="amount '+(i===0?'best':'')+'">'+money(x[1])+'</span></div><div class="meta"><a href="'+esc(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Resmî kaynak</a> · '+esc(o.priceType)+' · '+esc(new Date(o.checkedAt).toLocaleString("tr-TR"))+'</div>'}).join("")+'</div></article>'}).join(""):'<div class="empty">'+(products.length?'Seçtiğin il/ilçe ve filtrelerle eşleşen doğrulanmış fiyat bulunamadı.':'Henüz doğrulanmış canlı fiyat kaynağı bağlanmadı.<br>Marketlerin resmî kaynakları bağlandığında ürünler burada görünecek.')+'</div>';
 }
 $("stores").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset.store;if(s==="all"){const all=activeStores.size===5;activeStores.clear();if(!all)["ŞOK","A101","BİM","Migros","CarrefourSA"].forEach(x=>activeStores.add(x));$("stores").querySelectorAll(".store").forEach(x=>x.classList.toggle("active",!all));}else{activeStores.has(s)?activeStores.delete(s):activeStores.add(s);b.classList.toggle("active",activeStores.has(s));$("stores").querySelector('[data-store="all"]').classList.toggle("active",activeStores.size===5)}render()});
 ["search","category","brand","sort","sortMobile","province","district"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="sort")$("sortMobile").value=$("sort").value;if(id==="sortMobile")$("sort").value=$("sortMobile").value;render()}));
 render();
+async function loadOffers(){
+ try{
+  const response=await fetch("data/offers.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Teklif dosyası okunamadı");
+  const offers=await response.json();
+  if(!Array.isArray(offers))throw new Error("Teklif verisi geçersiz");
+  const grouped=new Map();
+  offers.forEach((o,i)=>{
+   if(!o||o.isDemo!==false||!["ŞOK","A101","BİM","Migros","CarrefourSA"].includes(o.market)||typeof o.price!=="number"||!Number.isFinite(o.price)||o.price<0||o.currency!=="TRY"||!o.sourceUrl||!o.checkedAt)return;
+   const hosts={"ŞOK":["sokmarket.com.tr","www.sokmarket.com.tr"],"A101":["a101.com.tr","www.a101.com.tr"],"BİM":["bim.com.tr","www.bim.com.tr"],"Migros":["migros.com.tr","www.migros.com.tr"],"CarrefourSA":["carrefoursa.com","www.carrefoursa.com"]};
+   let url;try{url=new URL(o.sourceUrl)}catch{return}
+   if(url.protocol!=="https:"||!hosts[o.market].includes(url.hostname))return;
+   const key=o.barcode?"gtin:"+o.barcode:"unmatched:"+o.market+":"+(o.sourceProductId||o.sourceUrl)+":"+(o.province||"") +":"+(o.district||"")+":"+(o.storeId||"");
+   if(!grouped.has(key))grouped.set(key,{name:o.productName,brand:o.brand||"",cat:o.category||"Diğer",qty:o.quantity?(o.quantity+" "+(o.unit||"")):(o.unit||"Miktar belirtilmemiş"),emoji:"🛒",prices:[]});
+   grouped.get(key).prices.push([o.market,o.price,o]);
+  });
+  products=[...grouped.values()];
+  render();
+ }catch(error){
+  $("count").textContent="Fiyat verisi şu anda okunamadı";
+  $("products").innerHTML='<div class="empty">Resmî fiyat dosyası okunamadı. Eski veya örnek fiyat gösterilmiyor.</div>';
+ }
+}
+loadOffers();
 </script>
 </body>
 </html>
