@@ -1,8 +1,98 @@
 import { readFile, writeFile } from "node:fs/promises";
-const registry=JSON.parse(await readFile("data/source-registry.json","utf8"));
-const offers=JSON.parse(await readFile("data/offers.json","utf8"));
-const report={checkedAt:new Date().toISOString(),sources:[]};
-function collectProducts(node,out=[]){if(!node||typeof node!=="object")return out;if(Array.isArray(node)){for(const x of node)collectProducts(x,out);return out;}const type=node["@type"];if(type==="Product"||(Array.isArray(type)&&type.includes("Product"))){const p=node.offers?.price??node.offers?.[0]?.price??node.price;if(node.name&&p!=null&&Number.isFinite(Number(String(p).replace(",","."))))out.push({name:node.name,price:Number(String(p).replace(",",".")),sku:node.sku??node.gtin13??node.productID??null,url:node.url??null,brand:typeof node.brand==="string"?node.brand:node.brand?.name??null});}for(const v of Object.values(node))if(v&&typeof v==="object")collectProducts(v,out);return out;}
-for(const retailer of registry.retailers){const row={id:retailer.id,name:retailer.name,url:retailer.fetchUrl??retailer.officialUrl,status:"failed",httpStatus:null,productsFound:0,error:null};try{const res=await fetch(row.url,{headers:{"user-agent":"MarketRadarPriceResearch/1.0 (public official page reader)","accept":"text/html,application/xhtml+xml"}});row.httpStatus=res.status;if(!res.ok)throw new Error("HTTP "+res.status);const html=await res.text();if(html.length>8_000_000)throw new Error("HTML size limit exceeded");const matches=[...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];const products=[];for(const m of matches){try{collectProducts(JSON.parse(m[1]),products)}catch{}}const unique=[...new Map(products.map(p=>[p.sku||p.name,p])).values()];row.productsFound=unique.length;row.status=unique.length?"structured_products_found":"page_reached_no_public_product_schema";row.sampleProducts=unique.slice(0,8);row.note=unique.length?"Yapılandırılmış Product fiyatları bulundu; ürün/gramaj eşleştirmesi ayrıca doğrulanmalı.":"Sayfa açıldı ancak otomatik aktarım için güvenilir Product+Offer şeması bulunamadı; tahmin yapılmadı.";}catch(e){row.error=String(e.message||e);row.status="fetch_failed";}report.sources.push(row);}
-await writeFile("data/fetch-report.json",JSON.stringify(report,null,2)+"\n");
-console.log(JSON.stringify(report,null,2));
+
+const registry = JSON.parse(await readFile("data/source-registry.json", "utf8"));
+const offers = JSON.parse(await readFile("data/offers.json", "utf8"));
+const report = { checkedAt: new Date().toISOString(), sources: [] };
+
+function parsePrice(value) {
+  if (typeof value === "number") return value;
+  if (typeof value !== "string") return null;
+  const normalized = value.replace(/[^0-9,.-]/g, "").replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", ".");
+  const n = Number(normalized);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+function walk(node, out = []) {
+  if (!node || typeof node !== "object") return out;
+  if (Array.isArray(node)) { for (const item of node) walk(item, out); return out; }
+  const type = node["@type"];
+  const isProduct = type === "Product" || (Array.isArray(type) && type.includes("Product"));
+  if (isProduct && node.name) {
+    const rawOffers = Array.isArray(node.offers) ? node.offers : [node.offers ?? {}];
+    const priceOffer = rawOffers.find(x => x && (x.price != null || x.lowPrice != null));
+    const price = parsePrice(priceOffer?.price ?? priceOffer?.lowPrice ?? node.price);
+    if (price != null) out.push({
+      name: String(node.name).trim(),
+      price,
+      sku: node.sku ?? node.gtin13 ?? node.productID ?? null,
+      url: node.url ?? priceOffer?.url ?? null,
+      brand: typeof node.brand === "string" ? node.brand : node.brand?.name ?? null,
+      currency: priceOffer?.priceCurrency ?? "TRY"
+    });
+  }
+  for (const value of Object.values(node)) if (value && typeof value === "object") walk(value, out);
+  return out;
+}
+
+for (const retailer of registry.retailers) {
+  const url = retailer.fetchUrl ?? retailer.officialUrl;
+  const row = { id: retailer.id, name: retailer.name, url, status: "failed", httpStatus: null, productsFound: 0, added: 0, error: null };
+  try {
+    const response = await fetch(url, {
+      headers: {
+        "user-agent": "MarketRadarPublicPriceReader/1.0 (+https://volkancildir.github.io/Market-Radar/)",
+        "accept": "text/html,application/xhtml+xml"
+      },
+      signal: AbortSignal.timeout(25000)
+    });
+    row.httpStatus = response.status;
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const html = await response.text();
+    if (html.length > 8_000_000) throw new Error("HTML size limit exceeded");
+    const scripts = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+    const found = [];
+    for (const match of scripts) {
+      try { walk(JSON.parse(match[1]), found); } catch { /* invalid JSON-LD is ignored, not guessed */ }
+    }
+    const unique = [...new Map(found.map(p => [p.sku || p.name, p])).values()];
+    row.productsFound = unique.length;
+    const checkedAt = new Date().toISOString();
+    for (const p of unique) {
+      const productUrl = p.url ? new URL(p.url, url).href : url;
+      const key = p.name.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
+      const duplicate = offers.some(o => o.market === retailer.name && o.productName.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === key && o.price === p.price);
+      if (duplicate) continue;
+      offers.push({
+        id: "auto-" + retailer.id + "-" + (p.sku || Buffer.from(key).toString("base64url").slice(0, 18)),
+        market: retailer.name,
+        productName: p.name,
+        packSize: null,
+        brand: p.brand,
+        price: p.price,
+        originalPrice: null,
+        currency: p.currency,
+        priceType: "normal",
+        sourceUrl: productUrl,
+        checkedAt,
+        region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı",
+        district: null,
+        sourceMethod: "official-jsonld-product-offer",
+        sourceNote: "Otomatik okuyucu tarafından resmî sayfadaki JSON-LD Product/Offer alanından alındı.",
+        verification: "official-structured-data",
+        automatedRefresh: "public-jsonld"
+      });
+      row.added++;
+    }
+    row.status = unique.length ? "structured_products_found" : "page_reached_no_public_product_schema";
+    row.note = unique.length
+      ? "Resmî JSON-LD Product/Offer alanları bulundu; otomatik kayıtlar eklendi."
+      : "Sayfa açıldı ancak güvenilir Product+Offer şeması bulunamadı. Fiyat üretilmedi.";
+    row.sampleProducts = unique.slice(0, 5).map(p => ({ name: p.name, price: p.price }));
+  } catch (error) {
+    row.error = String(error?.message ?? error);
+    row.status = "fetch_failed";
+  }
+  report.sources.push(row);
+}
+await writeFile("data/offers.json", JSON.stringify(offers, null, 2) + "\n");
+await writeFile("data/fetch-report.json", JSON.stringify(report, null, 2) + "\n");
+console.log(JSON.stringify(report, null, 2));
