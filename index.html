@@ -66,9 +66,10 @@ async function init(){
    fetch("data/offers.json").then(r=>r.json()),
    fetch("data/source-registry.json").then(r=>r.json()),
    fetch("data/locations.json").then(r=>r.json()),
-   fetch("data/fetch-report.json").then(r=>r.json()).catch(()=>({sources:[]}))
+   fetch("data/fetch-report.json").then(r=>r.json()).catch(()=>({sources:[]})),
+   fetch("data/categories.json").then(r=>r.json()).catch(()=>({categories:[]}))
   ]);
-  offers=a;registry=b;renderMarkets();renderProducts();
+  offers=a;registry=b;taxonomy=t.categories||[];renderFilters();renderMarkets();renderProducts();
   const failed=(r.sources||[]).filter(x=>x.status==="fetch_failed").map(x=>x.name);
   const noSchema=(r.sources||[]).filter(x=>x.status==="page_reached_no_public_product_schema").map(x=>x.name);
   const readable=(r.sources||[]).filter(x=>x.status==="structured_products_found").map(x=>x.name);
