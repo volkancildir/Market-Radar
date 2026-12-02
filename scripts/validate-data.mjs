@@ -7,16 +7,19 @@ const offers = await readJson("data/offers.json");
 const locations = await readJson("data/locations.json");
 const taxonomy = await readJson("data/categories.json");
 
-const allowedMarkets = new Set(["ŞOK", "A101", "BİM", "Migros", "CarrefourSA"]);
+const allowedMarkets = new Set(["Migros", "CarrefourSA", "A101", "ŞOK", "BİM", "Happy Center", "Bizim Toptan", "Tarım Kredi"]);
 const officialHosts = {
   "ŞOK": ["sokmarket.com.tr", "www.sokmarket.com.tr"],
   "A101": ["a101.com.tr", "www.a101.com.tr"],
   "BİM": ["bim.com.tr", "www.bim.com.tr"],
   "Migros": ["migros.com.tr", "www.migros.com.tr"],
-  "CarrefourSA": ["carrefoursa.com", "www.carrefoursa.com"]
+  "CarrefourSA": ["carrefoursa.com", "www.carrefoursa.com"],
+  "Happy Center": ["happycenter.com.tr", "www.happycenter.com.tr"],
+  "Bizim Toptan": ["bizimtoptan.com.tr", "www.bizimtoptan.com.tr"],
+  "Tarım Kredi": ["tkkoop.com.tr", "www.tkkoop.com.tr"]
 };
 
-assert.equal(registry.retailers.length, 5, "Kaynak kaydında beş market bulunmalı.");
+assert.equal(registry.retailers.length, 8, "Kaynak kaydında sekiz market bulunmalı.");
 assert.ok(Array.isArray(offers), "data/offers.json bir dizi olmalı.");
 assert.equal(locations.provinces.length, 81, "Konum verisinde 81 il bulunmalı.");
 assert.equal(locations.districts.length, 973, "Konum verisinde 973 ilçe bulunmalı.");
