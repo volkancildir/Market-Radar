@@ -1,85 +1,100 @@
 {
-  "checkedAt": "2026-12-02T18:00:00+03:00",
+  "checkedAt": "2026-12-02T15:37:30.980Z",
   "sources": [
     {
       "id": "migros",
       "name": "Migros",
       "url": "https://www.migros.com.tr/migros-uht-yagli-sut-1-l-p-a805d5",
-      "status": "not_run_in_github_action_yet",
-      "httpStatus": null,
-      "productsFound": 0,
+      "status": "structured_products_found",
+      "httpStatus": 200,
+      "productsFound": 1,
+      "added": 1,
       "error": null,
-      "note": "İlk resmî sayfa incelemesi; otomatik JSON-LD okuyucu ilk Actions çalıştırmasında test edilecek."
+      "note": "Resmî JSON-LD Product/Offer alanları bulundu; otomatik kayıtlar eklendi.",
+      "sampleProducts": [
+        {
+          "name": "Migros %3 Yağlı Uht Süt 1 L",
+          "price": 52.75
+        }
+      ]
     },
     {
       "id": "carrefoursa",
       "name": "CarrefourSA",
       "url": "https://www.carrefoursa.com/sut-ve-sut-urunleri/c/9006",
-      "status": "not_run_in_github_action_yet",
-      "httpStatus": null,
+      "status": "fetch_failed",
+      "httpStatus": 403,
       "productsFound": 0,
-      "error": null,
-      "note": "İlk resmî sayfa incelemesi; otomatik JSON-LD okuyucu ilk Actions çalıştırmasında test edilecek."
+      "added": 0,
+      "error": "HTTP 403"
     },
     {
       "id": "a101",
       "name": "A101",
       "url": "https://www.a101.com.tr/kapida/markalar/kahve-dunyasi",
-      "status": "not_run_in_github_action_yet",
-      "httpStatus": null,
+      "status": "fetch_failed",
+      "httpStatus": 403,
       "productsFound": 0,
-      "error": null,
-      "note": "İlk resmî sayfa incelemesi; otomatik JSON-LD okuyucu ilk Actions çalıştırmasında test edilecek."
+      "added": 0,
+      "error": "HTTP 403"
     },
     {
       "id": "sok",
       "name": "ŞOK",
       "url": "https://www.sokmarket.com.tr/",
-      "status": "not_run_in_github_action_yet",
-      "httpStatus": null,
+      "status": "fetch_failed",
+      "httpStatus": 403,
       "productsFound": 0,
-      "error": null,
-      "note": "İlk resmî sayfa incelemesi; otomatik JSON-LD okuyucu ilk Actions çalıştırmasında test edilecek."
+      "added": 0,
+      "error": "HTTP 403"
     },
     {
       "id": "bim",
       "name": "BİM",
       "url": "https://www.bim.com.tr/default?Bim_AktuelTarihKey=1721",
-      "status": "not_run_in_github_action_yet",
-      "httpStatus": null,
+      "status": "page_reached_no_public_product_schema",
+      "httpStatus": 200,
       "productsFound": 0,
+      "added": 0,
       "error": null,
-      "note": "İlk resmî sayfa incelemesi; otomatik JSON-LD okuyucu ilk Actions çalıştırmasında test edilecek."
+      "note": "Sayfa açıldı ancak güvenilir Product+Offer şeması bulunamadı. Fiyat üretilmedi.",
+      "sampleProducts": []
     },
     {
       "id": "happy-center",
       "name": "Happy Center",
       "url": "https://www.happycenter.com.tr/",
-      "status": "not_run_in_github_action_yet",
-      "httpStatus": null,
+      "status": "page_reached_no_public_product_schema",
+      "httpStatus": 200,
       "productsFound": 0,
+      "added": 0,
       "error": null,
-      "note": "İlk resmî sayfa incelemesi; otomatik JSON-LD okuyucu ilk Actions çalıştırmasında test edilecek."
+      "note": "Sayfa açıldı ancak güvenilir Product+Offer şeması bulunamadı. Fiyat üretilmedi.",
+      "sampleProducts": []
     },
     {
       "id": "bizim-toptan",
       "name": "Bizim Toptan",
       "url": "https://www.bizimtoptan.com.tr/",
-      "status": "not_run_in_github_action_yet",
-      "httpStatus": null,
+      "status": "page_reached_no_public_product_schema",
+      "httpStatus": 200,
       "productsFound": 0,
+      "added": 0,
       "error": null,
-      "note": "İlk resmî sayfa incelemesi; otomatik JSON-LD okuyucu ilk Actions çalıştırmasında test edilecek."
+      "note": "Sayfa açıldı ancak güvenilir Product+Offer şeması bulunamadı. Fiyat üretilmedi.",
+      "sampleProducts": []
     },
     {
       "id": "tarim-kredi",
       "name": "Tarım Kredi Market",
       "url": "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
-      "status": "not_run_in_github_action_yet",
-      "httpStatus": null,
+      "status": "page_reached_no_public_product_schema",
+      "httpStatus": 200,
       "productsFound": 0,
+      "added": 0,
       "error": null,
-      "note": "İlk resmî sayfa incelemesi; otomatik JSON-LD okuyucu ilk Actions çalıştırmasında test edilecek."
+      "note": "Sayfa açıldı ancak güvenilir Product+Offer şeması bulunamadı. Fiyat üretilmedi.",
+      "sampleProducts": []
     }
   ]
 }
