@@ -39,6 +39,14 @@ function catFor(n){
  };
  const word=(words)=>new RegExp("(^|[^a-z0-9çğıöşü])(?:"+words+")(?=$|[^a-z0-9çğıöşü])","i").test(v);
  const inc=(...terms)=>terms.some(x=>v.includes(x));
+ // Audited exceptions: baby foods, cooking utensils, pantry sugar, and prepared desserts.
+ if(inc("hipp","hero baby","hero goodies","gerber","aptamil","bebelac","sma optipro","milupa","hünnap","hunap") &&
+    inc("bisküvi","biskuvi","kraker","gevrek","diş tekerciği","meyve bar","meyveli lokma","pouch","püre","püresi","ek besin","ek gıda","mama","bebek","devam sütü","bebek sütü","sütlaç")) return "bebek";
+ if(inc("tava peyniri")) return "sut-kahvalti";
+ if(inc("kristal şeker","toz şeker","pudra şekeri","küp şeker")) return "temel-gida";
+ if(inc("puding","sütlaç","muhallebi","supangle","krem şanti","cool dream","kek karışımı","kek mix","pasta kreması","glazür","topping","köstebek pasta","şelalesi","krep","waffle","pancake","poğaça karışımı")) return "firin-hazir";
+ if(inc("dondurulmuş","donuk","superfresh","patates kroket","bezelye 450","ıspanak 450","garnitür 450","süt mısır 450","tatlı beyaz soğan")) return "firin-hazir";
+
  // Product-specific catalogue corrections run before broad keyword matching.
  if(inc("bademli içecek","bitkisel içecek")) return "sut-kahvalti";
  if(inc("3'ü1","3ü1","3'ü 1","nesquik","coffee mate","maltlı içecek","malt içeceği","elma aromalı granül","portakal aromalı granül","granül içecek","mango şeftali aromalı avokado yaprağı","form mango","avokado yaprağı","yeşilçay","yeşil çay","siyah çay","bardak poşet çay","süzen poşet","demlik poşet","çaykur","lipton","doğuş","tazedem","ahmad tea","teekanne","herby","pekoe","ceylon tea","türk kahvesi","filtre kahve","hazır kahve","kapsül kahve","çekirdek kahve","nescafe","nescafé","jacobs","starbucks","davidoff","tchibo","kahve","çay","maden suyu","sıcak çikolata","soğuk kahve","meyve suyu","enerji içeceği","bubble tea")) return "icecek";
