@@ -34,7 +34,8 @@ for(const [i,o] of offers.entries()){
  const u=new URL(o.sourceUrl);
  assert.equal(u.protocol,"https:",at+" kaynak HTTPS olmalı");
  assert.ok(hosts[o.market].includes(u.hostname),at+" kaynak resmî market alan adı değil");
- assert.ok(o.sourceMethod&&o.sourceNote,at+" veri kökeni açıklanmalı");\n assert.ok(["official-page-observed","official-structured-data"].includes(o.verification),at+" doğrulama yöntemi belirtilmeli");
+ assert.ok(o.sourceMethod&&o.sourceNote,at+" veri kökeni açıklanmalı");
+ assert.ok(["official-page-observed","official-structured-data"].includes(o.verification),at+" doğrulama yöntemi belirtilmeli");
  const k=[o.market,o.productName,o.packSize||"",o.price,o.sourceUrl].join("|");
  assert.ok(!seen.has(k),at+" yinelenen fiyat kaydı");seen.add(k);
 }
