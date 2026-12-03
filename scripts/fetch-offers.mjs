@@ -264,17 +264,17 @@ function extractCatalogPageLinks(html, pageUrl) {
   const origin = new URL(pageUrl).origin;
   const host = new URL(pageUrl).hostname;
   const found = new Set();
-  for (const m of html.matchAll(/<a\\b([^>]*)href=["']([^"'#]+)["']([^>]*)>/gi)) {
+  for (const m of html.matchAll(/<a\b([^>]*)href=["']([^"'#]+)["']([^>]*)>/gi)) {
     const attrs = m[1] + " " + m[3];
     const href = absoluteUrl(m[2], pageUrl);
     if (!href || new URL(href).origin !== origin) continue;
     const u = new URL(href), path = u.pathname;
-    const isProduct = /\\/(?:urun|product|p)\\//i.test(path) || /(?:_p-[a-z0-9]{4,}|-p-[a-z0-9]{4,})/i.test(path);
+    const isProduct = /\/(?:urun|product|p)\//i.test(path) || /(?:_p-[a-z0-9]{4,}|-p-[a-z0-9]{4,})/i.test(path);
     if (isProduct) continue;
     const isPagination = /(?:^|[?&])(?:page|p|currentPage|pageNo|sayfa|offset|startIndex)=/i.test(u.search) || /rel=["']?next/i.test(attrs);
-    const isA101Category = host.endsWith("a101.com.tr") && /^\\/kapida\\/(?!product(?:[/?]|$)|search(?:[/?]|$)|kampanyalar)/i.test(path);
+    const isA101Category = host.endsWith("a101.com.tr") && /^\/kapida\/(?!product(?:[/?]|$)|search(?:[/?]|$)|kampanyalar)/i.test(path);
     const isSokCategory = host.endsWith("sokmarket.com.tr") && /-(?:c|sgrp|pgrp)-[a-z0-9-]+$/i.test(path);
-    const isCarrefourCategory = host.endsWith("carrefoursa.com") && (/\\/c\\/\\d+\\/?$/i.test(path) || /-c-\\d+\\/?$/i.test(path));
+    const isCarrefourCategory = host.endsWith("carrefoursa.com") && (/\/c\/\d+\/?$/i.test(path) || /-c-\d+\/?$/i.test(path));
     if (isPagination || isA101Category || isSokCategory || isCarrefourCategory) found.add(u.href);
   }
   return [...found];
