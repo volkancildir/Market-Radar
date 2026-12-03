@@ -45,5 +45,15 @@ assert.equal(brandForDisplay({ productName: "TK ANADOLU ELMA SİRKESİ" }), "TK 
 assert.equal(brandForDisplay({ productName: "CIF LIMONLU TEMIZLEYICI" }), "Cif");
 assert.ok(html.includes("Marka: <b>"), "Product cards must show brand");
 assert.ok(html.includes("Market: <b>"), "Product cards must show retailer");
+const collector = fs.readFileSync("scripts/fetch-offers.mjs", "utf8");
+const urlStart = collector.indexOf("function absoluteUrl(value, base) {");
+const urlEnd = collector.indexOf("\\nfunction typeHas", urlStart);
+assert.ok(urlStart >= 0 && urlEnd > urlStart, "Could not find absoluteUrl helper");
+const absoluteUrl = vm.runInNewContext(collector.slice(urlStart, urlEnd) + "\\nabsoluteUrl", { URL });
+assert.equal(absoluteUrl("null", "https://www.bim.com.tr/"), null);
+assert.equal(absoluteUrl("/null", "https://www.bim.com.tr/"), null);
+assert.equal(absoluteUrl("undefined", "https://www.bim.com.tr/"), null);
+assert.equal(absoluteUrl("/Categories/100/aktuel-urunler.aspx", "https://www.bim.com.tr/"), "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx");
+
 
 console.log("Validated " + inlineScripts.length + " inline script(s), " + cases.length + " category cases, brand fallbacks, and product-card retailer/brand labels.");
