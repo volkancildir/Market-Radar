@@ -90,7 +90,8 @@ function visibleProductPrice(html, pageUrl) {
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/\s+/g, " ");
-  const normalizedRegion = region.replace(/(\d+[,.])\s+(\d{2})(?=\s*(?:₺|TL)\b)/gi, "$1$2");\n  const priceMatches = [...normalizedRegion.matchAll(/(\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:[.,]\d{1,2})?)\s*(?:₺|TL)\b/gi)];
+  const normalizedRegion = region.replace(/(\d+[,.])\s+(\d{2})(?=\s*(?:₺|TL)\b)/gi, "$1$2");
+  const priceMatches = [...normalizedRegion.matchAll(/(\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:[.,]\d{1,2})?)\s*(?:₺|TL)\b/gi)];
   const price = parsePrice(priceMatches[0]?.[1] ?? null);
   if (!price) return null;
   const image = firstProductImage(html, pageUrl);
