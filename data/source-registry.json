@@ -18,7 +18,10 @@
       "fetchUrl": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
       "status": "official_all_products_catalogue",
       "priceAvailability": "observed",
-      "note": "Resmî tüm ürünler kataloğunda 10 binden fazla ürün listeleniyor; kart fiyatı ve CarrefourSA Kart koşullu fiyatı ayrı tutulmalı."
+      "note": "Resmî tüm ürünler kataloğunda 10 binden fazla ürün listeleniyor; kart fiyatı ve CarrefourSA Kart koşullu fiyatı ayrı tutulmalı.",
+      "fetchUrls": [
+        "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
+      ]
     },
     {
       "id": "a101",
@@ -33,7 +36,9 @@
         "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
         "https://www.a101.com.tr/kapida/atistirmalik/helva",
         "https://www.a101.com.tr/kapida/dondurma/kap-urunler",
-        "https://www.a101.com.tr/kapida/donuk-hazir-yemek-meze/hazir-tatli"
+        "https://www.a101.com.tr/kapida/donuk-hazir-yemek-meze/hazir-tatli",
+        "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
+        "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ]
     },
     {
@@ -43,7 +48,14 @@
       "fetchUrl": "https://www.sokmarket.com.tr/market-c-10",
       "status": "official_all_products_category",
       "priceAvailability": "observed",
-      "note": "Resmî Cepte ŞOK Market kategorisi ürün ve fiyat listesi gösteriyor; sepet koşullu fiyatlar normal fiyattan ayrı tutulmalı."
+      "note": "Resmî Cepte ŞOK Market kategorisi ürün ve fiyat listesi gösteriyor; sepet koşullu fiyatlar normal fiyattan ayrı tutulmalı.",
+      "fetchUrls": [
+        "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
+        "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
+        "https://www.sokmarket.com.tr/win-kazandiran-urunler-pgrp-f353cf31-f728-425e-a453-5774219a76b8",
+        "https://www.sokmarket.com.tr/50-tl-ve-uzeri-indirimli-urunler-pgrp-11d42a6b-df28-4fe6-b1a3-7ad6b8d7f9a0",
+        "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130"
+      ]
     },
     {
       "id": "bim",
