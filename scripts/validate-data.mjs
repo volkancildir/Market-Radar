@@ -22,6 +22,20 @@ assert.ok(html.includes("function renderCategoryList()") && html.includes("data/
 assert.ok(html.includes("marketfiyati.org.tr"),"TÜBİTAK Market Fiyatı resmî referansı arayüzde bulunmalı.");
 assert.ok(registry.publicPricePlatform?.url==="https://marketfiyati.org.tr/","TÜBİTAK resmî kaynak kaydı eksik.");
 for(const r of registry.retailers){assert.ok(allowed.has(r.name));assert.ok(r.officialUrl.startsWith("https://"));}
+// Regression tests for the category mistakes reported in the UI.
+const categoryFn = inlineScript.match(/function catFor\(n\)\{[\s\S]*?\n\}/)?.[0];
+assert.ok(categoryFn, "Category classifier must be present.");
+const classify = new Script(categoryFn + "; catFor").runInNewContext();
+for (const [name, expected] of [
+ ["Cif Krem Temizleyici 750 ml","temizlik"],
+ ["ROOC Meyve Sebze Bıçağı","ev-yasam"],
+ ["Elma","meyve-sebze"],
+ ["Elma Aromalı Granül 300 G","icecek"],
+ ["Meyve Suyu 1 L","icecek"],
+ ["Çikolatalı Kahve 10'lu","icecek"],
+ ["Sütlü Çikolata 80 G","atistirmalik"],
+ ["Taze Domates 1 Kg","meyve-sebze"]
+]) assert.equal(classify(name), expected, "Yanlış kategori: " + name);
 const seen=new Set();
 for(const [i,o] of offers.entries()){
  const at="offers["+i+"]";
