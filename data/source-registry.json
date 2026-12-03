@@ -24,10 +24,10 @@
       "id": "a101",
       "name": "A101",
       "officialUrl": "https://www.a101.com.tr/kapida",
-      "fetchUrl": "https://www.a101.com.tr/kapida/markalar/kahve-dunyasi",
-      "status": "official_online_prices_observed",
+      "fetchUrl": "https://www.a101.com.tr/kapida",
+      "status": "official_online_catalogue_landing",
       "priceAvailability": "observed",
-      "note": "A101 Kapıda marka sayfalarında ürün/fiyat listeleri mevcut. Fiyatlar A101 Kapıda, A101 Ekstra ve fiziksel mağazada farklı olabilir."
+      "note": "Resmî A101 Kapıda giriş sayfası kategori keşfi için taranır. Fiyat/ürün kaydı yalnızca sayfada açıkça doğrulanırsa eklenir; mağaza ve A101 Ekstra fiyatları karıştırılmaz."
     },
     {
       "id": "sok",
