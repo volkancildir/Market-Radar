@@ -114,8 +114,8 @@ function extractCatalogCardProducts(html, pageUrl) {
       if (!name || name.length < 4 || !price || /AKTÜEL ÜRÜNLER|İNDİRİM|BİM’E ÖZEL MARKALAR/i.test(name)) continue;
       const previous = headings[i - 1];
       const brand = previous && start - previous.index < 220 ? cleanText(previous[1]) : null;
-      const imageRaw = block.match(/<img[^>]+(?:src|data-src|data-lazy-src)=["']([^"']+)["']/i)?.[1] ?? null;
-      const image = imageRaw && !/^(?:null|undefined|#|about:blank)$/i.test(imageRaw.trim()) ? imageRaw : null;
+      const imageRaw = block.match(/<img[^>]+(?:data-zoom-image|data-original|data-src|data-lazy-src|srcset|src)=["']([^"']+)["']/i)?.[1]?.split(",")[0]?.trim().split(/\s+/)[0] ?? null;
+      const image = imageRaw && !/(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(imageRaw.trim()) && !/^(?:#|about:blank)$/i.test(imageRaw.trim()) ? imageRaw : null;
       const href = block.match(/<a\b[^>]*href=["']([^"']+)["']/i)?.[1] ?? null;
       results.push({
         name: brand && brand.length < 35 && brand !== name ? brand + " " + name : name,
@@ -133,8 +133,8 @@ function extractCatalogCardProducts(html, pageUrl) {
       const name = cleanText(label.replace(match?.[0] ?? "", "")).replace(/[|·–-]+\s*$/, "").trim();
       if (!price || name.length < 7 || /BÜLTENİ İNDİR|ÜRÜNLERİNİ GÖR/i.test(name)) continue;
       const href = anchor[1].match(/\bhref=["']([^"']+)["']/i)?.[1] ?? null;
-      const imageRaw = anchor[2].match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1] ?? null;
-      const image = imageRaw && !/^(?:null|undefined|#|about:blank)$/i.test(imageRaw.trim()) ? imageRaw : null;
+      const imageRaw = anchor[2].match(/<img[^>]+(?:data-zoom-image|data-original|data-src|data-lazy-src|srcset|src)=["']([^"']+)["']/i)?.[1]?.split(",")[0]?.trim().split(/\s+/)[0] ?? null;
+      const image = imageRaw && !/(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(imageRaw.trim()) && !/^(?:#|about:blank)$/i.test(imageRaw.trim()) ? imageRaw : null;
       results.push({
         name, price, currency: "TRY", sku: null, brand: null, image,
         url: absoluteUrl(href, pageUrl) ?? pageUrl,
