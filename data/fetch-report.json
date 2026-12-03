@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-03T01:04:58.976Z",
-  "strategy": "official-sitemap-category-product-pages",
+  "checkedAt": "2026-12-03T01:15:19.374Z",
+  "strategy": "incremental-15-minute-price-refresh",
   "limits": {
-    "maxProductPagesPerRetailer": 1500,
+    "maxProductPagesPerRetailer": 40,
     "maxSitemaps": 80,
     "concurrency": 3
   },
@@ -16,39 +16,39 @@
       ],
       "status": "products_extracted",
       "httpStatus": 200,
-      "sitemapUrlsFound": 1500,
-      "pagesAttempted": 1501,
-      "pagesRead": 1501,
-      "productsFound": 1501,
-      "added": 938,
+      "sitemapUrlsFound": 0,
+      "pagesAttempted": 41,
+      "pagesRead": 41,
+      "productsFound": 41,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 938,
-      "updatedRecords": 563,
-      "lastAttemptAt": "2026-12-03T01:05:17.649Z",
+      "newRecords": 0,
+      "updatedRecords": 41,
+      "lastAttemptAt": "2026-12-03T01:15:19.377Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Eti Cicibebe Şekersiz Ekmek 125 G",
-          "price": 69.9
+          "name": "Hasek Kuzu Kokoreç 200 G",
+          "price": 299.95
         },
         {
-          "name": "Ekmek Dünyası Favori Dilimli Lavaş 200 G",
-          "price": 69.95
+          "name": "Pınar EkoBurger 545 G",
+          "price": 649.95
         },
         {
-          "name": "Uno Süper Tost Ekmeği 470 G",
-          "price": 125.95
+          "name": "Pınar Gurme Burger 450 G",
+          "price": 866.95
         },
         {
-          "name": "Uno Süper Sandviç Klasik 4'lü 400 G",
-          "price": 122.95
+          "name": "Pınar Akçaabat Köfte 400 G",
+          "price": 699.95
         },
         {
-          "name": "Asrın Tandırı Tam Buğday & Siyez Lavaş 10'lu 330 G",
-          "price": 133.95
+          "name": "Pınar Köfte Tekirdağ 390 G",
+          "price": 713.95
         }
       ]
     },
@@ -59,10 +59,10 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 1,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -70,30 +70,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-03T01:10:05.300Z",
-      "errors": [
-        {
-          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.carrefoursa.com/robots.txt",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.carrefoursa.com/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.carrefoursa.com/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "categoryProductLinksFound": 0,
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "a101",
@@ -106,10 +85,10 @@
         "https://www.a101.com.tr/kapida/dondurma/kap-urunler",
         "https://www.a101.com.tr/kapida/donuk-hazir-yemek-meze/hazir-tatli"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 5,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -117,46 +96,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-03T01:10:06.044Z",
-      "errors": [
-        {
-          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/atistirmalik/helva",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/dondurma/kap-urunler",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/donuk-hazir-yemek-meze/hazir-tatli",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.a101.com.tr/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "categoryProductLinksFound": 0,
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "sok",
@@ -165,10 +107,10 @@
       "seedUrls": [
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 1,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -176,30 +118,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-03T01:10:07.176Z",
-      "errors": [
-        {
-          "url": "https://www.sokmarket.com.tr/market-c-10",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.sokmarket.com.tr/robots.txt",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "categoryProductLinksFound": 0,
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "bim",
@@ -219,18 +140,9 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-03T01:10:08.847Z",
+      "lastAttemptAt": "2026-12-03T01:15:26.835Z",
       "errors": [],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.bim.com.tr/sitemap.xml",
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/sitemap_index.xml",
-          "error": "HTTP 404"
-        }
-      ],
+      "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
@@ -267,17 +179,17 @@
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 89,
-      "pagesRead": 89,
+      "pagesAttempted": 42,
+      "pagesRead": 42,
       "productsFound": 97,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-03T01:10:12.646Z",
+      "lastAttemptAt": "2026-12-03T01:15:28.276Z",
       "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 87,
+      "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
@@ -313,8 +225,8 @@
       "BİM": 67,
       "Tarım Kredi": 87
     },
-    "refreshedThisRun": 1732,
-    "newThisRun": 938,
-    "updatedThisRun": 794
+    "refreshedThisRun": 272,
+    "newThisRun": 0,
+    "updatedThisRun": 272
   }
 }
