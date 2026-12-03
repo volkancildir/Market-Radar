@@ -49,26 +49,28 @@ function walkJsonLd(node, out, pageUrl) {
   for (const value of Object.values(node)) if (value && typeof value === "object") walkJsonLd(value, out, pageUrl);
 }
 function pageMeta(html, key) {
-  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\function extractProducts(html, pageUrl) {");
-  const a = html.match(new RegExp("<meta[^>]+(?:property|name)=[\"']" + escaped + "[\"'][^>]+content=[\"']([^\"']+)[\"']", "i"));
-  if (a) return a[1];
-  return html.match(new RegExp("<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+(?:property|name)=[\"']" + escaped + "[\"']", "i"))?.[1] ?? null;
+  for (const tag of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const attrs = {};
+    for (const m of tag[0].matchAll(/([a-z:-]+)\s*=\s*["']([^"']*)["']/gi)) attrs[m[1].toLowerCase()] = m[2];
+    if ((attrs.property || attrs.name) === key) return attrs.content ?? null;
+  }
+  return null;
 }
 function visibleProductPrice(html, pageUrl) {
   const path = new URL(pageUrl).pathname;
-  if (!/(?:\\/urun\\/|\\/product\\/|(?:_p-|[-_]p\\d{4,}|-p-[a-z0-9]{4,}))/i.test(path)) return null;
-  const h1 = html.match(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/i);
+  if (!/(\/urun\/|\/product\/|(?:_p-|[-_]p\d{4,}|-p-[a-z0-9]{4,}))/i.test(path)) return null;
+  const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
   const name = cleanText(h1?.[1] ?? pageMeta(html, "og:title") ?? pageMeta(html, "twitter:title"));
   if (!name) return null;
   const start = h1 ? html.indexOf(h1[0]) : 0;
   const region = html.slice(Math.max(0, start), Math.max(0, start) + 7000)
-    .replace(/<script\\b[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style\\b[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
-    .replace(/\\s+/g, " ");
-  const priceMatch = region.match(/(?:₺|TL)\\s*([0-9][0-9.,]*)|([0-9][0-9.,]*)\\s*(?:₺|TL)\\b/i);
+    .replace(/\s+/g, " ");
+  const priceMatch = region.match(/(?:₺|TL)\s*([0-9][0-9.,]*)|([0-9][0-9.,]*)\s*(?:₺|TL)\b/i);
   const price = parsePrice(priceMatch?.[1] ?? priceMatch?.[2]);
   if (!price) return null;
   const image = pageMeta(html, "og:image") ?? html.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1] ?? null;
