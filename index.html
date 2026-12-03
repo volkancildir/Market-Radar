@@ -32,22 +32,22 @@ function saveLocation(){const value=document.getElementById("districtChoice").va
 function changeLocation(value){if(!value)return;selectedLocation=value;try{localStorage.setItem(LOCATION_KEY,JSON.stringify({province:"İstanbul",district:value,updatedAt:new Date().toISOString()}));}catch(e){}syncLocationUI();toast("Konum güncellendi: "+value);}
 const money=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(n);
 function catFor(n){
- const v=String(n||"").toLocaleLowerCase("tr").replace(/[İI]/g,"i");
- const snackProduct=/(gofret|bisküvi|biskuvi|kraker|kek|brownie|browni|cips|kuruyemiş|sakız|şekerleme|lokum|marshmallow|çikolata kaplı|çikolatalı|çikolata)/;
- const beverageProduct=/(?:^|\s)(?:kahve|çay|içecek|nescafe|jacobs|lipton|çaykur|doğuş|tchibo|coca.?cola|pepsi|fanta|sprite|uludağ|beypazarı|erikli|sırma|red bull|monster|dimes|cappy|fruko|schweppes)(?:\s|$)|sıcak çikolata|soğuk kahve|soğuk çay|meyve suyu|enerji içeceği|3.?ü.?1 arada/;
+ const v=String(n||"").toLocaleLowerCase("tr").replace(/[İI]/g,"i").replace(/\s+/g," ").trim();
+ const beverageProduct=/(?:^|\s)(?:kahve|çay|içecek|kakao|granül|nescafe|jacobs|lipton|çaykur|doğuş|tchibo|coca.?cola|pepsi|fanta|sprite|uludağ|beypazarı|erikli|sırma|red bull|monster|dimes|cappy|fruko|schweppes)(?:\s|$)|sıcak çikolata|soğuk kahve|soğuk çay|meyve suyu|enerji içeceği|3.?ü.?1 arada|bitki çayı|meyve çayı/;
+ const snackProduct=/(gofret|bisküvi|biskuvi|kraker|kek|brownie|browni|cips|kuruyemiş|sakız|şekerleme|lokum|marshmallow|çikolata kaplı|çikolatalı|çikolata|protein bar|draje|wafer)/;
  if(snackProduct.test(v)&&!beverageProduct.test(v)) return "atistirmalik";
  const rules=[
   ["evcil-hayvan",/kedi|köpek|kuş yemi|kedi kumu|köpek maması|kedi maması|balık yemi/],
   ["bebek",/bebek|çocuk bezi|devam sütü|bebek maması|ıslak mendil bebek|(?:hipp|gerber|hero baby|milupa|bebelac|aptamil).*(?:püre|pouch|ek besin|kavanoz mama|diş kaşıyıcı|içecek)/],
-  ["temizlik",/cif|deterjan|kağıt havlu|tuvalet kağıdı|peçete|ıslak mendil|çöp poşeti|çamaşır suyu|bulaşık|yumuşatıcı|temizleyici|yağ çözücü|amonyak|dev havlu|pişirme kağıdı|omo|çamaşır|yüzey temiz|banyo temiz|cam temiz|kireç çözücü|makine temizleyici|sabun tozu/],
+  ["temizlik",/(?:^|\s)cif(?:\s|$)|deterjan|kağıt havlu|tuvalet kağıdı|peçete|ıslak mendil|çöp poşeti|çamaşır suyu|bulaşık|yumuşatıcı|temizleyici|yağ çözücü|amonyak|dev havlu|pişirme kağıdı|(?:^|\s)omo(?:\s|$)|çamaşır|yüzey temiz|banyo temiz|cam temiz|kireç çözücü|makine temizleyici|sabun tozu/],
   ["kisisel-bakim",/şampuan|sabun|deodorant|diş macunu|diş fırçası|duş jeli|parfüm|tıraş|hijyenik ped|el kremi|kolonya|colgate|emici külot|ağız bakım|vücut spreyi|saç kremi/],
-  ["ev-yasam",/tava|tencere|tabak|bardak|pil|oyuncak|kırtasiye|bahçe|matara|lamba|süpürge|buzluk|bıçak|bıçağı|makas|mikrodalga|buzdolabı poşet|mutfak gereci|saklama kabı|termos/],
+  ["ev-yasam",/tava|tencere|tabak|bardak|pil|oyuncak|kırtasiye|bahçe|matara|lamba|süpürge|buzluk|bıçak|bıçağı|makas|mikrodalga|buzdolabı poşet|mutfak gereci|saklama kabı|termos|meyve.?sebze seti/],
   ["et-balik-sarkuteri",/dana|kuzu|kıyma|kuşbaşı|tavuk|hindi|balık|sucuk|salam|sosis|pastırma|jambon|füme|köfte|burger|kebap|çipura|deniz ürünü|pirzola|kanat|but tavuk/],
   ["sut-kahvalti",/süt|ayran|yumurta|peynir|yoğurt|kefir|tereyağı|margarin|zeytin|(?:^|\s)bal(?:\s|$)|reçel|pekmez|labne|krema|tahin|helva|quark|krem şanti|puding|kaymak|lor/],
   ["firin-hazir",/dondurulmuş|dondurma|pizza|ekmek|lavaş|pide|bazlama|simit|poğaça|çorba|hazır çorba|hazır yemek|superfresh|börek|milföy|hamuru|lahmacun|mantı|patates kroket/],
-  ["icecek",/maden suyu|soda|içme suyu|sıcak çikolata|sıcak kakao|(?:^|\s)kakao(?:\s|$)|içecek|granül|yaprağı|nescafe|jacobs|lipton|çaykur|doğuş|tchibo|coca.?cola|pepsi|fanta|sprite|uludağ|beypazarı|erikli|sırma|hayat su|red bull|monster|dimes|cappy|fruko|schweppes|su 0,|(?:^|\s)kahve(?:\s|$)|(?:^|\s)çay(?:\s|$)|(?:^|\s)kola(?:\s|$)|gazoz|meyve suyu|elma suyu|portakal suyu|nektar|limonata|şalgam|enerji içeceği|soğuk çay|soğuk kahve|bitki çayı|ıhlamur|hibisküs|ekinezya|kuşburnu|salep|bubble tea|bademli içecek|bitkisel içecek|matcha|demlik poşet|süzen poşet|3.?ü.?1 arada|tonik|şerbet|sirke içeceği|mocha|nesquik|nescafé|starbucks|cafe crown/],
-  ["atistirmalik",/gofret|aromalı|çikolata|çikolatalı|bisküvi|biskuvi|kraker|kek|cips|kuruyemiş|fındık kreması|sakız|şekerleme|lokum|marshmallow|haribo|patlayan mısır|patlamalık mısır|granola|brownie|bounty|izmir bombası|protein bar|leblebi|yer fıstığı|antep fıstığı|browni|crax|olips|wafer|draje/],
-  ["temel-gida",/domates püresi|rendelenmiş domates|doğranmış domates|kurutulmuş domates|domatesli harç|(?:elma|armut|muz|kayısı|meyve|patates) püresi|(^|\s)un(\s|$)|pirinç|bulgur|makarna|şehriye|nohut|mercimek|beluga|kuru fasulye|barbunya|ayçiçek yağı|zeytinyağı|sıvı yağ|salça|şeker|tuz|karabiber|pul biber|toz biber|baharat|sirke|konserve|börülce|yulaf|kinoa|chia|keten tohumu|karabuğday|greçka|buğday|fasulye|bakliyat|tatlandırıcı|stevia|baldo|bakla|amarant|irmik|karnıyarık otu|ketçap|sos|lutenitsa|zeytin yağı/],
+  ["icecek",/maden suyu|soda|içme suyu|sıcak çikolata|sıcak kakao|(?:^|\s)kakao(?:\s|$)|içecek|granül|yaprağı|nescafe|jacobs|lipton|çaykur|doğuş|tchibo|coca.?cola|pepsi|fanta|sprite|uludağ|beypazarı|erikli|sırma|hayat su|red bull|monster|dimes|cappy|fruko|schweppes|su 0,|(?:^|\s)kahve(?:\s|$)|(?:^|\s)çay(?:\s|$)|(?:^|\s)kola(?:\s|$)|gazoz|meyve suyu|elma suyu|portakal suyu|nektar|limonata|şalgam|enerji içeceği|soğuk çay|soğuk kahve|bitki çayı|ıhlamur|hibisküs|ekinezya|kuşburnu|salep|bubble tea|bademli içecek|bitkisel içecek|matcha|demlik poşet|süzen poşet|3.?ü.?1 arada|tonik|şerbet|sirke içeceği|mocha|nesquik|nescafé|starbucks|cafe crown|meyve çayı/],
+  ["atistirmalik",/gofret|çikolata|çikolatalı|bisküvi|biskuvi|kraker|kek|cips|kuruyemiş|fındık kreması|sakız|şekerleme|lokum|marshmallow|haribo|patlayan mısır|patlamalık mısır|granola|brownie|bounty|izmir bombası|protein bar|leblebi|yer fıstığı|antep fıstığı|browni|crax|olips|wafer|draje/],
+  ["temel-gida",/domates püresi|rendelenmiş domates|doğranmış domates|kurutulmuş domates|domatesli harç|(?:elma|armut|muz|kayısı|meyve|patates) püresi|(^|\s)un(\s|$)|pirinç|bulgur|makarna|şehriye|nohut|mercimek|beluga|kuru fasulye|barbunya|ayçiçek yağı|zeytinyağı|sıvı yağ|salça|şeker|tuz|karabiber|pul biber|toz biber|baharat|sirke|konserve|börülce|yulaf|kinoa|chia|keten tohumu|karabuğday|greçka|buğday|fasulye|tatlandırıcı|stevia|baldo|bakla|amarant|irmik|karnıyarık otu|ketçap|sos|lutenitsa|zeytin yağı/],
   ["meyve-sebze",/(?:^|\s)(?:taze\s+)?(?:patates|soğan|domates|havuç|maydanoz|elma|armut|muz|portakal|mandalina|limon|üzüm|çilek|salatalık|biber|patlıcan|kabak|marul|roka|dereotu|nane|avokado|kavun|karpuz|incir|kayısı|mantar|sarımsak|lahana|brokoli|ıspanak|şeftali|nektarin|kiraz|vişne|greyfurt|turp|kereviz|pırasa|karnabahar|taze\s+soğan|kuru\s+(?:üzüm|incir|kayısı))(?=\s|$)/]
  ];
  for(const [id,re] of rules) if(re.test(v)) return id;
@@ -63,6 +63,12 @@ function brandForDisplay(o){
  const n=String(o.productName||"").trim();
  const known=[
   [/^CIF(?:\s|$)/i,"Cif"],
+  [/^NESCAF[ÉE](?:\s|$)/i,"Nescafé"],[/^STARBUCKS(?:\s|$)/i,"Starbucks"],[/^JACOBS(?:\s|$)/i,"Jacobs"],[/^L['’]OR(?:\s|$)/i,"L'or"],[/^KENT BORINGER(?:\s|$)/i,"Kent Boringer"],
+  [/^DOĞADAN(?:\s|$)/i,"Doğadan"],[/^TEEKANNE(?:\s|$)/i,"Teekanne"],[/^NESTL[EÉ](?:\s|$)/i,"Nestlé"],[/^M[İI]LKA(?:\s|$)/i,"Milka"],[/^HAR[İI]BO(?:\s|$)/i,"Haribo"],
+  [/^H[ÜU]NNAP(?:\s|$)/i,"Hünnap"],[/^H[İI]PP(?:\s|$)/i,"Hipp"],[/^GERBER(?:\s|$)/i,"Gerber"],[/^HERO(?:\s|$)/i,"Hero"],[/^APTAM[İI]L(?:\s|$)/i,"Aptamil"],
+  [/^YAYLA(?:\s|$)/i,"Yayla"],[/^SUPERFRESH(?:\s|$)/i,"SuperFresh"],[/^TUKAŞ(?:\s|$)/i,"Tukaş"],[/^TAT(?:\s|$)/i,"Tat"],
+  [/^KURUKAHVEC[İI] MEHMET EFEND[İI](?:\s|$)/i,"Kurukahveci Mehmet Efendi"],[/^KOCATEPE(?:\s|$)/i,"Kocatepe"],[/^ATAT[ÜU]RK ORMAN Ç[İI]FTL[İI]Ğ[İI](?:\s|$)/i,"Atatürk Orman Çiftliği"],[/^K[İI]NDER(?:\s|$)/i,"Kinder"],
+
   [/^TK ANADOLU\b/i,"TK Anadolu"],[/^TK(?:\s|$)/i,"TK"],[/^E\.?S\.?K\.?\b/i,"E.S.K."],
   [/^EL[İI]T\b/i,"Elit"],[/^NAMET\b/i,"Namet"],[/^B[İI]NGO\b/i,"Bingo"],
   [/^OMO\b/i,"Omo"],[/^COLGATE\b/i,"Colgate"],[/^ROOC\b/i,"Rooc"],
