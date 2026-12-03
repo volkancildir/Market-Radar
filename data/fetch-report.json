@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T01:15:47.878Z",
+  "checkedAt": "2026-12-03T01:17:22.999Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -24,31 +24,31 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 41,
-      "lastAttemptAt": "2026-12-03T01:15:47.882Z",
+      "lastAttemptAt": "2026-12-03T01:17:23.002Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Hasek Kuzu Kokoreç 200 G",
-          "price": 299.95
+          "name": "Kurukahveci Mehmet Efendi Türk Kahvesi 100 G",
+          "price": 110.95
         },
         {
-          "name": "Pınar EkoBurger 545 G",
-          "price": 649.95
+          "name": "Kurukahveci Mehmet Efendi Türk Kahvesi 250 G",
+          "price": 329.95
         },
         {
-          "name": "Pınar Gurme Burger 450 G",
-          "price": 866.95
+          "name": "Kurukahveci Mehmet Efendi Türk Kahvesi 500 G",
+          "price": 595.5
         },
         {
-          "name": "Pınar Akçaabat Köfte 400 G",
-          "price": 699.95
+          "name": "İstanbul Hazır Türk Kahvesi Orta 9 G",
+          "price": 8
         },
         {
-          "name": "Pınar Köfte Tekirdağ 390 G",
-          "price": 713.95
+          "name": "İstanbul Hazır Türk Kahvesi Şekerli 10 G",
+          "price": 8
         }
       ]
     },
@@ -140,7 +140,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-03T01:15:56.599Z",
+      "lastAttemptAt": "2026-12-03T01:17:31.653Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -186,7 +186,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-03T01:15:58.337Z",
+      "lastAttemptAt": "2026-12-03T01:17:33.450Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
