@@ -225,6 +225,7 @@ async function main() {
 
   if (!API_KEY) {
     report.checkedAt = previousReport.checkedAt ?? null;
+    report.strategy = previousReport.strategy ?? report.strategy;
     report.sources = [
       { market: "A101", status: "missing_api_key", note: "REEFAPI_KEY gerekli." },
       { market: "CarrefourSA", status: "missing_api_key", note: "REEFAPI_KEY gerekli." },
