@@ -300,7 +300,19 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
   };
 }
 
-const nextOffers = oldOffers.filter(o => !(o.market === "Tarım Kredi" && ["official-weekly-campaign-listing","visible-product-price"].includes(o.sourceMethod)));
+const officialHosts = {
+  "Migros": ["migros.com.tr", "www.migros.com.tr"],
+  "CarrefourSA": ["carrefoursa.com", "www.carrefoursa.com"],
+  "A101": ["a101.com.tr", "www.a101.com.tr"],
+  "ŞOK": ["sokmarket.com.tr", "www.sokmarket.com.tr"],
+  "BİM": ["bim.com.tr", "www.bim.com.tr"],
+  "Tarım Kredi": ["tkkoop.com.tr", "www.tkkoop.com.tr"]
+};
+const nextOffers = oldOffers.filter(o => {
+  if (o.market === "Tarım Kredi" && ["official-weekly-campaign-listing", "visible-product-price"].includes(o.sourceMethod)) return false;
+  const host = String(o.sourceUrl ?? "").match(/^https:\/\/([^/]+)/i)?.[1]?.toLowerCase();
+  return !!host && officialHosts[o.market]?.includes(host);
+});
 for (const retailer of registry.retailers) {
   const seed = retailer.fetchUrl ?? retailer.fetchUrls?.[0] ?? retailer.officialUrl;
   const seeds = [...new Set([...(retailer.fetchUrls ?? []), seed, ...(retailer.catalogUrls ?? []), ...(retailer.catalogUrl ? [retailer.catalogUrl] : [])])];
