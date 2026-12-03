@@ -59,17 +59,18 @@ function brandForDisplay(o){
  if(explicit) return explicit;
  const n=String(o.productName||"").trim();
  const known=[
+  [/^CIF(?:\s|$)/i,"Cif"],
   [/^TK ANADOLU\b/i,"TK Anadolu"],[/^TK(?:\s|$)/i,"TK"],[/^E\.?S\.?K\.?\b/i,"E.S.K."],
   [/^EL[İI]T\b/i,"Elit"],[/^NAMET\b/i,"Namet"],[/^B[İI]NGO\b/i,"Bingo"],
   [/^OMO\b/i,"Omo"],[/^COLGATE\b/i,"Colgate"],[/^ROOC\b/i,"Rooc"],
   [/^EKOM[İI]S\b/i,"Ekomis"],[/^JENDER\b/i,"Jender"],[/^GALEZ\b/i,"Galez"],
-  [/^ET[İI]\b/i,"Eti"],[/^İÇ[İI]M\b/i,"İçim"],[/^TARSÜT\b/i,"Tarsüt"],
-  [/^ÜLKER\b/i,"Ülker"],[/^MUN[İI]\b/i,"Muni"],[/^ZEN\b/i,"Zen"],
+  [/^ET[İI](?:\s|$)/i,"Eti"],[/^İÇ[İI]M\b/i,"İçim"],[/^TARSÜT\b/i,"Tarsüt"],
+  [/^ÜLKER\b/i,"Ülker"],[/^MUN[İI](?:\s|$)/i,"Muni"],[/^ZEN\b/i,"Zen"],
   [/^KIZILAY\b/i,"Kızılay"],[/^MEL[İI]S\b/i,"Melis"],[/^OL[İI]PS\b/i,"Olips"],
   [/^ONVO\b/i,"Onvo"],[/^KUZEY\b/i,"Kuzey"],[/^BOLCA\b/i,"Bolca"],
-  [/^RED\b/i,"Red"],[/^ASR\b/i,"ASR"],[/^SÜTAŞ\b/i,"Sütaş"],
-  [/^SARIYER\b/i,"Sarıyer"],[/^T[İI]REBOLU\b/i,"Tirebolu"],
-  [/^TAR[İI]Ş\b/i,"Tariş"],[/^BANV[İI]T\b/i,"Banvit"],[/^BOUNTY\b/i,"Bounty"],
+  [/^RED\b/i,"Red"],[/^ASR\b/i,"ASR"],[/^SÜTAŞ(?:\s|$)/i,"Sütaş"],
+  [/^SARIYER\b/i,"Sarıyer"],[/^T[İI]REBOLU(?:\s|$)/i,"Tirebolu"],
+  [/^TAR[İI]Ş(?:\s|$)/i,"Tariş"],[/^BANV[İI]T\b/i,"Banvit"],[/^BOUNTY\b/i,"Bounty"],
   [/^TAYAŞ\b/i,"Tayaş"],[/^BIGBABOL\b/i,"Big Babol"],[/^BURCU\b/i,"Burcu"],
   [/^KARİNA\b/i,"Karina"],[/^SCHOGETTEN\b/i,"Schogetten"],[/^FERRERO ROCHER\b/i,"Ferrero Rocher"],
   [/^ÜLKER POPCORN\b/i,"Ülker Popcorn"],[/^TARİŞ\b/i,"Tariş"],
