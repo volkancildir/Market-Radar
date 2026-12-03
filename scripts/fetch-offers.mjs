@@ -338,6 +338,13 @@ for (const retailer of registry.retailers) {
         if (duplicateIndex >= 0) {
           row.updatedRecords++;
           const existing = nextOffers[duplicateIndex];
+          const currentCampaignCard = existing.checkedAt === checkedAt && existing.sourceMethod === "official-weekly-campaign-card";
+          if (currentCampaignCard && incoming.sourceMethod !== "official-weekly-campaign-card") {
+            incoming.price = existing.price;
+            incoming.priceType = "aktuel";
+            incoming.sourceMethod = existing.sourceMethod;
+            incoming.sourceNote = existing.sourceNote;
+          }
           if (existing.price !== incoming.price) { incoming.previousPrice = existing.price; incoming.priceChangedAt = checkedAt; }
           nextOffers[duplicateIndex] = { ...existing, ...incoming };
         } else { nextOffers.push(incoming); row.newRecords++; }
