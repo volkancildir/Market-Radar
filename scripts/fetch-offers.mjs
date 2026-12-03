@@ -231,7 +231,7 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
 const nextOffers = [...oldOffers];
 for (const retailer of registry.retailers) {
   const seed = retailer.fetchUrl ?? retailer.officialUrl;
-  const row = { id: retailer.id, name: retailer.name, seedUrl: seed, status: "started", httpStatus: null, sitemapUrlsFound: 0, pagesAttempted: 0, pagesRead: 0, productsFound: 0, added: 0, blocked: 0, errors: [], discoveryWarnings: [] };
+  const row = { id: retailer.id, name: retailer.name, seedUrl: seed, status: "started", httpStatus: null, sitemapUrlsFound: 0, pagesAttempted: 0, pagesRead: 0, productsFound: 0, added: 0, blocked: 0, newRecords: 0, updatedRecords: 0, errors: [], discoveryWarnings: [] };
   try {
     const urls = new Set([seed, ...(retailer.catalogUrl ? [retailer.catalogUrl] : []), ...await discoverSitemapUrls(retailer.officialUrl, row)]);
     row.sitemapUrlsFound = Math.max(0, urls.size - 1 - (retailer.catalogUrl ? 1 : 0));
@@ -272,10 +272,10 @@ for (const retailer of registry.retailers) {
         row.productsFound++;
       }
     }
-    row.added = row.productsFound;
+    row.added = row.newRecords;
     row.status = row.productsFound ? "products_extracted" : row.blocked ? "blocked_or_limited" : row.pagesRead ? "pages_read_no_verified_prices" : "source_unavailable";
     row.note = row.productsFound ? "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı." : "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.";
-    row.sampleProducts = nextOffers.filter(o => o.market === retailer.name && o.automatedRefresh === "public-catalog-crawl").slice(-5).map(o => ({ name: o.productName, price: o.price }));
+    row.sampleProducts = nextOffers.filter(o => o.market === retailer.name && o.automatedRefresh === "public-catalog-crawl" && o.checkedAt === checkedAt).slice(-5).map(o => ({ name: o.productName, price: o.price }));
   } catch (error) {
     row.status = "source_unavailable";
     row.errors.push({ url: seed, error: String(error.message ?? error) });
