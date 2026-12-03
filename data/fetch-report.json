@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T00:47:09.105Z",
+  "checkedAt": "2026-12-03T00:49:04.246Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
     "maxProductPagesPerRetailer": 220,
@@ -17,10 +17,10 @@
       "pagesAttempted": 221,
       "pagesRead": 221,
       "productsFound": 221,
-      "added": 183,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 183,
-      "updatedRecords": 38,
+      "newRecords": 0,
+      "updatedRecords": 221,
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -171,10 +171,10 @@
       "pagesAttempted": 1,
       "pagesRead": 1,
       "productsFound": 67,
-      "added": 67,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 67,
-      "updatedRecords": 0,
+      "newRecords": 0,
+      "updatedRecords": 67,
       "errors": [],
       "discoveryWarnings": [
         {
@@ -220,10 +220,10 @@
       "sitemapUrlsFound": 0,
       "pagesAttempted": 23,
       "pagesRead": 23,
-      "productsFound": 6,
-      "added": 6,
+      "productsFound": 9,
+      "added": 9,
       "blocked": 0,
-      "newRecords": 6,
+      "newRecords": 9,
       "updatedRecords": 0,
       "errors": [],
       "discoveryWarnings": [],
@@ -231,40 +231,40 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "TK ANADOLU ELMA SİRKESİ 27,",
-          "price": 50
+          "name": "TK KIRMIZI TATLI TOZ BİBER",
+          "price": 54.9
         },
         {
-          "name": "TK KARABİBER 59,",
-          "price": 90
+          "name": "E.S.K GÖVDE TAVUK",
+          "price": 105
         },
         {
-          "name": "TK KIRMIZI TATLI PUL BİBER 49,",
-          "price": 90
+          "name": "TK DONUK DANA KAVURMA",
+          "price": 1399
         },
         {
-          "name": "TK KIRMIZI TATLI TOZ BİBER 54,",
-          "price": 90
+          "name": "GALEZ DONDURULMUŞ LAHMACUN 400...",
+          "price": 199
         },
         {
-          "name": "NAMET HİNDİ FÜME 7/24 33,",
-          "price": 50
+          "name": "NAMET HİNDİ FÜME 7/24",
+          "price": 33.5
         }
       ]
     }
   ],
   "summary": {
-    "totalStoredObservations": 437,
+    "totalStoredObservations": 446,
     "byMarket": {
       "Migros": 364,
       "CarrefourSA": 0,
       "A101": 0,
       "ŞOK": 0,
       "BİM": 67,
-      "Tarım Kredi": 6
+      "Tarım Kredi": 15
     },
-    "refreshedThisRun": 294,
-    "newThisRun": 256,
-    "updatedThisRun": 38
+    "refreshedThisRun": 297,
+    "newThisRun": 9,
+    "updatedThisRun": 288
   }
 }
