@@ -354,9 +354,19 @@ for (const retailer of registry.retailers) {
   try {
     const urls = new Set(incrementalMode ? seeds : [...seeds, ...await discoverSitemapUrls(retailer.officialUrl, row)]);
     row.sitemapUrlsFound = incrementalMode ? 0 : Math.max(0, urls.size - seeds.length);
-    const incrementalUrls = incrementalMode
-      ? [...new Set(oldOffers.filter(o => o.market === retailer.name && (/\\/(?:urun|product|p)\\//i.test(String(o.sourceUrl || "")) || /(?:_p-|[-_]p-)[a-z0-9]+$/i.test(String(o.sourceUrl || "")))).sort((a,b) => Date.parse(a.checkedAt || 0) - Date.parse(b.checkedAt || 0)).map(o => o.sourceUrl).filter(url => !seeds.includes(url))]
-      : [];
+    const incrementalUrls = [];
+    if (incrementalMode) {
+      const candidates = oldOffers.filter(o => {
+        if (o.market !== retailer.name) return false;
+        const url = String(o.sourceUrl || "");
+        return /\/(?:urun|product|p)\//i.test(url) || /(?:_p-|[-_]p-)[a-z0-9]+$/i.test(url);
+      });
+      candidates.sort((a, b) => Date.parse(a.checkedAt || 0) - Date.parse(b.checkedAt || 0));
+      for (const offer of candidates) {
+        if (offer.sourceUrl && !seeds.includes(offer.sourceUrl) && !incrementalUrls.includes(offer.sourceUrl)) incrementalUrls.push(offer.sourceUrl);
+        if (incrementalUrls.length >= report.limits.maxProductPagesPerRetailer) break;
+      }
+    }
     const pageUrls = incrementalMode
       ? [...new Set([...seeds, ...incrementalUrls.slice(0, report.limits.maxProductPagesPerRetailer)])]
       : [...urls].slice(0, report.limits.maxProductPagesPerRetailer + 1);
