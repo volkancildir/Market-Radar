@@ -128,7 +128,7 @@ function extractCatalogCardProducts(html, pageUrl) {
       });
     }
   }
-  if (host === "www.bim.com.tr" && (new URL(pageUrl).pathname === "/" || /\/default$/i.test(new URL(pageUrl).pathname))) {
+  if (host === "www.bim.com.tr" && (new URL(pageUrl).pathname === "/" || /\/default$/i.test(new URL(pageUrl).pathname) || /\/Categories\/100\/aktuel-urunler\.aspx$/i.test(new URL(pageUrl).pathname))) {
     const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)];
     for (let i = 0; i < headings.length; i++) {
       const start = headings[i].index;
