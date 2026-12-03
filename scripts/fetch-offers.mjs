@@ -77,6 +77,51 @@ function visibleProductPrice(html, pageUrl) {
   const sku = path.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;
   return { name, price, currency: "TRY", sku, brand: null, image, url: pageUrl, sourceMethod: "visible-product-price" };
 }
+function extractCatalogCardProducts(html, pageUrl) {
+  const host = new URL(pageUrl).hostname;
+  const results = [];
+  if (host === "www.bim.com.tr" && /\/default$/i.test(new URL(pageUrl).pathname)) {
+    const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)];
+    for (let i = 0; i < headings.length; i++) {
+      const start = headings[i].index;
+      const end = headings[i + 1]?.index ?? html.length;
+      const block = html.slice(start, end);
+      const text = cleanText(block.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " "));
+      const priceMatch = text.match(/([0-9][0-9.,\s]*)\s*(?:₺|TL)\b/i);
+      const price = parsePrice(priceMatch?.[1]);
+      const name = cleanText(headings[i][1]);
+      if (!name || name.length < 4 || !price || /AKTÜEL ÜRÜNLER|İNDİRİM|BİM’E ÖZEL MARKALAR/i.test(name)) continue;
+      const previous = headings[i - 1];
+      const brand = previous && start - previous.index < 220 ? cleanText(previous[1]) : null;
+      const image = block.match(/<img[^>]+(?:src|data-src|data-lazy-src)=["']([^"']+)["']/i)?.[1] ?? null;
+      const href = block.match(/<a\b[^>]*href=["']([^"']+)["']/i)?.[1] ?? null;
+      results.push({
+        name: brand && brand.length < 35 && brand !== name ? brand + " " + name : name,
+        price, currency: "TRY", sku: null, brand, image,
+        url: absoluteUrl(href, pageUrl) ?? pageUrl,
+        sourceMethod: "official-aktuel-catalogue", priceType: "aktuel"
+      });
+    }
+  }
+  if (host === "www.tkkoop.com.tr" && new URL(pageUrl).pathname === "/") {
+    for (const anchor of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const label = cleanText(anchor[2]);
+      const match = label.match(/([0-9][0-9.,]*)\s*TL\b/i);
+      const price = parsePrice(match?.[1]);
+      const name = cleanText(label.replace(match?.[0] ?? "", ""));
+      if (!price || name.length < 7 || /BÜLTENİ İNDİR|ÜRÜNLERİNİ GÖR/i.test(name)) continue;
+      const href = anchor[1].match(/\bhref=["']([^"']+)["']/i)?.[1] ?? null;
+      const image = anchor[2].match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1] ?? null;
+      results.push({
+        name, price, currency: "TRY", sku: null, brand: null, image,
+        url: absoluteUrl(href, pageUrl) ?? pageUrl,
+        sourceMethod: "official-weekly-campaign-listing", priceType: "aktuel"
+      });
+    }
+  }
+  return results;
+}
+
 function extractProducts(html, pageUrl) {
   const found = [];
   for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
@@ -104,6 +149,9 @@ function extractProducts(html, pageUrl) {
   }
   const visible = visibleProductPrice(html, pageUrl);
   if (visible && !found.some(x => x.name === visible.name && x.price === visible.price)) found.push(visible);
+  for (const card of extractCatalogCardProducts(html, pageUrl)) {
+    if (!found.some(x => x.name === card.name && x.price === card.price)) found.push(card);
+  }
   const fallbackImage = pageMeta(html, "og:image");
   if (fallbackImage) for (const item of found) if (!item.image) item.image = fallbackImage;
   const pathSku = new URL(pageUrl).pathname.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;
@@ -172,7 +220,7 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
   return {
     id: "auto-" + retailer.id + "-" + Buffer.from(key).toString("base64url").slice(0, 28),
     market: retailer.name, productName: p.name, packSize: packFromName(p.name), sourceSku: p.sku ?? null, brand: p.brand ?? null,
-    imageUrl: absoluteUrl(p.image, pageUrl), price: p.price, originalPrice: null, currency: "TRY", priceType: "normal",
+    imageUrl: absoluteUrl(p.image, pageUrl), price: p.price, originalPrice: null, currency: "TRY", priceType: p.priceType ?? "normal",
     sourceUrl: productUrl, checkedAt, region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı", district: null,
     sourceMethod: p.sourceMethod, sourceNote: "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
     verification: "official-structured-data", automatedRefresh: "public-catalog-crawl"
@@ -184,8 +232,8 @@ for (const retailer of registry.retailers) {
   const seed = retailer.fetchUrl ?? retailer.officialUrl;
   const row = { id: retailer.id, name: retailer.name, seedUrl: seed, status: "started", httpStatus: null, sitemapUrlsFound: 0, pagesAttempted: 0, pagesRead: 0, productsFound: 0, added: 0, blocked: 0, errors: [], discoveryWarnings: [] };
   try {
-    const urls = new Set([seed, ...await discoverSitemapUrls(retailer.officialUrl, row)]);
-    row.sitemapUrlsFound = Math.max(0, urls.size - 1);
+    const urls = new Set([seed, ...(retailer.catalogUrl ? [retailer.catalogUrl] : []), ...await discoverSitemapUrls(retailer.officialUrl, row)]);
+    row.sitemapUrlsFound = Math.max(0, urls.size - 1 - (retailer.catalogUrl ? 1 : 0));
     const pageUrls = [...urls].slice(0, report.limits.maxProductPagesPerRetailer + 1);
     const checkedAt = new Date().toISOString();
     const readPages = async list => mapLimit(list, report.limits.concurrency, async url => {
