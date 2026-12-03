@@ -90,7 +90,7 @@ function visibleProductPrice(html, pageUrl) {
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/\s+/g, " ");
-  const priceMatches = [...region.matchAll(/(\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:[.,]\d{1,2})?)\s*(?:₺|TL)\b/gi)];
+  const normalizedRegion = region.replace(/(\d+[,.])\s+(\d{2})(?=\s*(?:₺|TL)\b)/gi, "$1$2");\n  const priceMatches = [...normalizedRegion.matchAll(/(\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:[.,]\d{1,2})?)\s*(?:₺|TL)\b/gi)];
   const price = parsePrice(priceMatches[0]?.[1] ?? null);
   if (!price) return null;
   const image = firstProductImage(html, pageUrl);
@@ -125,7 +125,7 @@ function extractCatalogCardProducts(html, pageUrl) {
   }
   if (host === "www.tkkoop.com.tr" && new URL(pageUrl).pathname === "/") {
     for (const anchor of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
-      const label = cleanText(anchor[2]);
+      const label = cleanText(anchor[2]).replace(/(\d+[,.])\s+(\d{2})(?=\s*TL\b)/gi, "$1$2");
       const match = label.match(/([0-9][0-9.,]*)\s*TL\b/i);
       const price = parsePrice(match?.[1]);
       const name = cleanText(label.replace(match?.[0] ?? "", ""));
@@ -135,7 +135,7 @@ function extractCatalogCardProducts(html, pageUrl) {
       results.push({
         name, price, currency: "TRY", sku: null, brand: null, image,
         url: absoluteUrl(href, pageUrl) ?? pageUrl,
-        sourceMethod: "official-weekly-campaign-listing", priceType: "aktuel"
+        sourceMethod: "official-product-card", priceType: "normal"
       });
     }
   }
@@ -243,7 +243,7 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
     market: retailer.name, productName: p.name, packSize: packFromName(p.name), sourceSku: p.sku ?? null, brand: p.brand ?? null,
     imageUrl: absoluteImageUrl(p.image, pageUrl), price: p.price, originalPrice: null, currency: "TRY", priceType: p.priceType ?? "normal",
     sourceUrl: productUrl, checkedAt, region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı", district: null,
-    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün sayfasında görülen katalog fiyatı; mağaza stoğu ayrıca doğrulanmadı." : p.sourceMethod === "official-weekly-campaign-listing" ? "Tarım Kredi resmî haftalık kampanya vitrininde görülen fiyat." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
+    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün sayfasında görülen katalog fiyatı; mağaza stoğu ayrıca doğrulanmadı." : p.sourceMethod === "official-product-card" ? "Tarım Kredi resmî ürün vitrininde görülen fiyat; şube bazında farklılık gösterebilir." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
     verification: ["jsonld-product-offer","schema-microdata-product-offer","open-graph-product-price"].includes(p.sourceMethod) ? "official-structured-data" : "official-page-observed", automatedRefresh: "public-catalog-crawl"
   };
 }
@@ -282,7 +282,7 @@ for (const retailer of registry.retailers) {
       for (const p of page.products) {
         const nameKey = String(p.name).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
         const skuKey = String(p.sku ?? "").toLocaleLowerCase("tr");
-        const duplicateIndex = nextOffers.findIndex(o => o.market === retailer.name && ((skuKey && String(o.sourceSku ?? "").toLocaleLowerCase("tr") === skuKey) || String(o.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === nameKey));
+        const duplicateIndex = nextOffers.findIndex(o => o.market === retailer.name && (o.sourceUrl === page.url || (skuKey && String(o.sourceSku ?? "").toLocaleLowerCase("tr") === skuKey) || String(o.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === nameKey));
         const incoming = toOffer(retailer, p, page.url, checkedAt);
         if (duplicateIndex >= 0) {
           row.updatedRecords++;
