@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T01:18:15.695Z",
+  "checkedAt": "2026-12-03T05:37:17.080Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -24,31 +24,31 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 41,
-      "lastAttemptAt": "2026-12-03T01:18:15.699Z",
+      "lastAttemptAt": "2026-12-03T05:37:17.083Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Migros 3'ü1 Arada 10 x 18 G",
-          "price": 59.95
+          "name": "Moliendo Breakfast Blend Öğütülmüş Filtre Kahve 250 G",
+          "price": 624.95
         },
         {
-          "name": "Starbucks Hazelnut Mocha 23 G",
-          "price": 36.95
+          "name": "Moliendo Blonde Espresso Blend Çekirdek Kahve 250 G",
+          "price": 624.95
         },
         {
-          "name": "Jacobs Southeast Origin 6KVN 95 G",
-          "price": 459
+          "name": "Moliendo House Blend Öğütülmüş Filtre Kahve 250 G",
+          "price": 574.95
         },
         {
-          "name": "Kent Boringer Irish Cream Aromalı Kahve Şurubu 355 Ml",
-          "price": 129.5
+          "name": "Moliendo Amalfi Espresso Blend Çekirdek Kahve 250 G",
+          "price": 574.95
         },
         {
-          "name": "Nescafé Classic 100 G",
-          "price": 349.5
+          "name": "Nescafe Cappuccino Kahve Karışımı 14 G",
+          "price": 17.5
         }
       ]
     },
@@ -140,7 +140,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-03T01:18:26.127Z",
+      "lastAttemptAt": "2026-12-03T05:37:26.707Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -186,7 +186,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-03T01:18:32.770Z",
+      "lastAttemptAt": "2026-12-03T05:37:27.908Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
