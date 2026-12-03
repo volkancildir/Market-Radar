@@ -159,6 +159,7 @@ function extractCatalogCardProducts(html, pageUrl) {
       const matchingAnchor = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)]
         .find(a => cleanText(a[2]).toLocaleLowerCase("tr").includes(name.toLocaleLowerCase("tr")));
       const cardText = matchingAnchor ? cleanText(matchingAnchor[2]) : text;
+      const packSize = cardText.match(/\b\d+(?:[.,]\d+)?\s?(?:kg|gr|g|ml|lt|l|adet)\b/i)?.[0] ?? null;
       const priceMatch = cardText.match(/([0-9][0-9.,\s]*)\s*(?:₺|TL)(?![A-Za-z])/i);
       const price = parsePrice(priceMatch?.[1]);
       if (!price) continue;
@@ -171,7 +172,7 @@ function extractCatalogCardProducts(html, pageUrl) {
       const productPageUrl = href && href.trim() !== "#" ? absoluteUrl(href, pageUrl) : pageUrl;
       results.push({
         name: brand && brand.length < 35 && brand !== name ? brand + " " + name : name,
-        price, currency: "TRY", sku: null, brand, image,
+        price, packSize, currency: "TRY", sku: null, brand, image,
         url: productPageUrl ?? pageUrl,
         sourceMethod: "official-aktuel-catalogue", priceType: "aktuel"
       });
@@ -297,8 +298,9 @@ function packFromProduct(name, productUrl) {
   if (multi) return multi[1] + " x " + multi[2] + " " + multi[3].toLowerCase();
   const match = slug.match(/-(\d+(?:-\d+)?)-(kg|gr|g|ml|lt|l|m|ad|adet|li)$/i);
   if (!match) return null;
-  const amount = match[1].replace("-", ".");
+  let amount = match[1].replace("-", ".");
   const unit = match[2].toLowerCase();
+  if (unit === "l" && /^\d{2}$/.test(amount) && Number(amount) >= 20) amount = amount[0] + "." + amount[1];
   return unit === "li" ? amount + "'li" : unit === "ad" || unit === "adet" ? amount + " adet" : amount + " " + unit;
 }
 function toOffer(retailer, p, pageUrl, checkedAt) {
