@@ -81,4 +81,22 @@ assert.equal(brandForDisplay({ productName: "CIF LIMONLU TEMIZLEYICI" }), "Cif")
 assert.ok(html.includes("Marka: <b>"), "Product cards must show brand");
 assert.ok(html.includes("Market: <b>"), "Product cards must show retailer");
 
+
+const matchSource = extractFunction("function searchNorm(value){", "\\nfunction renderProducts");
+const matchFns = vm.runInNewContext(matchSource + "\\n({searchMatches,poultryType,equivalentOffer})", {brandForDisplay: () => ""});
+assert.equal(matchFns.searchMatches("tavuk", {productName:"Banvit Piliç Gövde Tavuk",market:"BİM",packSize:"1 Kg"}), true);
+assert.equal(matchFns.searchMatches("piliç", {productName:"E.S.K GÖVDE TAVUK",market:"Tarım Kredi"}), true);
+assert.equal(matchFns.searchMatches("tavuk", {productName:"Knorr Kremalı Tavuk Çorbası",market:"Migros"}), false);
+assert.equal(matchFns.searchMatches("tavuk", {productName:"Pakmaya Tavuk Göğsü 130 G",market:"Migros"}), false);
+assert.equal(matchFns.poultryType("E.S.K GÖVDE TAVUK"), "whole");
+assert.equal(matchFns.poultryType("Tavuk Göğüs 1 Kg"), "breast");
+assert.equal(matchFns.equivalentOffer(
+  {market:"Tarım Kredi",productName:"E.S.K GÖVDE TAVUK"},
+  {market:"BİM",productName:"Banvit GÖVDE PİLİÇ"}
+), true);
+assert.equal(matchFns.equivalentOffer(
+  {market:"Migros",productName:"Pınar Piliç Kroket 430 G"},
+  {market:"BİM",productName:"Banvit Tavuk Topları 1000 G"}
+), false);
+
 console.log("Validated " + inlineScripts.length + " inline script(s), " + cases.length + " category cases, brand fallbacks, and product-card retailer/brand labels.");
