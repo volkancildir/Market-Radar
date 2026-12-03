@@ -27,7 +27,12 @@ jobs:
         env:
           FETCH_MODE: incremental
         run: node scripts/fetch-offers.mjs
-      - name: Refresh Getir and GetirBüyük discounted products\n        env:\n          FETCH_MODE: incremental\n          REEFAPI_KEY: ${{ secrets.REEFAPI_KEY }}\n        run: node scripts/fetch-external-catalogs.mjs\n      - name: Commit refreshed price observations
+      - name: Refresh Getir and GetirBüyük discounted products
+        env:
+          FETCH_MODE: incremental
+          REEFAPI_KEY: ${{ secrets.REEFAPI_KEY }}
+        run: node scripts/fetch-external-catalogs.mjs
+      - name: Commit refreshed price observations
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
