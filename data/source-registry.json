@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-12-03",
-  "policy": "Yalnızca kullanıcının seçtiği altı marketin resmî sitelerinde açıkça yayımlanan fiyatlar ve ayrıca açıkça belirtilen TÜBİTAK Market Fiyatı kamu platformu. Üçüncü taraf fiyat siteleri kaynak değildir. CAPTCHA, oturum veya erişim kısıtı aşılmaz. Otomatik çekim başarısızsa fiyat uydurulmaz.",
+  "policy": "Seçili altı marketin resmî açık sayfaları; Getir ve GetirBüyük için ayrı etiketlenen üçüncü taraf katalog entegrasyonu; ürün kimliği/görsel zenginleştirmesi için lisans koşullarına uyulan açık ürün verileri. Kaynak ve doğrulama seviyesi her kayıtta gösterilir. CAPTCHA, oturum veya erişim kısıtı aşılmaz. Otomatik çekim başarısızsa fiyat uydurulmaz.",
   "retailers": [
     {
       "id": "migros",
@@ -88,7 +88,7 @@
       ]
     }
   ],
-  "implementationGate": "Public HTML/JSON-LD only. No login, CAPTCHA bypass, private API or anti-bot evasion. Each automatic fetch records last success and failure; manual/observed official page prices retain their original timestamp.",
+  "implementationGate": "Retailer sites: public pages only, stop after first 403/429 per market and do not evade access controls. Getir: ReefAPI key stored only as GitHub Actions secret REEFAPI_KEY; Getir and GetirBüyük are distinct catalogues. Third-party/community prices are labeled separately from official retailer prices. No guessed prices.",
   "publicPricePlatform": {
     "name": "TÜBİTAK Market Fiyatı",
     "url": "https://marketfiyati.org.tr/",
@@ -104,5 +104,51 @@
     "coverageNote": "TÜBİTAK Market Fiyatı kamu platformunda listelenen ve kullanıcının onayladığı altı market. Hakmar kullanıcı tarafından hariç tutuldu.",
     "integrationStatus": "written_permission_required",
     "integrationNote": "TÜBİTAK Market Fiyatı kullanım koşulları içeriklerin yazılı izin olmadan kopyalanmasını, işlenmesini veya yeniden kullanılmasını yasaklıyor. Bu nedenle bu projede veri aktarımı ancak TÜBİTAK BİLGEM'den yazılı izin alınırsa yapılacak."
-  }
+  },
+  "externalCatalogSources": [
+    {
+      "id": "getir",
+      "name": "Getir",
+      "provider": "ReefAPI",
+      "providerType": "third-party-public-catalogue",
+      "service": "getir",
+      "integrationStatus": "api_key_required",
+      "refresh": "full catalogue every 6 hours; discounted products every 15 minutes",
+      "officialApi": false,
+      "priceScope": "public service-wide catalogue; not address or store specific",
+      "note": "Getir fiyatları GetirBüyük'ten ayrı tutulur. Provider ücret/limitleri uygulanır; Getir ile resmî ortaklık iddiası yoktur."
+    },
+    {
+      "id": "getir-buyuk",
+      "name": "GetirBüyük",
+      "provider": "ReefAPI",
+      "providerType": "third-party-public-catalogue",
+      "service": "buyuk",
+      "integrationStatus": "api_key_required",
+      "refresh": "full catalogue every 6 hours; discounted products every 15 minutes",
+      "officialApi": false,
+      "priceScope": "public service-wide catalogue; not address or store specific",
+      "note": "Getir fiyatları GetirBüyük'ten ayrı tutulur. Provider ücret/limitleri uygulanır; Getir ile resmî ortaklık iddiası yoktur."
+    },
+    {
+      "id": "open-food-facts",
+      "name": "Open Food Facts",
+      "provider": "Open Food Facts",
+      "providerType": "open-product-database",
+      "integrationStatus": "metadata-enrichment-planned",
+      "role": "barcode, brand, pack size and image enrichment only; not retailer price source",
+      "license": "ODbL / Database Contents License; attribution and share-alike obligations apply",
+      "note": "Crowd-sourced entries are not assumed accurate; barcode match and source attribution required."
+    },
+    {
+      "id": "open-prices",
+      "name": "Open Prices",
+      "provider": "Open Food Facts",
+      "providerType": "community-price-observations",
+      "integrationStatus": "review-before-production",
+      "role": "separate user-observed price evidence; never label as official retailer price",
+      "license": "ODbL",
+      "note": "Community observations retain their observation date and location; verify Turkey coverage before display."
+    }
+  ]
 }
