@@ -39,12 +39,12 @@ function catFor(n){
   ["temizlik",/deterjan|kağıt havlu|tuvalet kağıdı|peçete|ıslak mendil|çöp poşeti|çamaşır suyu|bulaşık|yumuşatıcı|temizleyici|yağ çözücü/],
   ["kisisel-bakim",/şampuan|sabun|deodorant|diş macunu|diş fırçası|duş jeli|parfüm|tıraş|hijyenik ped|el kremi|kolonya/],
   ["ev-yasam",/tava|tencere|tabak|bardak|pil|oyuncak|kırtasiye|bahçe|matara|lamba|süpürge|buzluk|bıçak|bıça|makas/],
-  ["firin-hazir",/dondurulmuş|dondurma|pizza|ekmek|lavaş|pide|bazlama|simit|poğaça|hazır çorba|hazır yemek/],
-  ["et-balik-sarkuteri",/dana|kuzu|kıyma|kuşbaşı|tavuk|hindi|balık|sucuk|salam|sosis|pastırma|jambon|füme/],
+  ["firin-hazir",/dondurulmuş|dondurma|pizza|ekmek|lavaş|pide|bazlama|simit|poğaça|hazır çorba|hazır yemek|superfresh/],
+  ["et-balik-sarkuteri",/dana|kuzu|kıyma|kuşbaşı|tavuk|hindi|balık|sucuk|salam|sosis|pastırma|jambon|füme|köfte|burger|kebap/],
   ["sut-kahvalti",/süt|ayran|yumurta|peynir|yoğurt|kefir|tereyağı|margarin|zeytin|(?:^|\s)bal(?:\s|$)|reçel|pekmez|labne|krema|tahin|helva/],
-  ["icecek",/maden suyu|içme suyu|kahve|çay|kola|gazoz|meyve suyu|nektar|limonata|şalgam|enerji içeceği/],
-  ["atistirmalik",/gofret|çikolata|bisküvi|kraker|kek|cips|kuruyemiş|fındık kreması|sakız|şekerleme|lokum|marshmallow/],
-  ["temel-gida",/(^|\s)un(\s|$)|pirinç|bulgur|makarna|şehriye|nohut|mercimek|kuru fasulye|barbunya|ayçiçek yağı|zeytinyağı|sıvı yağ|salça|şeker|tuz|karabiber|pul biber|toz biber|baharat|sirke|konserve/],
+  ["icecek",/maden suyu|içme suyu|kahve|çay|kola|gazoz|meyve suyu|nektar|limonata|şalgam|enerji içeceği|nescafe|nescafé|jacobs|starbucks|tchibo|dripesso|mocha|kakao|nesquik/],
+  ["atistirmalik",/gofret|çikolata|bisküvi|kraker|kek|cips|kuruyemiş|fındık kreması|sakız|şekerleme|lokum|marshmallow|haribo/],
+  ["temel-gida",/(^|\s)un(\s|$)|pirinç|bulgur|makarna|şehriye|nohut|mercimek|kuru fasulye|barbunya|ayçiçek yağı|zeytinyağı|sıvı yağ|salça|şeker|tuz|karabiber|pul biber|toz biber|baharat|sirke|konserve|börülce|yulaf|kinoa|chia|keten tohumu|karabuğday|greçka|buğday|fasulye|bakliyat|tatlandırıcı|stevia/],
   ["meyve-sebze",/patates|soğan|domates|havuç|maydanoz|elma|armut|muz|portakal|mandalina|limon|üzüm|çilek|salatalık|biber|patlıcan|kabak|marul|roka|dereotu|nane|avokado|kavun|karpuz|incir|kayısı|mantar|sarımsak|lahana|brokoli|ıspanak|kuru üzüm|kuru incir/]
  ];
  for(const [id,re] of rules) if(re.test(s)) return id;
