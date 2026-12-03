@@ -48,6 +48,25 @@ function walkJsonLd(node, out, pageUrl) {
   }
   for (const value of Object.values(node)) if (value && typeof value === "object") walkJsonLd(value, out, pageUrl);
 }
+function absoluteImageUrl(value, base) {
+  try {
+    const u = new URL(value, base);
+    return u.protocol === "https:" && !/^data:/i.test(value) ? u.href : null;
+  } catch { return null; }
+}
+function firstProductImage(html, pageUrl) {
+  const meta = pageMeta(html, "og:image") ?? pageMeta(html, "twitter:image");
+  if (meta) return meta;
+  for (const tag of html.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
+    const attrs = {};
+    for (const m of tag[0].matchAll(/([a-z:-]+)\s*=\s*["']([^"']*)["']/gi)) attrs[m[1].toLowerCase()] = m[2];
+    const raw = attrs["data-zoom-image"] ?? attrs["data-large_image"] ?? attrs["data-src"] ?? attrs["data-lazy-src"] ?? attrs.src ?? attrs.srcset?.split(",")[0]?.trim().split(/\s+/)[0];
+    if (!raw || /logo|icon|sprite|placeholder|spinner|banner/i.test(raw)) continue;
+    const image = absoluteImageUrl(raw, pageUrl);
+    if (image) return image;
+  }
+  return null;
+}
 function pageMeta(html, key) {
   for (const tag of html.matchAll(/<meta\b[^>]*>/gi)) {
     const attrs = {};
@@ -74,7 +93,7 @@ function visibleProductPrice(html, pageUrl) {
   const priceMatches = [...region.matchAll(/(\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:[.,]\d{1,2})?)\s*(?:₺|TL)\b/gi)];
   const price = parsePrice(priceMatches[0]?.[1] ?? null);
   if (!price) return null;
-  const image = pageMeta(html, "og:image") ?? html.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1] ?? null;
+  const image = firstProductImage(html, pageUrl);
   const sku = path.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;
   return { name, price, currency: "TRY", sku, brand: null, image, url: pageUrl, sourceMethod: "visible-product-price" };
 }
@@ -153,7 +172,8 @@ function extractProducts(html, pageUrl) {
   for (const card of extractCatalogCardProducts(html, pageUrl)) {
     if (!found.some(x => x.name === card.name && x.price === card.price)) found.push(card);
   }
-  const fallbackImage = pageMeta(html, "og:image");
+  const productPath = /\/(?:urun|product)\//i.test(new URL(pageUrl).pathname) || /(?:-p-|_p-)[a-z0-9]+$/i.test(new URL(pageUrl).pathname);
+  const fallbackImage = productPath ? firstProductImage(html, pageUrl) : pageMeta(html, "og:image");
   if (fallbackImage) for (const item of found) if (!item.image) item.image = fallbackImage;
   const pathSku = new URL(pageUrl).pathname.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;
   if (pathSku) for (const item of found) if (!item.sku) item.sku = pathSku;
@@ -221,7 +241,7 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
   return {
     id: "auto-" + retailer.id + "-" + Buffer.from(key).toString("base64url").slice(0, 28),
     market: retailer.name, productName: p.name, packSize: packFromName(p.name), sourceSku: p.sku ?? null, brand: p.brand ?? null,
-    imageUrl: absoluteUrl(p.image, pageUrl), price: p.price, originalPrice: null, currency: "TRY", priceType: p.priceType ?? "normal",
+    imageUrl: absoluteImageUrl(p.image, pageUrl), price: p.price, originalPrice: null, currency: "TRY", priceType: p.priceType ?? "normal",
     sourceUrl: productUrl, checkedAt, region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı", district: null,
     sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün sayfasında görülen katalog fiyatı; mağaza stoğu ayrıca doğrulanmadı." : p.sourceMethod === "official-weekly-campaign-listing" ? "Tarım Kredi resmî haftalık kampanya vitrininde görülen fiyat." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
     verification: ["jsonld-product-offer","schema-microdata-product-offer","open-graph-product-price"].includes(p.sourceMethod) ? "official-structured-data" : "official-page-observed", automatedRefresh: "public-catalog-crawl"
