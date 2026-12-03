@@ -1,7 +1,7 @@
 const CATEGORY_WORDS = /meyve|sebze|et|tavuk|balik|balık|süt|sut|peynir|kahvalti|kahvaltı|temel gida|temel gıda|atistirmalik|atıştırmalık|icecek|içecek|temizlik|kisisel bakim|kişisel bakım|bebek|ev yasam|ev yaşam|dondurma|donuk|firin|fırın|bakliyat|makarna|kahve|cay|çay|pet shop|evcil hayvan|kozmetik|elektronik|kirtasiye|kırtasiye|aktüel|aktuel/i;
 const PRODUCT_NAME_KEYS = ["name", "productName", "title", "displayName", "product_title", "label"];
 const PRODUCT_ID_KEYS = ["sku", "productId", "product_id", "gtin", "gtin13", "barcode", "ean", "productCode", "itemId", "variantId"];
-const PRICE_KEYS = ["price", "currentPrice", "salePrice", "discountedPrice", "finalPrice", "sellingPrice", "unitPrice", "campaignPrice", "memberPrice", "cardPrice", "cartPrice"];
+const PRICE_KEYS = ["memberPrice", "cardPrice", "cartPrice", "campaignPrice", "discountedPrice", "salePrice", "finalPrice", "currentPrice", "sellingPrice", "price", "unitPrice"];
 const IMAGE_KEYS = ["image", "imageUrl", "imageURL", "thumbnail", "thumbnailUrl", "mainImage", "primaryImage"];
 const URL_KEYS = ["url", "productUrl", "canonicalUrl", "href", "link", "pdpUrl"];
 
@@ -97,7 +97,7 @@ export function extractEmbeddedCatalogProducts(html, pageUrl, retailerId) {
       const packSize = textValue(node.packSize ?? node.size ?? node.netWeight ?? node.unitSize) || null;
       const currency = String(node.currency ?? node.priceCurrency ?? node.currencyCode ?? "TRY").toUpperCase();
       if (currency === "TRY") output.push({
-        name, price: priceValue(node[rawPriceKey]), currency: "TRY", sku, brand,
+        name, price: priceValue(node[rawPriceKey]), originalPrice: priceValue(node.originalPrice ?? node.listPrice ?? node.oldPrice), currency: "TRY", sku, brand,
         image: imageUrl(rawImage), url, packSize,
         priceType: sourcePriceType(node),
         sourceMethod: "official-embedded-catalog-data-" + retailerId
