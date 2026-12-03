@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T00:54:39.972Z",
+  "checkedAt": "2026-12-03T00:56:31.074Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
     "maxProductPagesPerRetailer": 500,
@@ -20,10 +20,10 @@
       "pagesAttempted": 501,
       "pagesRead": 501,
       "productsFound": 501,
-      "added": 231,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 231,
-      "updatedRecords": 270,
+      "newRecords": 0,
+      "updatedRecords": 501,
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -264,11 +264,11 @@
       "sitemapUrlsFound": 0,
       "pagesAttempted": 89,
       "pagesRead": 89,
-      "productsFound": 99,
+      "productsFound": 97,
       "added": 78,
       "blocked": 0,
       "newRecords": 78,
-      "updatedRecords": 21,
+      "updatedRecords": 19,
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 87,
@@ -307,8 +307,8 @@
       "BİM": 67,
       "Tarım Kredi": 87
     },
-    "refreshedThisRun": 734,
-    "newThisRun": 309,
-    "updatedThisRun": 425
+    "refreshedThisRun": 732,
+    "newThisRun": 78,
+    "updatedThisRun": 654
   }
 }
