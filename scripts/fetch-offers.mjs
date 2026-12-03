@@ -10,7 +10,7 @@ const incrementalMode = process.env.FETCH_MODE === "incremental";
 const report = {
   checkedAt: new Date().toISOString(),
   strategy: incrementalMode ? "incremental-15-minute-price-refresh" : "official-sitemap-category-product-pages",
-  limits: { maxProductPagesPerRetailer: incrementalMode ? 40 : 12000, maxSitemaps: 200, concurrency: 4 },
+  limits: { maxProductPagesPerRetailer: incrementalMode ? 40 : 12000, maxSitemaps: 200, concurrency: 2, requestDelayMs: 700, stopOnHttp: [403, 429] },
   sources: []
 };
 const UA = "MarketRadarPublicPriceReader/2.0 (+https://volkancildir.github.io/Market-Radar/)";
@@ -415,10 +415,18 @@ for (const retailer of registry.retailers) {
       : [...new Set(seeds)].slice(0, report.limits.maxProductPagesPerRetailer);
     const checkedAt = new Date().toISOString();
     row.lastAttemptAt = checkedAt;
+    let retailerBlocked = false;
     const readPages = async list => mapLimit(list, report.limits.concurrency, async url => {
-      await sleep(250);
-      try { const { text: html, status } = await request(url); return { url, status, html, products: extractProducts(html, url) }; }
-      catch (error) { return { url, status: error.status ?? null, error: String(error.message ?? error), products: [] }; }
+      if (retailerBlocked) return { url, skipped: true, status: null, products: [] };
+      await sleep(700);
+      try {
+        const { text: html, status } = await request(url);
+        if (status === 403 || status === 429) retailerBlocked = true;
+        return { url, status, html, products: extractProducts(html, url) };
+      } catch (error) {
+        if (error.status === 403 || error.status === 429) retailerBlocked = true;
+        return { url, status: error.status ?? null, error: String(error.message ?? error), products: [] };
+      }
     });
     let pages = await readPages(pageUrls);
     const categoryLinks = new Set();
@@ -438,7 +446,7 @@ for (const retailer of registry.retailers) {
         }
       }
       let catalogPagesRead = 0;
-      while (frontier.length && pages.length < report.limits.maxProductPagesPerRetailer) {
+      while (frontier.length && pages.length < report.limits.maxProductPagesPerRetailer && !retailerBlocked) {
         const batch = frontier.slice(0, Math.min(250, report.limits.maxProductPagesPerRetailer - pages.length));
         if (!batch.length) break;
         const categoryPages = await readPages(batch);
@@ -466,8 +474,9 @@ for (const retailer of registry.retailers) {
       if (extraUrls.length) pages = pages.concat(await readPages(extraUrls));
     }
     row.categoryProductLinksFound = categoryLinks.size;
-    row.pagesAttempted = pages.length;
-    row.pagesRead = pages.filter(x => !x.error).length;
+    row.pagesAttempted = pages.filter(x => !x.skipped).length;
+    row.pagesRead = pages.filter(x => !x.error && !x.skipped).length;
+    row.stopReason = retailerBlocked ? "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu." : null;
     row.blocked = pages.filter(x => x.status === 403 || x.status === 429).length;
     row.httpStatus = pages[0]?.status ?? null;
     for (const page of pages) {
