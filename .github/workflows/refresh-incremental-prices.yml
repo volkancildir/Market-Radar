@@ -23,8 +23,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate collector syntax
-        run: node --check scripts/fetch-offers.mjs
+      - name: Validate collector and retailer adapters
+        run: |
+          node --check scripts/fetch-offers.mjs
+          node --check scripts/retailer-adapters.mjs
+          node --test scripts/retailer-adapters.test.mjs
       - name: Refresh a rotating batch of public product pages
         env:
           FETCH_MODE: incremental
