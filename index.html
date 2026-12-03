@@ -32,28 +32,28 @@ function saveLocation(){const value=document.getElementById("districtChoice").va
 function changeLocation(value){if(!value)return;selectedLocation=value;try{localStorage.setItem(LOCATION_KEY,JSON.stringify({province:"İstanbul",district:value,updatedAt:new Date().toISOString()}));}catch(e){}syncLocationUI();toast("Konum güncellendi: "+value);}
 const money=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(n);
 function catFor(n){
- const v=String(n||"").toLocaleLowerCase("tr").replace(/[İI]/g,"i").replace(/\s+/g," ").trim();
- const beverageProduct=/(?:^|\s)(?:kahve|çay|içecek|kakao|granül|nescafe|jacobs|lipton|çaykur|doğuş|tchibo|coca.?cola|pepsi|fanta|sprite|uludağ|beypazarı|erikli|sırma|red bull|monster|dimes|cappy|fruko|schweppes)(?:\s|$)|sıcak çikolata|soğuk kahve|soğuk çay|meyve suyu|enerji içeceği|3.?ü.?1 arada|bitki çayı|meyve çayı/;
- const snackProduct=/(gofret|bisküvi|biskuvi|kraker|kek|brownie|browni|cips|kuruyemiş|sakız|şekerleme|lokum|marshmallow|çikolata kaplı|çikolatalı|çikolata|protein bar|draje|wafer)/;
- if(snackProduct.test(v)&&!beverageProduct.test(v)) return "atistirmalik";
- const rules=[
-  ["evcil-hayvan",/kedi|köpek|kuş yemi|kedi kumu|köpek maması|kedi maması|balık yemi/],
-  ["bebek",/bebek|çocuk bezi|devam sütü|bebek maması|ıslak mendil bebek|(?:hipp|gerber|hero baby|milupa|bebelac|aptamil).*(?:püre|pouch|ek besin|kavanoz mama|diş kaşıyıcı|içecek)/],
-  ["temizlik",/(?:^|\s)cif(?:\s|$)|deterjan|kağıt havlu|tuvalet kağıdı|peçete|ıslak mendil|çöp poşeti|çamaşır suyu|bulaşık|yumuşatıcı|temizleyici|yağ çözücü|amonyak|dev havlu|pişirme kağıdı|(?:^|\s)omo(?:\s|$)|çamaşır|yüzey temiz|banyo temiz|cam temiz|kireç çözücü|makine temizleyici|sabun tozu/],
-  ["kisisel-bakim",/şampuan|sabun|deodorant|diş macunu|diş fırçası|duş jeli|parfüm|tıraş|hijyenik ped|el kremi|kolonya|colgate|emici külot|ağız bakım|vücut spreyi|saç kremi/],
-  ["ev-yasam",/tava|tencere|tabak|bardak|pil|oyuncak|kırtasiye|bahçe|matara|lamba|süpürge|buzluk|bıçak|bıçağı|makas|mikrodalga|buzdolabı poşet|mutfak gereci|saklama kabı|termos|meyve.?sebze seti/],
-  ["et-balik-sarkuteri",/dana|kuzu|kıyma|kuşbaşı|tavuk|hindi|balık|sucuk|salam|sosis|pastırma|jambon|füme|köfte|burger|kebap|çipura|deniz ürünü|pirzola|kanat|but tavuk/],
-  ["sut-kahvalti",/süt|ayran|yumurta|peynir|yoğurt|kefir|tereyağı|margarin|zeytin|(?:^|\s)bal(?:\s|$)|reçel|pekmez|labne|krema|tahin|helva|quark|krem şanti|puding|kaymak|lor/],
-  ["firin-hazir",/dondurulmuş|dondurma|pizza|ekmek|lavaş|pide|bazlama|simit|poğaça|çorba|hazır çorba|hazır yemek|superfresh|börek|milföy|hamuru|lahmacun|mantı|patates kroket/],
-  ["icecek",/maden suyu|soda|içme suyu|sıcak çikolata|sıcak kakao|(?:^|\s)kakao(?:\s|$)|içecek|granül|yaprağı|nescafe|jacobs|lipton|çaykur|doğuş|tchibo|coca.?cola|pepsi|fanta|sprite|uludağ|beypazarı|erikli|sırma|hayat su|red bull|monster|dimes|cappy|fruko|schweppes|su 0,|(?:^|\s)kahve(?:\s|$)|(?:^|\s)çay(?:\s|$)|(?:^|\s)kola(?:\s|$)|gazoz|meyve suyu|elma suyu|portakal suyu|nektar|limonata|şalgam|enerji içeceği|soğuk çay|soğuk kahve|bitki çayı|ıhlamur|hibisküs|ekinezya|kuşburnu|salep|bubble tea|bademli içecek|bitkisel içecek|matcha|demlik poşet|süzen poşet|3.?ü.?1 arada|tonik|şerbet|sirke içeceği|mocha|nesquik|nescafé|starbucks|cafe crown|meyve çayı/],
-  ["atistirmalik",/gofret|çikolata|çikolatalı|bisküvi|biskuvi|kraker|kek|cips|kuruyemiş|fındık kreması|sakız|şekerleme|lokum|marshmallow|haribo|patlayan mısır|patlamalık mısır|granola|brownie|bounty|izmir bombası|protein bar|leblebi|yer fıstığı|antep fıstığı|browni|crax|olips|wafer|draje/],
-  ["temel-gida",/domates püresi|rendelenmiş domates|doğranmış domates|kurutulmuş domates|domatesli harç|(?:elma|armut|muz|kayısı|meyve|patates) püresi|(^|\s)un(\s|$)|pirinç|bulgur|makarna|şehriye|nohut|mercimek|beluga|kuru fasulye|barbunya|ayçiçek yağı|zeytinyağı|sıvı yağ|salça|şeker|tuz|karabiber|pul biber|toz biber|baharat|sirke|konserve|börülce|yulaf|kinoa|chia|keten tohumu|karabuğday|greçka|buğday|fasulye|tatlandırıcı|stevia|baldo|bakla|amarant|irmik|karnıyarık otu|ketçap|sos|lutenitsa|zeytin yağı/],
-  ["meyve-sebze",/(?:^|\s)(?:taze\s+)?(?:patates|soğan|domates|havuç|maydanoz|elma|armut|muz|portakal|mandalina|limon|üzüm|çilek|salatalık|biber|patlıcan|kabak|marul|roka|dereotu|nane|avokado|kavun|karpuz|incir|kayısı|mantar|sarımsak|lahana|brokoli|ıspanak|şeftali|nektarin|kiraz|vişne|greyfurt|turp|kereviz|pırasa|karnabahar|taze\s+soğan|kuru\s+(?:üzüm|incir|kayısı))(?=\s|$)/]
- ];
- for(const [id,re] of rules) if(re.test(v)) return id;
+ const v=String(n||"").toLocaleLowerCase("tr").replace(/[ıİ]/g,"i").replace(/\s+/g," ").trim();
+ const has=(re)=>re.test(v);
+ const word=(words)=>new RegExp("(^|[^a-z0-9çğıöşü])(?:"+words+")(?=$|[^a-z0-9çğıöşü])","i").test(v);
+ // Special-purpose categories come first to prevent ingredient words from overriding product type.
+ if(has(/\b(bebek|devam sütü|bebek sütü|bebek maması|ek besin|kavanoz mama|püreli kavanoz|organik püre|bebek bezi|çocuk bezi|ıslak mendil bebek)\b/) ||
+    has(/\b(hipp|hero baby|hero goodies|gerber|aptamil|bebelac|sma optipro|milupa)\b/)) return "bebek";
+ if(has(/\b(kedi|köpek|kuş yemi|kedi kumu|köpek maması|kedi maması|balık yemi|evcil hayvan)\b/)) return "evcil-hayvan";
+ if(has(/\b(cif|deterjan|kağıt havlu|tuvalet kağıdı|peçete|çöp poşeti|çamaşır suyu|bulaşık deterjanı|yumuşatıcı|temizleyici|yağ çözücü|amonyak|dev havlu|pişirme kağıdı|omo|çamaşır deterjanı|yüzey temizleyici|banyo temizleyici|cam temizleyici|kireç çözücü|makine temizleyici|sabun tozu)\b/)) return "temizlik";
+ if(has(/\b(şampuan|sabun|deodorant|diş macunu|diş fırçası|duş jeli|parfüm|tıraş|hijyenik ped|el kremi|kolonya|colgate|emici külot|ağız bakım|vücut spreyi|saç kremi)\b/)) return "kisisel-bakim";
+ if(has(/\b(tava|tencere|tabak|bardak|pil|oyuncak|kırtasiye|matara|lamba|süpürge|bıçak|bıçağı|makas|mikrodalga|saklama kabı|termos|mutfak gereci|çatal|kaşık|tabak seti)\b/)) return "ev-yasam";
+ if(has(/\b(dana|kuzu|kıyma|kuşbaşı|tavuk|hindi|balık|sucuk|salam|sosis|pastırma|jambon|füme|köfte|burger|kebap|çipura|karides|pirzola|kanat|kokoreç|döner|rosto|somon|levrek|uskumru|ton balığı)\b/)) return "et-balik-sarkuteri";
+ if(has(/\b(dondurma|dondurulmuş|donuk|pizza|ekmek|lavaş|pide|bazlama|simit|poğaça|çorba|hazır yemek|börek|milföy|lahmacun|mantı|kroket|patates kızartması|waffle hamuru)\b/)) return "firin-hazir";
+ // Fresh produce only: processed tomato, puree, dried fruit and flavoured confectionery are excluded.
+ const processed=has(/\b(rende|rendesi|rendelenmiş|püre|püresi|salça|konserve|sos|kurutulmuş|kuru|kurusu|aromalı|şekerleme|lokum|meyveli lokma|bar|patlağı|cips|toz|çorba|harç)\b/);
+ if(!processed && has(/\b(patates|soğan|domates|havuç|maydanoz|elma|armut|muz|portakal|mandalina|limon|üzüm|çilek|salatalık|biber|patlıcan|kabak|marul|roka|dereotu|nane|avokado|kavun|karpuz|incir|kayısı|mantar|sarımsak|lahana|brokoli|ıspanak|şeftali|nektarin|kiraz|vişne|greyfurt|turp|kereviz|pırasa|karnabahar|taze soğan|taze fasulye|bezelye|enginar|kuşkonmaz|hindiba|yaban mersini|ahududu|böğürtlen|ananas|mango|kivi|nar|ayva|hurma)\b/)) return "meyve-sebze";
+ if(has(/\b(kahve|kahvesi|kahveli|espresso|americano|latte|mocha|cappuccino|çay|çayı|çaylı|matcha|ıhlamur|adaçayı|papatya|hibisküs|kuşburnu|salep|maden suyu|soda|içme suyu|meyve suyu|nektar|limonata|şalgam|gazoz|kola|enerji içeceği|soğuk çay|soğuk kahve|bitki çayı|tonik|şerbet|içecek|sıcak çikolata|kakao içeceği)\b/) ||
+    has(/\b(nescafe|nescafé|jacobs|lipton|çaykur|doğuş|tchibo|coca.?cola|pepsi|fanta|sprite|uludağ|beypazarı|erikli|sırma|hayat su|red bull|monster|dimes|cappy|fruko|schweppes|starbucks|cafe crown)\b/)) return "icecek";
+ if(has(/\b(süt|ayran|yumurta|peynir|yoğurt|kefir|tereyağı|margarin|zeytin|bal|reçel|pekmez|labne|krema|tahin|helva|quark|puding|kaymak|lor|kaşar|mozzarella|ricotta|çökelek)\b/)) return "sut-kahvalti";
+ if(has(/\b(gofret|çikolata|bisküvi|biskuvi|kraker|kek|brownie|browni|cips|kuruyemiş|fındık kreması|sakız|şekerleme|lokum|marshmallow|haribo|patlayan mısır|patlamalık mısır|granola|bounty|izmir bombası|protein bar|leblebi|yer fıstığı|antep fıstığı|draje|wafer|şeker|jelibon|meyveli lokma|kuru incir|kuru kayısı|kuru üzüm|kuru meyve|meyve barı|tahıl patlağı|dolgulu|pralin|popcorn)\b/)) return "atistirmalik";
+ if(has(/\b(un|pirinç|bulgur|makarna|şehriye|nohut|mercimek|fasulye|barbunya|yağ|zeytinyağı|salça|tuz|karabiber|pul biber|toz biber|baharat|sirke|konserve|yulaf|kinoa|chia|keten tohumu|karabuğday|greçka|buğday|tatlandırıcı|stevia|irmik|ketçap|sos|menemen harcı|kahvaltılık sos|domates rendesi|domates püresi|domates salçası|rendelenmiş domates|kuru bakliyat|çörek otu|susam|haşhaş|kabartma tozu|vanilin|nişasta|galeta unu|ekmek kırıntısı)\b/)) return "temel-gida";
  return "diger";
 }
-
 function renderCategoryList(){const box=document.getElementById("categoryList");const items=[{id:"all",name:"Tüm kategoriler"},...taxonomy.map(x=>({id:x.id,name:x.name})),{id:"diger",name:"Diğer / belirsiz"}];box.innerHTML=items.map(x=>{const count=x.id==="all"?offers.length:offers.filter(o=>catFor(o.productName)===x.id).length;return '<button class="category-button '+(category===x.id?'active':'')+'" data-cat="'+esc(x.id)+'"><span>'+esc(x.name)+'</span><small>'+count+'</small></button>';}).join("");}
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
