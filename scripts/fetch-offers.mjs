@@ -54,7 +54,7 @@ function absoluteImageUrl(value, base) {
   if (/^(?:null|undefined|#|about:blank)$/i.test(raw) || /(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(raw)) return null;
   try {
     const u = new URL(raw, base);
-    return u.protocol === "https:" && !/^data:/i.test(raw) && !/logo|sprite|placeholder|spinner/i.test(u.pathname) ? u.href : null;
+    return u.protocol === "https:" && !/^data:/i.test(raw) && !/logo|sprite|placeholder|spinner|(?:^|\/)yok(?:\.|$)|no[-_]?image|default[-_]?image/i.test(u.pathname) ? u.href : null;
   } catch { return null; }
 }
 function firstProductImage(html, pageUrl) {
@@ -64,7 +64,7 @@ function firstProductImage(html, pageUrl) {
     const attrs = {};
     for (const m of tag[0].matchAll(/([a-z:-]+)\s*=\s*["']([^"']*)["']/gi)) attrs[m[1].toLowerCase()] = m[2];
     const raw = attrs["data-zoom-image"] ?? attrs["data-large_image"] ?? attrs["data-src"] ?? attrs["data-lazy-src"] ?? attrs.src ?? attrs.srcset?.split(",")[0]?.trim().split(/\s+/)[0];
-    if (!raw || /logo|icon|sprite|placeholder|spinner|banner/i.test(raw)) continue;
+    if (!raw || /logo|icon|sprite|placeholder|spinner|banner|(?:^|\/)yok(?:\.|$)|no[-_]?image|default[-_]?image/i.test(raw)) continue;
     const image = absoluteImageUrl(raw, pageUrl);
     if (image) return image;
   }
