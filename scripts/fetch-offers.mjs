@@ -5,6 +5,7 @@ const registry = JSON.parse(await readFile("data/source-registry.json", "utf8"))
 const oldOffers = JSON.parse(await readFile("data/offers.json", "utf8"));
 let previousReport = { sources: [] };
 try { previousReport = JSON.parse(await readFile("data/fetch-report.json", "utf8")); } catch {}
+// Full catalogue discovery uses a larger page budget; incremental runs stay deliberately small.
 const incrementalMode = process.env.FETCH_MODE === "incremental";
 const report = {
   checkedAt: new Date().toISOString(),
