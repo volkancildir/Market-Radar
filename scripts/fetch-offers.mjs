@@ -311,10 +311,11 @@ for (const retailer of registry.retailers) {
     for (const page of pages) {
       if (page.error) { row.errors.push({ url: page.url, status: page.status, error: page.error }); continue; }
       for (const p of page.products) {
+        const incoming = toOffer(retailer, p, page.url, checkedAt);
         const nameKey = String(p.name).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
         const skuKey = String(p.sku ?? "").toLocaleLowerCase("tr");
-        const duplicateIndex = nextOffers.findIndex(o => o.market === retailer.name && (o.sourceUrl === page.url || (skuKey && String(o.sourceSku ?? "").toLocaleLowerCase("tr") === skuKey) || String(o.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === nameKey));
-        const incoming = toOffer(retailer, p, page.url, checkedAt);
+        const productUrl = /\/(?:urun|product)\//i.test(incoming.sourceUrl) || /(?:_p-|[-_]p-)[a-z0-9]+$/i.test(incoming.sourceUrl);
+        const duplicateIndex = nextOffers.findIndex(o => o.market === retailer.name && ((productUrl && o.sourceUrl === incoming.sourceUrl) || (skuKey && String(o.sourceSku ?? "").toLocaleLowerCase("tr") === skuKey) || String(o.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === nameKey));
         if (duplicateIndex >= 0) {
           row.updatedRecords++;
           const existing = nextOffers[duplicateIndex];
@@ -335,6 +336,15 @@ for (const retailer of registry.retailers) {
   report.sources.push(row);
 }
 report.summary = { totalStoredObservations: nextOffers.length, byMarket: Object.fromEntries(registry.retailers.map(r => [r.name, nextOffers.filter(o => o.market === r.name).length])), refreshedThisRun: report.sources.reduce((n, r) => n + r.productsFound, 0), newThisRun: report.sources.reduce((n, r) => n + (r.newRecords || 0), 0), updatedThisRun: report.sources.reduce((n, r) => n + (r.updatedRecords || 0), 0) };
-await writeFile("data/offers.json", JSON.stringify(nextOffers, null, 2) + "\n");
+const uniqueOffers = new Map();
+for (const offer of nextOffers) {
+  const specificUrl = /\/(?:urun|product)\//i.test(String(offer.sourceUrl ?? "")) || /(?:_p-|[-_]p-)[a-z0-9]+$/i.test(String(offer.sourceUrl ?? ""));
+  const key = offer.market + "|" + (specificUrl ? offer.sourceUrl : String(offer.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim());
+  const previous = uniqueOffers.get(key);
+  if (!previous || Date.parse(offer.checkedAt || 0) >= Date.parse(previous.checkedAt || 0)) uniqueOffers.set(key, offer);
+}
+const finalOffers = [...uniqueOffers.values()];
+report.summary = { ...report.summary, totalStoredObservations: finalOffers.length, byMarket: Object.fromEntries(registry.retailers.map(r => [r.name, finalOffers.filter(o => o.market === r.name).length])) };
+await writeFile("data/offers.json", JSON.stringify(finalOffers, null, 2) + "\n");
 await writeFile("data/fetch-report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));
