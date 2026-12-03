@@ -271,7 +271,7 @@ async function init(){
    fetch("data/locations.json").then(r=>r.json()),
    fetch("data/fetch-report.json").then(r=>r.json()).catch(()=>({sources:[]})),
    fetch("data/categories.json").then(r=>r.json()).catch(()=>({categories:[]})),
-   fetch("data/observed-offers.json").then(r=>r.json()).then(x=>x.records||[]).catch(()=>[])
+   fetch("data/observed-offers.json").then(r=>r.json()).then(x=>x.records||[]).catch(()=>[]),
    fetch("data/external-fetch-report.json").then(r=>r.json()).catch(()=>({sources:[]}))
   ]);
   offers=a.concat(o).filter(x=>(["official-structured-data","official-page-observed"].includes(x.verification)&&String(x.automatedRefresh||"").startsWith("public-"))||(x.verification==="third-party-public-catalogue"&&String(x.automatedRefresh||"").startsWith("reefapi-")));registry=b;sourceReport=r;externalReport=e;taxonomy=t.categories||[];renderCategoryList();renderMarkets();renderProducts();
