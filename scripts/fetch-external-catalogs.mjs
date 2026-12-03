@@ -224,6 +224,7 @@ async function main() {
   report.fullCatalogueCheckedAt = previousReport.fullCatalogueCheckedAt ?? null;
 
   if (!API_KEY) {
+    report.checkedAt = previousReport.checkedAt ?? null;
     report.sources = [
       { market: "A101", status: "missing_api_key", note: "REEFAPI_KEY gerekli." },
       { market: "CarrefourSA", status: "missing_api_key", note: "REEFAPI_KEY gerekli." },
