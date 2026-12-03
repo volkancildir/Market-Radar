@@ -240,9 +240,11 @@ function extractProducts(html, pageUrl) {
   }
   const productPath = /\/(?:urun|product)\//i.test(new URL(pageUrl).pathname) || /(?:-p-|_p-)[a-z0-9]+$/i.test(new URL(pageUrl).pathname);
   const fallbackImage = productPath ? firstProductImage(html, pageUrl) : null; // Never assign a category/homepage banner to every product card.
-  if (fallbackImage) for (const item of found) if (!item.image) item.image = fallbackImage;
+  // A page-level image/SKU belongs to the page product only when exactly one product was extracted.
+  // Never copy one product image or identifier onto related products found in the same document.
+  if (found.length === 1 && fallbackImage && !found[0].image) found[0].image = fallbackImage;
   const pathSku = new URL(pageUrl).pathname.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;
-  if (pathSku) for (const item of found) if (!item.sku) item.sku = pathSku;
+  if (found.length === 1 && pathSku && !found[0].sku) found[0].sku = pathSku;
   return found.filter(x => x.name && x.price > 0);
 }
 
