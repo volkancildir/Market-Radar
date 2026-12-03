@@ -54,7 +54,7 @@ function absoluteImageUrl(value, base) {
   if (/^(?:null|undefined|#|about:blank)$/i.test(raw) || /(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(raw)) return null;
   try {
     const u = new URL(raw, base);
-    return u.protocol === "https:" && !/^data:/i.test(raw) && !/logo|sprite|placeholder|spinner|(?:^|\/)yok(?:\.|$)|no[-_]?image|default[-_]?image/i.test(u.pathname) ? u.href : null;
+    return u.protocol === "https:" && !/^data:/i.test(raw) && !/logo|sprite|placeholder|spinner|(?:^|\/)yok(?:\.|$)|no[-_]?image|default[-_]?image|\/seo(?:\/|$)/i.test(u.pathname) ? u.href : null;
   } catch { return null; }
 }
 function firstProductImage(html, pageUrl) {
@@ -216,8 +216,7 @@ function extractProducts(html, pageUrl) {
     const currency = String(meta("product:price:currency") ?? meta("og:price:currency") ?? "TRY").toUpperCase();
     if (name && price && currency === "TRY" && !found.some(x => x.name === name && x.price === price)) found.push({ name, price, currency, sku: meta("product:retailer_item_id"), brand: null, image: meta("og:image"), url: pageUrl, sourceMethod: "open-graph-product-price" });
   }
-  const visible = visibleProductPrice(html, pageUrl);
-  if (visible && !found.some(x => x.name === visible.name && x.price === visible.price)) found.push(visible);
+  // Generic text scraping can mistake instalments or unit prices for shelf prices; require structured or retailer-specific card data.
   for (const card of extractCatalogCardProducts(html, pageUrl)) {
     if (!found.some(x => x.name === card.name && x.price === card.price)) found.push(card);
   }
