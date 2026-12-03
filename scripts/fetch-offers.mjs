@@ -101,6 +101,30 @@ function visibleProductPrice(html, pageUrl) {
 function extractCatalogCardProducts(html, pageUrl) {
   const host = new URL(pageUrl).hostname;
   const results = [];
+  if (host === "www.a101.com.tr" && /^\/kapida\//i.test(new URL(pageUrl).pathname)) {
+    for (const anchor of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const href = anchor[1].match(/\bhref=["']([^"']*_p-\d+[^"']*)["']/i)?.[1] ?? null;
+      if (!href) continue;
+      const label = cleanText(anchor[2]);
+      const prices = [...label.matchAll(/₺\s*([0-9][0-9.,]*)/g)];
+      if (!prices.length) continue;
+      const price = parsePrice(prices[0][1]);
+      if (!price) continue;
+      const name = cleanText(label.slice(0, prices[0].index).replace(/%\s*\d+\s*İNDİRİM/gi, "").replace(/^\s*[-|·]+\s*/, ""));
+      if (name.length < 4 || /^(?:Giriş Yap|Sepet|Ürünleri Keşfet)$/i.test(name)) continue;
+      const originalPrice = prices[1] ? parsePrice(prices[1][1]) : null;
+      const conditional = /TL\s*Sepette/i.test(label);
+      const discounted = /%\s*\d+\s*İNDİRİM/i.test(label);
+      const imageRaw = anchor[2].match(/<img\b[^>]*(?:data-src|data-original|src)=["']([^"']+)["']/i)?.[1] ?? null;
+      const image = imageRaw && !/(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(imageRaw) ? imageRaw : null;
+      results.push({
+        name, price, originalPrice, currency: "TRY", sku: href.match(/_p-(\d+)/i)?.[1] ?? null,
+        brand: null, image, url: absoluteUrl(href, pageUrl) ?? pageUrl,
+        sourceMethod: "official-category-product-card",
+        priceType: conditional ? "kosullu" : discounted ? "indirimli" : "normal"
+      });
+    }
+  }
   if (host === "www.bim.com.tr" && (new URL(pageUrl).pathname === "/" || /\/default$/i.test(new URL(pageUrl).pathname))) {
     const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)];
     for (let i = 0; i < headings.length; i++) {
@@ -244,9 +268,9 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
   return {
     id: "auto-" + retailer.id + "-" + Buffer.from(key).toString("base64url").slice(0, 28),
     market: retailer.name, productName: p.name, packSize: packFromName(p.name), sourceSku: p.sku ?? null, brand: p.brand ?? null,
-    imageUrl: absoluteImageUrl(p.image, pageUrl), price: p.price, originalPrice: null, currency: "TRY", priceType: p.priceType ?? "normal",
+    imageUrl: absoluteImageUrl(p.image, pageUrl), price: p.price, originalPrice: p.originalPrice ?? null, currency: "TRY", priceType: p.priceType ?? "normal",
     sourceUrl: productUrl, checkedAt, region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı", district: null,
-    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün sayfasında görülen katalog fiyatı; mağaza stoğu ayrıca doğrulanmadı." : p.sourceMethod === "official-product-card" ? "Tarım Kredi resmî ürün vitrininde görülen fiyat; şube bazında farklılık gösterebilir." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
+    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün sayfasında görülen katalog fiyatı; mağaza stoğu ayrıca doğrulanmadı." : p.sourceMethod === "official-product-card" ? "Tarım Kredi resmî ürün vitrininde görülen fiyat; şube bazında farklılık gösterebilir." : p.sourceMethod === "official-category-product-card" ? "A101 Kapıda resmî kategori kartında görülen fiyat; indirim ve sepet koşulları ayrı işaretlenmiştir." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
     verification: ["jsonld-product-offer","schema-microdata-product-offer","open-graph-product-price"].includes(p.sourceMethod) ? "official-structured-data" : "official-page-observed", automatedRefresh: "public-catalog-crawl"
   };
 }
