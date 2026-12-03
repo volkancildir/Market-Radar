@@ -62,11 +62,15 @@
       "id": "tarim-kredi",
       "name": "Tarım Kredi",
       "officialUrl": "https://www.tkkoop.com.tr/",
-      "fetchUrl": "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
-      "status": "official_product_prices_observed",
+      "fetchUrl": "https://www.tkkoop.com.tr/haftalik-kampanyalar/kat-kat-firsat",
+      "status": "official_weekly_campaign_and_product_pages",
       "priceAvailability": "observed",
-      "note": "Resmî ürün sayfalarında fiyat var; site fiyat/stok bilgisinin bilgilendirme amaçlı olduğunu ve bağlayıcı fiyatın satış noktasında geçerli olduğunu belirtiyor.",
-      "catalogUrl": "https://www.tkkoop.com.tr/"
+      "note": "Resmî haftalık kampanya ürünleri ve ürün detay sayfaları birlikte taranır; kampanya fiyatı aktüel olarak işaretlenir, ürün detay fiyatı ayrı tutulur.",
+      "catalogUrl": "https://www.tkkoop.com.tr/",
+      "fetchUrls": [
+        "https://www.tkkoop.com.tr/haftalik-kampanyalar/kat-kat-firsat",
+        "https://www.tkkoop.com.tr/"
+      ]
     }
   ],
   "implementationGate": "Public HTML/JSON-LD only. No login, CAPTCHA bypass, private API or anti-bot evasion. Each automatic fetch records last success and failure; manual/observed official page prices retain their original timestamp.",
