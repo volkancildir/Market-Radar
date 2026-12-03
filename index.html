@@ -33,6 +33,9 @@ function changeLocation(value){if(!value)return;selectedLocation=value;try{local
 const money=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(n);
 function catFor(n){
  const v=String(n||"").toLocaleLowerCase("tr").replace(/[İI]/g,"i");
+ const snackProduct=/(gofret|bisküvi|biskuvi|kraker|kek|brownie|browni|cips|kuruyemiş|sakız|şekerleme|lokum|marshmallow|çikolata kaplı|çikolatalı|çikolata)/;
+ const beverageProduct=/(?:^|\s)(?:kahve|çay|içecek|nescafe|jacobs|lipton|çaykur|doğuş|tchibo|coca.?cola|pepsi|fanta|sprite|uludağ|beypazarı|erikli|sırma|red bull|monster|dimes|cappy|fruko|schweppes)(?:\s|$)|sıcak çikolata|soğuk kahve|soğuk çay|meyve suyu|enerji içeceği|3.?ü.?1 arada/;
+ if(snackProduct.test(v)&&!beverageProduct.test(v)) return "atistirmalik";
  const rules=[
   ["evcil-hayvan",/kedi|köpek|kuş yemi|kedi kumu|köpek maması|kedi maması|balık yemi/],
   ["bebek",/bebek|çocuk bezi|devam sütü|bebek maması|ıslak mendil bebek|(?:hipp|gerber|hero baby|milupa|bebelac|aptamil).*(?:püre|pouch|ek besin|kavanoz mama|diş kaşıyıcı|içecek)/],
