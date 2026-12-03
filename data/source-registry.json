@@ -54,7 +54,8 @@
       "fetchUrl": "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
       "status": "official_product_prices_observed",
       "priceAvailability": "observed",
-      "note": "Resmî ürün sayfalarında fiyat var; site fiyat/stok bilgisinin bilgilendirme amaçlı olduğunu ve bağlayıcı fiyatın satış noktasında geçerli olduğunu belirtiyor."
+      "note": "Resmî ürün sayfalarında fiyat var; site fiyat/stok bilgisinin bilgilendirme amaçlı olduğunu ve bağlayıcı fiyatın satış noktasında geçerli olduğunu belirtiyor.",
+      "catalogUrl": "https://www.tkkoop.com.tr/"
     }
   ],
   "implementationGate": "Public HTML/JSON-LD only. No login, CAPTCHA bypass, private API or anti-bot evasion. Each automatic fetch records last success and failure; manual/observed official page prices retain their original timestamp.",
@@ -71,7 +72,7 @@
       "Tarım Kredi"
     ],
     "coverageNote": "TÜBİTAK Market Fiyatı kamu platformunda listelenen ve kullanıcının onayladığı altı market. Hakmar kullanıcı tarafından hariç tutuldu.",
-    "integrationStatus": "official_reference_link_only",
-    "integrationNote": "Platformun halka açık sayfası kaynak olarak eklendi. Belgelenmiş, kullanımına izin verilmiş veri API'si doğrulanmadan gizli/tersine mühendislik API çağrısı yapılmaz."
+    "integrationStatus": "written_permission_required",
+    "integrationNote": "TÜBİTAK Market Fiyatı kullanım koşulları içeriklerin yazılı izin olmadan kopyalanmasını, işlenmesini veya yeniden kullanılmasını yasaklıyor. Bu nedenle bu projede veri aktarımı ancak TÜBİTAK BİLGEM'den yazılı izin alınırsa yapılacak."
   }
 }
