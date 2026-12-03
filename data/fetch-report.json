@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T14:17:52.082Z",
+  "checkedAt": "2026-12-03T15:02:00.529Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
     "maxProductPagesPerRetailer": 5000,
@@ -18,40 +18,151 @@
       "httpStatus": 200,
       "sitemapUrlsFound": 5000,
       "pagesAttempted": 5000,
-      "pagesRead": 5000,
-      "productsFound": 4923,
-      "added": 3432,
+      "pagesRead": 4978,
+      "productsFound": 4910,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 3432,
-      "updatedRecords": 1491,
-      "lastAttemptAt": "2026-12-03T14:18:10.887Z",
-      "errors": [],
+      "newRecords": 0,
+      "updatedRecords": 4910,
+      "lastAttemptAt": "2026-12-03T15:02:19.536Z",
+      "errors": [
+        {
+          "url": "https://www.migros.com.tr/mion/kesfet-c-1351a",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/migros-ekstra-c-123fa",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/kis-favorileri-c-134de",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/seckin-lezzetler-c-134b9",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/meyve-sebze-c-2",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/et-tavuk-balik-c-3",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/sut-kahvaltilik-c-4",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/temel-gida-c-5",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/icecek-c-6",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/atistirmalik-c-113fb",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/dondurma-c-41b",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/firin-pastane-c-7e",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/hazir-yemek-meze-c-7d",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/gurmepack-yemek-c-121f5",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/dondurulmus-gida-c-7c",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/deterjan-temizlik-c-7",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/kisisel-bakim-kozmetik-saglik-c-8",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/kagit-islak-mendil-c-8d",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/bebek-c-9",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/kitap-kirtasiye-oyuncak-c-118ec",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/cicek-c-502",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.migros.com.tr/mion/knorr-c-134d3",
+          "status": 404,
+          "error": "HTTP 404"
+        }
+      ],
       "discoveryWarnings": [],
-      "catalogPagesDiscovered": 57,
-      "catalogPagesRead": 76,
+      "catalogPagesDiscovered": 61,
+      "catalogPagesRead": 89,
       "productPagesDiscovered": 5000,
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Tat Domates Salçası 830 G",
-          "price": 99.95
+          "name": "Çikolatalı Sarma Lokum Kokteyl Kg",
+          "price": 850
         },
         {
-          "name": "Tat Domates Salçası Cam 710 G",
-          "price": 79.95
+          "name": "Çifte Kavrulmuş Mini Lokum Kokteyl Kg",
+          "price": 1495
         },
         {
-          "name": "Tat Domates Salçası 360 G",
-          "price": 69.95
+          "name": "Zereşkli Fındıklı Prenses Lokum Kg",
+          "price": 1450
         },
         {
-          "name": "M Life Bio Organik Domates Salçası 580 G",
-          "price": 153.95
+          "name": "Elite Detox Skinny 200 Ml",
+          "price": 89.9
         },
         {
-          "name": "Öncü Domates Salçası Teneke 830 G",
-          "price": 101.95
+          "name": "Elite Detox Defence 200 Ml",
+          "price": 91.9
         }
       ]
     },
@@ -72,7 +183,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-03T14:37:05.938Z",
+      "lastAttemptAt": "2026-12-03T15:21:10.938Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -124,7 +235,7 @@
       "blocked": 7,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-03T14:37:06.493Z",
+      "lastAttemptAt": "2026-12-03T15:21:11.728Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -201,7 +312,7 @@
       "blocked": 6,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-03T14:37:07.787Z",
+      "lastAttemptAt": "2026-12-03T15:21:13.363Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -269,11 +380,11 @@
       "pagesAttempted": 166,
       "pagesRead": 109,
       "productsFound": 2135,
-      "added": 591,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 591,
-      "updatedRecords": 1544,
-      "lastAttemptAt": "2026-12-03T14:37:10.790Z",
+      "newRecords": 0,
+      "updatedRecords": 2135,
+      "lastAttemptAt": "2026-12-03T15:21:16.248Z",
       "errors": [
         {
           "url": "https://www.bim.com.tr/Categories/100/arama_sonuc.html",
@@ -617,7 +728,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-03T14:38:21.259Z",
+      "lastAttemptAt": "2026-12-03T15:22:24.437Z",
       "errors": [],
       "discoveryWarnings": [],
       "catalogPagesDiscovered": 20,
@@ -659,8 +770,8 @@
       "BİM": 658,
       "Tarım Kredi": 87
     },
-    "refreshedThisRun": 7155,
-    "newThisRun": 4023,
-    "updatedThisRun": 3132
+    "refreshedThisRun": 7142,
+    "newThisRun": 0,
+    "updatedThisRun": 7142
   }
 }
