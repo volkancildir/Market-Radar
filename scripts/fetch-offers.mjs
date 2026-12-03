@@ -265,10 +265,11 @@ for (const retailer of registry.retailers) {
         const duplicateIndex = nextOffers.findIndex(o => o.market === retailer.name && ((skuKey && String(o.sourceSku ?? "").toLocaleLowerCase("tr") === skuKey) || String(o.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === nameKey));
         const incoming = toOffer(retailer, p, page.url, checkedAt);
         if (duplicateIndex >= 0) {
+          row.updatedRecords++;
           const existing = nextOffers[duplicateIndex];
           if (existing.price !== incoming.price) { incoming.previousPrice = existing.price; incoming.priceChangedAt = checkedAt; }
           nextOffers[duplicateIndex] = { ...existing, ...incoming };
-        } else nextOffers.push(incoming);
+        } else { nextOffers.push(incoming); row.newRecords++; }
         row.productsFound++;
       }
     }
