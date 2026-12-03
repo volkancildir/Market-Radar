@@ -6,10 +6,13 @@
       "id": "migros",
       "name": "Migros",
       "officialUrl": "https://www.migros.com.tr/",
-      "fetchUrl": "https://www.migros.com.tr/migros-uht-yagli-sut-1-l-p-a805d5",
-      "status": "price_not_visible_in_public_product_snapshot",
+      "fetchUrl": "https://www.migros.com.tr/",
+      "status": "official_homepage_category_discovery",
       "priceAvailability": "not_confirmed",
-      "note": "Resmî ürün detayında ürün ve gramaj görüldü; bu incelemede fiyat görünmedi. İl/ilçe seçimine bağlı çevrimiçi fiyatlar ayrı test edilecek."
+      "note": "Ana sayfadan kategori ağacı keşfedilir; her kategori ve ürün sayfası ayrı taranır. Fiyat ve teslimat bölgesi koşulları ayrıca raporlanır.",
+      "fetchUrls": [
+        "https://www.migros.com.tr/"
+      ]
     },
     {
       "id": "carrefoursa",
