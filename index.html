@@ -46,8 +46,8 @@ function catFor(n){
   ["firin-hazir",/dondurulmuş|dondurma|pizza|ekmek|lavaş|pide|bazlama|simit|poğaça|çorba|hazır çorba|hazır yemek|superfresh|börek|milföy|hamuru|lahmacun|mantı|patates kroket/],
   ["atistirmalik",/gofret|çikolata|çikolatalı|bisküvi|biskuvi|kraker|kek|cips|kuruyemiş|fındık kreması|sakız|şekerleme|lokum|marshmallow|haribo|patlayan mısır|patlamalık mısır|granola|brownie|bounty|izmir bombası|protein bar|leblebi|yer fıstığı|antep fıstığı|browni|crax|olips|wafer|draje|şekerleme/],
   ["icecek",/maden suyu|soda|içme suyu|su 0,|kahve|çay|kola|gazoz|meyve suyu|nektar|limonata|şalgam|enerji içeceği|soğuk çay|soğuk kahve|bitki çayı|ıhlamur|hibisküs|ekinezya|kuşburnu|salep|bubble tea|bademli içecek|bitkisel içecek|matcha|demlik poşet|süzen poşet|3.?ü.?1 arada|tonik|şerbet|sirke içeceği|kakao|mocha|nesquik|nescafe|nescafé|jacobs|starbucks|tchibo|lipton|doğuş|cafe crown/],
-  ["temel-gida",/(^|\s)un(\s|$)|pirinç|bulgur|makarna|şehriye|nohut|mercimek|beluga|kuru fasulye|barbunya|ayçiçek yağı|zeytinyağı|sıvı yağ|salça|şeker|tuz|karabiber|pul biber|toz biber|baharat|sirke|konserve|börülce|yulaf|kinoa|chia|keten tohumu|karabuğday|greçka|buğday|fasulye|bakliyat|tatlandırıcı|stevia|pirinç|baldo|bakla|amarant|irmik|karnıyarık otu|ketçap|sos|lutenitsa|zeytin yağı/],
-  ["meyve-sebze",/patates|soğan|domates|havuç|maydanoz|elma|armut|muz|portakal|mandalina|limon|üzüm|çilek|salatalık|biber|patlıcan|kabak|marul|roka|dereotu|nane|avokado|kavun|karpuz|incir|kayısı|mantar|sarımsak|lahana|brokoli|ıspanak|kuru üzüm|kuru incir|şeftali|nektarin|kiraz|vişne|greyfurt|turp|kereviz|pırasa|karnabahar|taze soğan|maydanoz|dereotu/]
+  ["temel-gida",/domates püresi|rendelenmiş domates|doğranmış domates|kurutulmuş domates|domatesli harç|(^|\s)un(\s|$)|pirinç|bulgur|makarna|şehriye|nohut|mercimek|beluga|kuru fasulye|barbunya|ayçiçek yağı|zeytinyağı|sıvı yağ|salça|şeker|tuz|karabiber|pul biber|toz biber|baharat|sirke|konserve|börülce|yulaf|kinoa|chia|keten tohumu|karabuğday|greçka|buğday|fasulye|bakliyat|tatlandırıcı|stevia|pirinç|baldo|bakla|amarant|irmik|karnıyarık otu|ketçap|sos|lutenitsa|zeytin yağı/],
+  ["meyve-sebze",/(?:^|\s)(?:taze\s+)?(?:patates|soğan|domates|havuç|maydanoz|elma|armut|muz|portakal|mandalina|limon|üzüm|çilek|salatalık|biber|patlıcan|kabak|marul|roka|dereotu|nane|avokado|kavun|karpuz|incir|kayısı|mantar|sarımsak|lahana|brokoli|ıspanak|şeftali|nektarin|kiraz|vişne|greyfurt|turp|kereviz|pırasa|karnabahar|taze\s+soğan|kuru\s+(?:üzüm|incir|kayısı))(?=\s|$)/]
  ];
  for(const [id,re] of rules) if(re.test(s)) return id;
  return "diger";
@@ -61,7 +61,7 @@ function brandForDisplay(o){
  if(explicit) return explicit;
  const n=String(o.productName||"").trim();
  const known=[
-  [/^TK(?:\s|$)/i,"Tarım Kredi"],[/^E\.?S\.?K\.?\b/i,"E.S.K."],
+  [/^TK ANADOLU\b/i,"TK Anadolu"],[/^TK(?:\s|$)/i,"TK"],[/^E\.?S\.?K\.?\b/i,"E.S.K."],
   [/^EL[İI]T\b/i,"Elit"],[/^NAMET\b/i,"Namet"],[/^B[İI]NGO\b/i,"Bingo"],
   [/^OMO\b/i,"Omo"],[/^COLGATE\b/i,"Colgate"],[/^ROOC\b/i,"Rooc"],
   [/^EKOM[İI]S\b/i,"Ekomis"],[/^JENDER\b/i,"Jender"],[/^GALEZ\b/i,"Galez"],
