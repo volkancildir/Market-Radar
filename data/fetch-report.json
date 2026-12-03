@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-03T00:56:31.074Z",
+  "checkedAt": "2026-12-03T00:58:36.383Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
-    "maxProductPagesPerRetailer": 500,
-    "maxSitemaps": 40,
-    "concurrency": 4
+    "maxProductPagesPerRetailer": 1500,
+    "maxSitemaps": 80,
+    "concurrency": 3
   },
   "sources": [
     {
@@ -16,38 +16,38 @@
       ],
       "status": "products_extracted",
       "httpStatus": 200,
-      "sitemapUrlsFound": 500,
-      "pagesAttempted": 501,
-      "pagesRead": 501,
-      "productsFound": 501,
-      "added": 0,
+      "sitemapUrlsFound": 1500,
+      "pagesAttempted": 1501,
+      "pagesRead": 1501,
+      "productsFound": 1501,
+      "added": 938,
       "blocked": 0,
-      "newRecords": 0,
-      "updatedRecords": 501,
+      "newRecords": 938,
+      "updatedRecords": 563,
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Nescafe 3'ü 1 Arada 15 x 17.5 G",
-          "price": 185.95
+          "name": "Eti Cicibebe Şekersiz Ekmek 125 G",
+          "price": 69.9
         },
         {
-          "name": "Nescafé 2si1 Arada 10 x 10 G",
-          "price": 99.95
+          "name": "Ekmek Dünyası Favori Dilimli Lavaş 200 G",
+          "price": 69.95
         },
         {
-          "name": "Nescafé 3'ü 1 Arada Sütlü Köpüklü Paket 10 x 17.4 G",
-          "price": 99.95
+          "name": "Uno Süper Tost Ekmeği 470 G",
+          "price": 125.95
         },
         {
-          "name": "Nescafé 3ü1 Arada Extra Paket 10 x 16.5 G",
-          "price": 99.95
+          "name": "Uno Süper Sandviç Klasik 4'lü 400 G",
+          "price": 122.95
         },
         {
-          "name": "Cafe Crown 3'ü 1 Arada 17,5 G",
-          "price": 13.5
+          "name": "Asrın Tandırı Tam Buğday & Siyez Lavaş 10'lu 330 G",
+          "price": 133.95
         }
       ]
     },
@@ -265,10 +265,10 @@
       "pagesAttempted": 89,
       "pagesRead": 89,
       "productsFound": 97,
-      "added": 78,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 78,
-      "updatedRecords": 19,
+      "newRecords": 0,
+      "updatedRecords": 97,
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 87,
@@ -298,17 +298,17 @@
     }
   ],
   "summary": {
-    "totalStoredObservations": 749,
+    "totalStoredObservations": 1687,
     "byMarket": {
-      "Migros": 595,
+      "Migros": 1533,
       "CarrefourSA": 0,
       "A101": 0,
       "ŞOK": 0,
       "BİM": 67,
       "Tarım Kredi": 87
     },
-    "refreshedThisRun": 732,
-    "newThisRun": 78,
-    "updatedThisRun": 654
+    "refreshedThisRun": 1732,
+    "newThisRun": 938,
+    "updatedThisRun": 794
   }
 }
