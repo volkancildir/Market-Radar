@@ -47,7 +47,7 @@ const cases = [
   ["Taze Elma Starking 1 Kg", "meyve-sebze"],
   ["Hipp Organik Elma ve Muz Püresi 190 G", "bebek"],
   ["Migros Domates Püresi 700 G", "temel-gida"],
-  ["TK Anadolu Elma Sirkesi 750 Ml", "temel-gida"],,
+  ["TK Anadolu Elma Sirkesi 750 Ml", "temel-gida"],
 ["Peysan Tam Yağlı Tava Peyniri","sut-kahvalti"],
 ["Kayseri Şeker Organik Kristal Şeker 500 G","temel-gida"],
 ["Dr.Oetker Wolke Limonlu Kek Karışımı 430 G","firin-hazir"],
