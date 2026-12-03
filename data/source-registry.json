@@ -42,10 +42,10 @@
       "id": "bim",
       "name": "BİM",
       "officialUrl": "https://www.bim.com.tr/",
-      "fetchUrl": "https://www.bim.com.tr/default?Bim_AktuelTarihKey=1721",
-      "status": "official_aktuel_catalog_observed_grocery_feed_incomplete",
+      "fetchUrl": "https://www.bim.com.tr/",
+      "status": "official_current_aktuel_page",
       "priceAvailability": "partial",
-      "note": "Resmî sitede aktüel katalog ve fiyatlar mevcut. Bu kontrolde gıda sepeti için yeterli ürün fiyatı doğrulanmadı; aktüel ürünler sürekli ürün fiyatı gibi gösterilmeyecek."
+      "note": "Resmî ana sayfadaki aktüel ürün kartları ve fiyatları ayrı aktüel kayıt olarak taranır; sürekli ürün fiyatı varsayılmaz."
     },
     {
       "id": "tarim-kredi",
