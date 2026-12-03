@@ -221,6 +221,7 @@ async function main() {
   try { previousReport = JSON.parse(await readFile("data/external-fetch-report.json", "utf8")); } catch {}
   if (!Array.isArray(offers)) offers = [];
   const report = { checkedAt, strategy: FETCH_MODE === "incremental" ? "alternating-getir-deals-refresh" : "daily-third-party-public-catalogue-refresh", provider: "ReefAPI", officialProvider: false, sources: [] };
+  report.fullCatalogueCheckedAt = previousReport.fullCatalogueCheckedAt ?? null;
 
   if (!API_KEY) {
     report.sources = [
