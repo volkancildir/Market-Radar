@@ -15,28 +15,35 @@
       "id": "carrefoursa",
       "name": "CarrefourSA",
       "officialUrl": "https://www.carrefoursa.com/",
-      "fetchUrl": "https://www.carrefoursa.com/sut-ve-sut-urunleri/c/9006",
-      "status": "official_category_prices_observed",
+      "fetchUrl": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
+      "status": "official_all_products_catalogue",
       "priceAvailability": "observed",
-      "note": "Resmî süt kategorisinde ürün ve fiyatlar listeleniyor; kart fiyatları ayrı tutuluyor."
+      "note": "Resmî tüm ürünler kataloğunda 10 binden fazla ürün listeleniyor; kart fiyatı ve CarrefourSA Kart koşullu fiyatı ayrı tutulmalı."
     },
     {
       "id": "a101",
       "name": "A101",
       "officialUrl": "https://www.a101.com.tr/kapida",
-      "fetchUrl": "https://www.a101.com.tr/kapida",
-      "status": "official_online_catalogue_landing",
+      "fetchUrl": "https://www.a101.com.tr/kapida/meyve-sebze",
+      "status": "official_category_catalogues",
       "priceAvailability": "observed",
-      "note": "Resmî A101 Kapıda giriş sayfası kategori keşfi için taranır. Fiyat/ürün kaydı yalnızca sayfada açıkça doğrulanırsa eklenir; mağaza ve A101 Ekstra fiyatları karıştırılmaz."
+      "note": "Resmî A101 Kapıda kategori sayfaları ayrı ayrı taranır. Kampanya/sepette fiyatı ile normal fiyat ayrıştırılmadan kaydedilmez.",
+      "fetchUrls": [
+        "https://www.a101.com.tr/kapida/meyve-sebze",
+        "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
+        "https://www.a101.com.tr/kapida/atistirmalik/helva",
+        "https://www.a101.com.tr/kapida/dondurma/kap-urunler",
+        "https://www.a101.com.tr/kapida/donuk-hazir-yemek-meze/hazir-tatli"
+      ]
     },
     {
       "id": "sok",
       "name": "ŞOK",
       "officialUrl": "https://www.sokmarket.com.tr/",
-      "fetchUrl": "https://www.sokmarket.com.tr/",
-      "status": "official_online_prices_observed",
+      "fetchUrl": "https://www.sokmarket.com.tr/market-c-10",
+      "status": "official_all_products_category",
       "priceAvailability": "observed",
-      "note": "Resmî ana sayfada ürün, normal fiyat ve kampanyalı fiyatlar görüntüleniyor; bazı fiyatlar sepet koşuluna bağlı."
+      "note": "Resmî Cepte ŞOK Market kategorisi ürün ve fiyat listesi gösteriyor; sepet koşullu fiyatlar normal fiyattan ayrı tutulmalı."
     },
     {
       "id": "bim",
