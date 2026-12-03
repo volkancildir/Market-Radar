@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/**"
+      - "data/source-registry.json"
       - ".github/workflows/refresh-incremental-prices.yml"
   schedule:
     - cron: "*/15 * * * *"
