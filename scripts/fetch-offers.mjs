@@ -399,7 +399,7 @@ for (const retailer of registry.retailers) {
       const candidates = oldOffers.filter(o => {
         if (o.market !== retailer.name) return false;
         const url = String(o.sourceUrl || "");
-        return /\\/(?:urun|product|p)\\//i.test(url) || /(?:_p-|[-_]p-)[a-z0-9]+$/i.test(url);
+        return /\/(?:urun|product|p)\//i.test(url) || /(?:_p-|[-_]p-)[a-z0-9]+$/i.test(url);
       });
       candidates.sort((a, b) => Date.parse(a.checkedAt || 0) - Date.parse(b.checkedAt || 0));
       for (const offer of candidates) {
