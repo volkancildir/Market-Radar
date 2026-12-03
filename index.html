@@ -194,7 +194,7 @@ function searchMatches(query,o){
  const poultry=/\\b(tavuk|pilic|chicken)\\b/.test(q);
  if(poultry){
   const product=searchNorm(o.productName);
-  const foodFlavour=/corba|cesnili|aromali|tavuk suyu|tavukgogsu|tavuk gogsu tatli/.test(product);
+  const foodFlavour=/corba|cesnili|aromali|tavuk suyu|tavukgogsu|tavuk gogsu/.test(product);
   const actualPoultry=/\\b(tavuk|pilic|chicken)\\b/.test(product);
   if(!actualPoultry||foodFlavour)return false;
  }
@@ -204,7 +204,7 @@ function searchMatches(query,o){
 function poultryType(value){
  const n=searchNorm(value);
  if(!/\\b(tavuk|pilic|chicken)\\b/.test(n))return "";
- if(/corba|cesnili|aromali|tavuk suyu|tavukgogsu|tavuk gogsu tatli/.test(n))return "";
+ if(/corba|cesnili|aromali|tavuk suyu|tavukgogsu|tavuk gogsu/.test(n))return "";
  if(/butun|govde/.test(n))return "whole";
  if(/gogus/.test(n))return "breast";
  if(/kanat/.test(n))return "wing";
