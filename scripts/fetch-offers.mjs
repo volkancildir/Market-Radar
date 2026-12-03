@@ -49,9 +49,12 @@ function walkJsonLd(node, out, pageUrl) {
   for (const value of Object.values(node)) if (value && typeof value === "object") walkJsonLd(value, out, pageUrl);
 }
 function absoluteImageUrl(value, base) {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const raw = value.trim();
+  if (/^(?:null|undefined|#|about:blank)$/i.test(raw) || /(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(raw)) return null;
   try {
-    const u = new URL(value, base);
-    return u.protocol === "https:" && !/^data:/i.test(value) ? u.href : null;
+    const u = new URL(raw, base);
+    return u.protocol === "https:" && !/^data:/i.test(raw) && !/logo|sprite|placeholder|spinner/i.test(u.pathname) ? u.href : null;
   } catch { return null; }
 }
 function firstProductImage(html, pageUrl) {
