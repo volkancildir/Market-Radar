@@ -21,5 +21,7 @@ jobs:
           node-version: 22
       - name: Validate collector syntax
         run: node --check scripts/fetch-offers.mjs
+      - name: Validate page JavaScript and product classification
+        run: node scripts/validate-page.mjs
       - name: Validate official-source data
         run: node scripts/validate-data.mjs
