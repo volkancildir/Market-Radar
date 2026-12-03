@@ -39,6 +39,7 @@ function catFor(n){
  };
  const word=(words)=>new RegExp("(^|[^a-z0-9çğıöşü])(?:"+words+")(?=$|[^a-z0-9çğıöşü])","i").test(v);
  // Special-purpose categories come first to prevent ingredient words from overriding product type.
+ if(v.includes("sıcak çikolata")||v.includes("sıcak kakao")) return "icecek";
  if(has(/\b(bebek|devam sütü|bebek sütü|bebek maması|ek besin|kavanoz mama|püreli kavanoz|organik püre|bebek bezi|çocuk bezi|ıslak mendil bebek)\b/) ||
     has(/\b(hipp|hero baby|hero goodies|gerber|aptamil|bebelac|sma optipro|milupa)\b/)) return "bebek";
  if(has(/\b(kedi|köpek|kuş yemi|kedi kumu|köpek maması|kedi maması|balık yemi|evcil hayvan)\b/)) return "evcil-hayvan";
@@ -48,6 +49,7 @@ function catFor(n){
  if(has(/\b(dana|kuzu|kıyma|kuşbaşı|tavuk|piliç|hindi|balık|sucuk|salam|sosis|pastırma|jambon|füme|köfte|burger|kebap|çipura|karides|pirzola|kanat|kokoreç|döner|rosto|somon|levrek|uskumru|ton balığı)\b/)) return "et-balik-sarkuteri";
  if(has(/\b(superfresh|dondurma|dondurulmuş|donuk|cool dream|pizza|ekmek|lavaş|pide|bazlama|simit|poğaça|çorba|hazır yemek|börek|milföy|lahmacun|mantı|kroket|patates kızartması|waffle hamuru)\b/)) return "firin-hazir";
  if(has(/(sıcak çikolata|sıcak kakao|kakao içeceği)/)) return "icecek";
+ if(v.includes("yupo")) return "atistirmalik";
  // Fresh produce only: processed tomato, puree, dried fruit and flavoured confectionery are excluded.
  const processed=has(/\b(rende|rendesi|rendelenmiş|püre|püresi|salça|konserve|sos|kurutulmuş|kuru|kurusu|aromalı|şekerleme|lokum|meyveli lokma|bar|patlağı|cips|toz|çorba|harç)\b/);
  if(!processed && has(/\b(patates|soğan|domates|havuç|maydanoz|elma|armut|muz|portakal|mandalina|limon|üzüm|çilek|salatalık|biber|patlıcan|kabak|marul|roka|dereotu|nane|avokado|kavun|karpuz|incir|kayısı|mantar|sarımsak|lahana|brokoli|ıspanak|şeftali|nektarin|kiraz|vişne|greyfurt|turp|kereviz|pırasa|karnabahar|taze soğan|taze fasulye|bezelye|enginar|kuşkonmaz|hindiba|yaban mersini|ahududu|böğürtlen|ananas|mango|kivi|nar|ayva|hurma)\b/)) return "meyve-sebze";
