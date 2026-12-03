@@ -154,15 +154,19 @@ function extractCatalogCardProducts(html, pageUrl) {
       const end = headings[i + 1]?.index ?? html.length;
       const block = html.slice(start, end);
       const text = cleanText(block.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " "));
-      const priceMatch = text.match(/([0-9][0-9.,\s]*)\s*(?:₺|TL)(?![A-Za-z])/i);
-      const price = parsePrice(priceMatch?.[1]);
       const name = cleanText(headings[i][1]);
-      if (!name || name.length < 4 || !price || /AKTÜEL ÜRÜNLER|İNDİRİM|BİM’E ÖZEL MARKALAR/i.test(name)) continue;
+      if (!name || name.length < 4 || /AKTÜEL ÜRÜNLER|İNDİRİM|BİM’E ÖZEL MARKALAR/i.test(name)) continue;
+      const matchingAnchor = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)]
+        .find(a => cleanText(a[2]).toLocaleLowerCase("tr").includes(name.toLocaleLowerCase("tr")));
+      const cardText = matchingAnchor ? cleanText(matchingAnchor[2]) : text;
+      const priceMatch = cardText.match(/([0-9][0-9.,\s]*)\s*(?:₺|TL)(?![A-Za-z])/i);
+      const price = parsePrice(priceMatch?.[1]);
+      if (!price) continue;
       const previous = headings[i - 1];
       const brand = previous && start - previous.index < 220 ? cleanText(previous[1]) : null;
-      const imageRaw = block.match(/<img[^>]+(?:data-zoom-image|data-original|data-src|data-lazy-src|srcset|src)=["']([^"']+)["']/i)?.[1]?.split(",")[0]?.trim().split(/\s+/)[0] ?? null;
+      const imageRaw = matchingAnchor?.[2].match(/<img[^>]+(?:data-zoom-image|data-original|data-src|data-lazy-src|srcset|src)=["']([^"']+)["']/i)?.[1]?.split(",")[0]?.trim().split(/\s+/)[0] ?? null;
       const image = imageRaw && !/(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(imageRaw.trim()) && !/^(?:#|about:blank)$/i.test(imageRaw.trim()) ? imageRaw : null;
-      const href = block.match(/<a\b[^>]*href=["']([^"']+)["']/i)?.[1] ?? null;
+      const href = matchingAnchor?.[1].match(/\bhref=["']([^"']+)["']/i)?.[1] ?? null;
       results.push({
         name: brand && brand.length < 35 && brand !== name ? brand + " " + name : name,
         price, currency: "TRY", sku: null, brand, image,
@@ -291,7 +295,7 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
     market: retailer.name, productName: p.name, packSize: packFromName(p.name), sourceSku: p.sku ?? null, brand: p.brand ?? null,
     imageUrl: absoluteImageUrl(p.image, pageUrl), price: p.price, originalPrice: p.originalPrice ?? null, currency: "TRY", priceType: p.priceType ?? "normal",
     sourceUrl: productUrl, checkedAt, region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı", district: null,
-    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün sayfasında görülen katalog fiyatı; mağaza stoğu ayrıca doğrulanmadı." : p.sourceMethod === "official-homepage-product-card" ? "Tarım Kredi resmî ana sayfasındaki ürün kartında görülen fiyat; şube bazında farklılık gösterebilir." : p.sourceMethod === "official-weekly-campaign-card" ? "Tarım Kredi resmî haftalık kampanya sayfasındaki fiyat; kampanya tarihleri içinde geçerlidir." : p.sourceMethod === "official-category-product-card" ? "A101 Kapıda resmî kategori kartında görülen fiyat; indirim ve sepet koşulları ayrı işaretlenmiştir." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
+    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün sayfasında görülen katalog fiyatı; mağaza stoğu ayrıca doğrulanmadı." : p.sourceMethod === "official-homepage-product-card" ? "Tarım Kredi resmî ana sayfasındaki ürün kartında görülen fiyat; şube bazında farklılık gösterebilir." : p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün kartında görülen katalog fiyatı; ürün bağlantısı ve görseli karttan doğrulanırsa eklenir, mağaza stoğu ayrıca teyit edilmelidir." : p.sourceMethod === "official-weekly-campaign-card" ? "Tarım Kredi resmî haftalık kampanya sayfasındaki fiyat; kampanya tarihleri içinde geçerlidir." : p.sourceMethod === "official-category-product-card" ? "A101 Kapıda resmî kategori kartında görülen fiyat; indirim ve sepet koşulları ayrı işaretlenmiştir." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
     verification: ["jsonld-product-offer","schema-microdata-product-offer","open-graph-product-price"].includes(p.sourceMethod) ? "official-structured-data" : "official-page-observed", automatedRefresh: "public-catalog-crawl"
   };
 }
