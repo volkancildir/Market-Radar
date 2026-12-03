@@ -22,7 +22,7 @@ assert.ok(html.includes("function renderCategoryList()") && html.includes("data/
 assert.ok(html.includes("marketfiyati.org.tr"),"TÜBİTAK Market Fiyatı resmî referansı arayüzde bulunmalı.");
 assert.ok(registry.publicPricePlatform?.url==="https://marketfiyati.org.tr/","TÜBİTAK resmî kaynak kaydı eksik.");
 for(const r of registry.retailers){assert.ok(allowed.has(r.name));assert.ok(r.officialUrl.startsWith("https://"));}
-// Regression tests for the category mistakes reported in the UI.
+// Regression tests: category must follow the actual product type, not an incidental ingredient/flavour word.
 const categoryFn = inlineScript.match(/function catFor\(n\)\{[\s\S]*?\n\}/)?.[0];
 assert.ok(categoryFn, "Category classifier must be present.");
 const classify = new Script(categoryFn + "; catFor").runInNewContext();
@@ -30,11 +30,26 @@ for (const [name, expected] of [
  ["Cif Krem Temizleyici 750 ml","temizlik"],
  ["ROOC Meyve Sebze Bıçağı","ev-yasam"],
  ["Elma","meyve-sebze"],
- ["Elma Aromalı Granül 300 G","icecek"],
+ ["Taze Domates 1 Kg","meyve-sebze"],
+ ["Burcu Rende Domates 685 G","temel-gida"],
+ ["Tat Domates Rendesi 685 G","temel-gida"],
+ ["TARİŞ KURU İNCİR 250 G","atistirmalik"],
+ ["Dr.Oetker Cool Dream Çilek Aromalı 64 G","firin-hazir"],
+ ["Ülker Yupo Metre Çilek Aromalı 50 G","atistirmalik"],
+ ["Ülker Yupo Eğlenjeli Çilek 80 G","atistirmalik"],
+ ["Hero Goodies Çilek Elma Pouch 100 G","bebek"],
+ ["Hipp Organik Havuç Fındık Üzümlü Elma Portakallı Tahıl Patlağı 30 G","bebek"],
+ ["Elma Aromalı Granül İçecek 300 G","icecek"],
  ["Meyve Suyu 1 L","icecek"],
  ["Çikolatalı Kahve 10'lu","icecek"],
  ["Sütlü Çikolata 80 G","atistirmalik"],
- ["Taze Domates 1 Kg","meyve-sebze"]
+ ["Migros %3 Yağlı Uht Süt 1 L","sut-kahvalti"],
+ ["Tahmis Sütlü Toz Menengiç Kahvesi Paket 100 G","icecek"],
+ ["Duru Pilavlık Bulgur 1 Kg","temel-gida"],
+ ["Pınar Piliç Kroket 430 G","et-balik-sarkuteri"],
+ ["SuperFresh Bezelye 450 G","firin-hazir"],
+ ["ELİT SIVI KREM AMONYAK","temizlik"],
+ ["COLGATE ÇÜRÜKLERE KARŞI KORUMA","kisisel-bakim"]
 ]) assert.equal(classify(name), expected, "Yanlış kategori: " + name);
 const seen=new Set();
 for(const [i,o] of offers.entries()){
