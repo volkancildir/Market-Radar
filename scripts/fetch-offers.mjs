@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const registry = JSON.parse(await readFile("data/source-registry.json", "utf8"));
 const oldOffers = JSON.parse(await readFile("data/offers.json", "utf8"));
-const report = { checkedAt: new Date().toISOString(), strategy: "official-sitemap-category-product-pages", limits: { maxProductPagesPerRetailer: 300, maxSitemaps: 16, concurrency: 3 }, sources: [] };
+const report = { checkedAt: new Date().toISOString(), strategy: "official-sitemap-category-product-pages", limits: { maxProductPagesPerRetailer: 220, maxSitemaps: 12, concurrency: 4 }, sources: [] };
 const UA = "MarketRadarPublicPriceReader/2.0 (+https://volkancildir.github.io/Market-Radar/)";
 const MAX_HTML = 8_000_000;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -172,7 +172,7 @@ function extractProductLinks(html, pageUrl) {
 }
 
 async function request(url, accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8") {
-  const response = await fetch(url, { headers: { "user-agent": UA, accept }, signal: AbortSignal.timeout(18000), redirect: "follow" });
+  const response = await fetch(url, { headers: { "user-agent": UA, accept }, signal: AbortSignal.timeout(12000), redirect: "follow" });
   if (!response.ok) throw Object.assign(new Error("HTTP " + response.status), { status: response.status });
   const text = await response.text();
   if (text.length > MAX_HTML) throw new Error("Response size limit exceeded");
@@ -237,7 +237,7 @@ for (const retailer of registry.retailers) {
     const pageUrls = [...urls].slice(0, report.limits.maxProductPagesPerRetailer + 1);
     const checkedAt = new Date().toISOString();
     const readPages = async list => mapLimit(list, report.limits.concurrency, async url => {
-      await sleep(350);
+      await sleep(250);
       try { const { text: html, status } = await request(url); return { url, status, html, products: extractProducts(html, url) }; }
       catch (error) { return { url, status: error.status ?? null, error: String(error.message ?? error), products: [] }; }
     });
