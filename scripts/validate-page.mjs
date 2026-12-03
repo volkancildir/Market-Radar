@@ -8,18 +8,18 @@ const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script
   .filter((code) => code.trim());
 assert.ok(inlineScripts.length > 0, "index.html must contain its application script");
 inlineScripts.forEach((code, index) => {
-  new vm.Script(code, { filename: \`index.html:inline-script-\${index + 1}\` });
+  new vm.Script(code, { filename: "index.html:inline-script-" + (index + 1) });
 });
 
 function extractFunction(startMarker, endMarker) {
   const start = html.indexOf(startMarker);
   const end = html.indexOf(endMarker, start);
-  assert.ok(start >= 0 && end > start, \`Could not find \${startMarker}\`);
+  assert.ok(start >= 0 && end > start, "Could not find function: " + startMarker);
   return html.slice(start, end).trim();
 }
 
 const classifierSource = extractFunction("function catFor(n){", "\nfunction renderCategoryList");
-const catFor = vm.runInNewContext(\`\${classifierSource}\ncatFor\`);
+const catFor = vm.runInNewContext(classifierSource + "\ncatFor", {});
 const cases = [
   ["Nescafe 3ü1 Arada Ice Choco Çikolata Aromalı 10,6 G", "icecek"],
   ["L'or Çikolata Aromalı Kapsül Kahve 10'lu 52 G", "icecek"],
@@ -32,15 +32,15 @@ const cases = [
   ["TK Anadolu Elma Sirkesi 750 Ml", "temel-gida"],
 ];
 for (const [name, expected] of cases) {
-  assert.equal(catFor(name), expected, \`Wrong category for: \${name}\`);
+  assert.equal(catFor(name), expected, "Wrong category for: " + name);
 }
 
 const brandSource = extractFunction("function brandForDisplay(o){", "\nconst iconFor");
-const brandForDisplay = vm.runInNewContext(\`\${brandSource}\nbrandForDisplay\`);
+const brandForDisplay = vm.runInNewContext(brandSource + "\nbrandForDisplay", {});
 assert.equal(brandForDisplay({ productName: "ETİ PİZZA KRAKER" }), "Eti");
 assert.equal(brandForDisplay({ productName: "TK ANADOLU ELMA SİRKESİ" }), "TK Anadolu");
 assert.equal(brandForDisplay({ productName: "CIF LIMONLU TEMIZLEYICI" }), "Cif");
 assert.ok(html.includes("Marka: <b>"), "Product cards must show brand");
 assert.ok(html.includes("Market: <b>"), "Product cards must show retailer");
 
-console.log(\`Validated \${inlineScripts.length} inline script(s), \${cases.length} category cases, brand fallbacks, and product-card retailer/brand labels.\`);
+console.log("Validated " + inlineScripts.length + " inline script(s), " + cases.length + " category cases, brand fallbacks, and product-card retailer/brand labels.");
