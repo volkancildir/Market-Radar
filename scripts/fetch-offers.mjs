@@ -282,6 +282,7 @@ for (const retailer of registry.retailers) {
   }
   report.sources.push(row);
 }
-report.summary = { totalStoredObservations: nextOffers.length, byMarket: Object.fromEntries(registry.retailers.map(r => [r.name, nextOffers.filter(o => o.market === r.name).length])), refreshedThisRun: report.sources.reduce((n, r) => n + r.productsFound, 0), newThisRun: report.sources.reduce((n, r) => n + (r.newRecords || 0), 0), updatedThisRun: report.sources.reduce((n, r) => n + (r.updatedRecords || 0), 0) };\nawait writeFile("data/offers.json", JSON.stringify(nextOffers, null, 2) + "\n");
+report.summary = { totalStoredObservations: nextOffers.length, byMarket: Object.fromEntries(registry.retailers.map(r => [r.name, nextOffers.filter(o => o.market === r.name).length])), refreshedThisRun: report.sources.reduce((n, r) => n + r.productsFound, 0), newThisRun: report.sources.reduce((n, r) => n + (r.newRecords || 0), 0), updatedThisRun: report.sources.reduce((n, r) => n + (r.updatedRecords || 0), 0) };
+await writeFile("data/offers.json", JSON.stringify(nextOffers, null, 2) + "\n");
 await writeFile("data/fetch-report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));
