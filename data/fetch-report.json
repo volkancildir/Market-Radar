@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T14:11:28.255Z",
+  "checkedAt": "2026-12-03T14:17:14.165Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -10,45 +10,45 @@
     {
       "id": "migros",
       "name": "Migros",
-      "seedUrl": "https://www.migros.com.tr/migros-uht-yagli-sut-1-l-p-a805d5",
+      "seedUrl": "https://www.migros.com.tr/",
       "seedUrls": [
-        "https://www.migros.com.tr/migros-uht-yagli-sut-1-l-p-a805d5"
+        "https://www.migros.com.tr/"
       ],
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
       "pagesAttempted": 41,
       "pagesRead": 41,
-      "productsFound": 41,
+      "productsFound": 40,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
-      "updatedRecords": 41,
-      "lastAttemptAt": "2026-12-03T14:11:28.258Z",
+      "updatedRecords": 40,
+      "lastAttemptAt": "2026-12-03T14:17:14.168Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Yayla Esmerim Baldo Pirinç 1 Kg",
+          "name": "Doyum Organik Nohut 1 Kg",
+          "price": 199.95
+        },
+        {
+          "name": "Reis Koçbaşı Nohut 1 Kg",
+          "price": 144.95
+        },
+        {
+          "name": "Hasata Kırşehir Koçbaşı Nohut 1 Kg",
           "price": 154.95
         },
         {
-          "name": "Yayla Tok Tane Pirinç 1 Kg",
-          "price": 119.95
+          "name": "Reis Royal Beyaz Nohut 500 G",
+          "price": 234.95
         },
         {
-          "name": "Yayla Zenginleştirilmiş Osmancık Pirinç 1 Kg",
-          "price": 134.95
-        },
-        {
-          "name": "Yayla Zenginleştirilmiş Baldo Pirinç 2 Kg",
-          "price": 319.95
-        },
-        {
-          "name": "Yayla Ekstra Zenginleştirilmiş Baldo Pirinç 1 Kg",
-          "price": 189.95
+          "name": "Anadolu Lezzetleri Kayseri Yeşil Mercimek 1 Kg",
+          "price": 99.95
         }
       ]
     },
@@ -147,7 +147,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-03T14:11:39.123Z",
+      "lastAttemptAt": "2026-12-03T14:17:24.520Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -193,7 +193,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-03T14:11:41.542Z",
+      "lastAttemptAt": "2026-12-03T14:17:26.254Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -232,8 +232,8 @@
       "BİM": 67,
       "Tarım Kredi": 87
     },
-    "refreshedThisRun": 272,
+    "refreshedThisRun": 271,
     "newThisRun": 0,
-    "updatedThisRun": 272
+    "updatedThisRun": 271
   }
 }
