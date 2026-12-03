@@ -82,8 +82,8 @@ assert.ok(html.includes("Marka: <b>"), "Product cards must show brand");
 assert.ok(html.includes("Market: <b>"), "Product cards must show retailer");
 
 
-const matchSource = extractFunction("function searchNorm(value){", "\\nfunction renderProducts");
-const matchFns = vm.runInNewContext(matchSource + "\\n({searchMatches,poultryType,equivalentOffer})", {brandForDisplay: () => ""});
+const matchSource = extractFunction("function searchNorm(value){", "\nfunction renderProducts");
+const matchFns = vm.runInNewContext(matchSource + "\n({searchMatches,poultryType,equivalentOffer})", {brandForDisplay: () => ""});
 assert.equal(matchFns.searchMatches("tavuk", {productName:"Banvit Piliç Gövde Tavuk",market:"BİM",packSize:"1 Kg"}), true);
 assert.equal(matchFns.searchMatches("piliç", {productName:"E.S.K GÖVDE TAVUK",market:"Tarım Kredi"}), true);
 assert.equal(matchFns.searchMatches("tavuk", {productName:"Knorr Kremalı Tavuk Çorbası",market:"Migros"}), false);
