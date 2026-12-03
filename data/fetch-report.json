@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-03T00:51:49.844Z",
+  "checkedAt": "2026-12-03T00:52:56.222Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
-    "maxProductPagesPerRetailer": 220,
-    "maxSitemaps": 12,
+    "maxProductPagesPerRetailer": 500,
+    "maxSitemaps": 40,
     "concurrency": 4
   },
   "sources": [
@@ -16,38 +16,38 @@
       ],
       "status": "products_extracted",
       "httpStatus": 200,
-      "sitemapUrlsFound": 220,
-      "pagesAttempted": 221,
-      "pagesRead": 221,
-      "productsFound": 221,
-      "added": 0,
+      "sitemapUrlsFound": 500,
+      "pagesAttempted": 501,
+      "pagesRead": 501,
+      "productsFound": 501,
+      "added": 231,
       "blocked": 0,
-      "newRecords": 0,
-      "updatedRecords": 221,
+      "newRecords": 231,
+      "updatedRecords": 270,
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Çaykur Kamelya Çay 1 Kg",
-          "price": 439.95
+          "name": "Nescafe 3'ü 1 Arada 15 x 17.5 G",
+          "price": 185.95
         },
         {
-          "name": "Çaykur Filiz Çay 500 G",
-          "price": 230
+          "name": "Nescafé 2si1 Arada 10 x 10 G",
+          "price": 99.95
         },
         {
-          "name": "Çaykur Çay Çiçeği 200 G",
-          "price": 109.95
+          "name": "Nescafé 3'ü 1 Arada Sütlü Köpüklü Paket 10 x 17.4 G",
+          "price": 99.95
         },
         {
-          "name": "Çaykur Çay Çiçeği 500 G",
-          "price": 234.95
+          "name": "Nescafé 3ü1 Arada Extra Paket 10 x 16.5 G",
+          "price": 99.95
         },
         {
-          "name": "Çaykur Altınbaş Çay 500 G",
-          "price": 314.95
+          "name": "Cafe Crown 3'ü 1 Arada 17,5 G",
+          "price": 13.5
         }
       ]
     },
@@ -274,6 +274,14 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
+          "name": "TK KIRMIZI TATLI TOZ BİBER",
+          "price": 54.9
+        },
+        {
+          "name": "NAMET HİNDİ FÜME 7/24",
+          "price": 33.5
+        },
+        {
           "name": "E.S.K GÖVDE TAVUK",
           "price": 105
         },
@@ -284,30 +292,22 @@
         {
           "name": "GALEZ DONDURULMUŞ LAHMACUN 400...",
           "price": 199
-        },
-        {
-          "name": "NAMET HİNDİ FÜME 7/24",
-          "price": 33.5
-        },
-        {
-          "name": "AXEN 50 QLED ANDROID FULL HD UHD TV",
-          "price": 79.9
         }
       ]
     }
   ],
   "summary": {
-    "totalStoredObservations": 447,
+    "totalStoredObservations": 671,
     "byMarket": {
-      "Migros": 364,
+      "Migros": 595,
       "CarrefourSA": 0,
       "A101": 0,
       "ŞOK": 0,
       "BİM": 67,
-      "Tarım Kredi": 16
+      "Tarım Kredi": 9
     },
-    "refreshedThisRun": 298,
-    "newThisRun": 1,
-    "updatedThisRun": 297
+    "refreshedThisRun": 577,
+    "newThisRun": 231,
+    "updatedThisRun": 346
   }
 }
