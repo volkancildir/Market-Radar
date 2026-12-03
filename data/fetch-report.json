@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T11:21:06.578Z",
+  "checkedAt": "2026-12-03T14:11:28.255Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -24,31 +24,31 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 41,
-      "lastAttemptAt": "2026-12-03T11:21:06.581Z",
+      "lastAttemptAt": "2026-12-03T14:11:28.258Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Tat Baldo Pirinç 2 Kg",
-          "price": 309.95
+          "name": "Yayla Esmerim Baldo Pirinç 1 Kg",
+          "price": 154.95
         },
         {
-          "name": "Tat Osmancık Pirinç 1 Kg",
-          "price": 136.95
+          "name": "Yayla Tok Tane Pirinç 1 Kg",
+          "price": 119.95
         },
         {
-          "name": "Tat Osmancık Pirinç 2 Kg",
-          "price": 261.95
+          "name": "Yayla Zenginleştirilmiş Osmancık Pirinç 1 Kg",
+          "price": 134.95
         },
         {
-          "name": "Tat Basmati Pirinç 1 Kg",
-          "price": 242.95
+          "name": "Yayla Zenginleştirilmiş Baldo Pirinç 2 Kg",
+          "price": 319.95
         },
         {
-          "name": "Tat Yasemin Pirinç 1 Kg",
-          "price": 180.95
+          "name": "Yayla Ekstra Zenginleştirilmiş Baldo Pirinç 1 Kg",
+          "price": 189.95
         }
       ]
     },
@@ -59,10 +59,10 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 1,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -70,17 +70,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-03T11:21:15.399Z",
-      "errors": [
-        {
-          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
+      "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "a101",
@@ -95,10 +87,10 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 7,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -106,47 +98,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-03T11:21:15.814Z",
-      "errors": [
-        {
-          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/atistirmalik/helva",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/dondurma/kap-urunler",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/donuk-hazir-yemek-meze/hazir-tatli",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/product?promotionCode=Z010",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
+      "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "sok",
@@ -160,10 +114,10 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 6,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -171,42 +125,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-03T11:21:17.166Z",
-      "errors": [
-        {
-          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/win-kazandiran-urunler-pgrp-f353cf31-f728-425e-a453-5774219a76b8",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-indirimli-urunler-pgrp-11d42a6b-df28-4fe6-b1a3-7ad6b8d7f9a0",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/market-c-10",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
+      "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "bim",
@@ -226,7 +147,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-03T11:21:17.929Z",
+      "lastAttemptAt": "2026-12-03T14:11:39.123Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -272,7 +193,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-03T11:21:19.453Z",
+      "lastAttemptAt": "2026-12-03T14:11:41.542Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
