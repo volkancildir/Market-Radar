@@ -291,12 +291,12 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
     market: retailer.name, productName: p.name, packSize: packFromName(p.name), sourceSku: p.sku ?? null, brand: p.brand ?? null,
     imageUrl: absoluteImageUrl(p.image, pageUrl), price: p.price, originalPrice: p.originalPrice ?? null, currency: "TRY", priceType: p.priceType ?? "normal",
     sourceUrl: productUrl, checkedAt, region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı", district: null,
-    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün sayfasında görülen katalog fiyatı; mağaza stoğu ayrıca doğrulanmadı." : p.sourceMethod === "official-product-card" ? "Tarım Kredi resmî ürün vitrininde görülen fiyat; şube bazında farklılık gösterebilir." : p.sourceMethod === "official-category-product-card" ? "A101 Kapıda resmî kategori kartında görülen fiyat; indirim ve sepet koşulları ayrı işaretlenmiştir." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
+    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün sayfasında görülen katalog fiyatı; mağaza stoğu ayrıca doğrulanmadı." : p.sourceMethod === "official-product-card" ? "Tarım Kredi resmî ürün vitrininde görülen fiyat; şube bazında farklılık gösterebilir." : p.sourceMethod === "official-category-product-card" ? "A101 Kapıda resmî kategori kartında görülen fiyat; indirim ve sepet koşulları ayrı işaretlenmiştir." : p.sourceMethod === "official-homepage-product-card" ? "KOOP Market resmî ana sayfasındaki ürün kartında görülen fiyat; mağaza fiyatı ayrıca teyit edilmelidir." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
     verification: ["jsonld-product-offer","schema-microdata-product-offer","open-graph-product-price"].includes(p.sourceMethod) ? "official-structured-data" : "official-page-observed", automatedRefresh: "public-catalog-crawl"
   };
 }
 
-const nextOffers = [...oldOffers];
+const nextOffers = oldOffers.filter(o => !(o.market === "Tarım Kredi" && ["official-weekly-campaign-listing","visible-product-price"].includes(o.sourceMethod)));
 for (const retailer of registry.retailers) {
   const seed = retailer.fetchUrl ?? retailer.fetchUrls?.[0] ?? retailer.officialUrl;
   const seeds = [...new Set([...(retailer.fetchUrls ?? []), seed, ...(retailer.catalogUrls ?? []), ...(retailer.catalogUrl ? [retailer.catalogUrl] : [])])];
