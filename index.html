@@ -217,7 +217,7 @@ function poultryType(value){
  return "poultry-other";
 }
 function equivalentOffer(a,b){
- if(a.market===b.market)return false;
+ if(a.market===b.market)return a.productName===b.productName;
  const ap=poultryType(a.productName),bp=poultryType(b.productName);
  if(ap||bp)return !!ap&&ap===bp;
  const norm=x=>searchNorm(x).replace(/\b(migros|carrefour|a101|sok|bim|tarim kredi|tk anadolu)\b/g,"").replace(/\b\d+(?:[.,]\d+)?\s*(g|kg|ml|l)\b/g,"").replace(/\s+/g," ").trim();
