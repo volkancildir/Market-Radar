@@ -64,7 +64,14 @@ function brandForDisplay(o){
   [/^TK(?:\s|$)/i,"Tarım Kredi"],[/^E\.?S\.?K\.?\b/i,"E.S.K."],
   [/^EL[İI]T\b/i,"Elit"],[/^NAMET\b/i,"Namet"],[/^B[İI]NGO\b/i,"Bingo"],
   [/^OMO\b/i,"Omo"],[/^COLGATE\b/i,"Colgate"],[/^ROOC\b/i,"Rooc"],
-  [/^EKOM[İI]S\b/i,"Ekomis"],[/^JENDER\b/i,"Jender"],[/^GALEZ\b/i,"Galez"]
+  [/^EKOM[İI]S\b/i,"Ekomis"],[/^JENDER\b/i,"Jender"],[/^GALEZ\b/i,"Galez"],
+  [/^ET[İI]\b/i,"Eti"],[/^İÇ[İI]M\b/i,"İçim"],[/^TARSÜT\b/i,"Tarsüt"],
+  [/^ÜLKER\b/i,"Ülker"],[/^MUN[İI]\b/i,"Muni"],[/^ZEN\b/i,"Zen"],
+  [/^KIZILAY\b/i,"Kızılay"],[/^MEL[İI]S\b/i,"Melis"],[/^OL[İI]PS\b/i,"Olips"],
+  [/^ONVO\b/i,"Onvo"],[/^KUZEY\b/i,"Kuzey"],[/^BOLCA\b/i,"Bolca"],
+  [/^RED\b/i,"Red"],[/^ASR\b/i,"ASR"],[/^SÜTAŞ\b/i,"Sütaş"],
+  [/^SARIYER\b/i,"Sarıyer"],[/^T[İI]REBOLU\b/i,"Tirebolu"],
+  [/^TAR[İI]Ş\b/i,"Tariş"],[/^BANV[İI]T\b/i,"Banvit"],[/^BOUNTY\b/i,"Bounty"]
  ];
  for(const [re,label] of known) if(re.test(n)) return label;
  return "Marka bilgisi kaynakta yok";
