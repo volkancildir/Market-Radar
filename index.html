@@ -33,7 +33,10 @@ function changeLocation(value){if(!value)return;selectedLocation=value;try{local
 const money=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(n);
 function catFor(n){
  const v=String(n||"").toLocaleLowerCase("tr").replace(/[ıİ]/g,"i").replace(/\s+/g," ").trim();
- const has=(re)=>re.test(v);
+ const has=(re)=>{
+  const source=re.source.replace(/^\\b/,"(^|[^a-z0-9çğıöşü])").replace(/\\b$/,"(?=$|[^a-z0-9çğıöşü])");
+  return new RegExp(source,re.flags).test(v);
+ };
  const word=(words)=>new RegExp("(^|[^a-z0-9çğıöşü])(?:"+words+")(?=$|[^a-z0-9çğıöşü])","i").test(v);
  // Special-purpose categories come first to prevent ingredient words from overriding product type.
  if(has(/\b(bebek|devam sütü|bebek sütü|bebek maması|ek besin|kavanoz mama|püreli kavanoz|organik püre|bebek bezi|çocuk bezi|ıslak mendil bebek)\b/) ||
