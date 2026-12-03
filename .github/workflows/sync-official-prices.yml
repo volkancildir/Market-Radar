@@ -1,5 +1,12 @@
 name: Official market price refresh
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch-offers.mjs"
+      - "scripts/retailer-adapters.mjs"
+      - "data/source-registry.json"
+      - ".github/workflows/sync-official-prices.yml"
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
