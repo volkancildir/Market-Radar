@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T01:15:19.374Z",
+  "checkedAt": "2026-12-03T01:15:47.878Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -24,7 +24,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 41,
-      "lastAttemptAt": "2026-12-03T01:15:19.377Z",
+      "lastAttemptAt": "2026-12-03T01:15:47.882Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -140,7 +140,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-03T01:15:26.835Z",
+      "lastAttemptAt": "2026-12-03T01:15:56.599Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -186,7 +186,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-03T01:15:28.276Z",
+      "lastAttemptAt": "2026-12-03T01:15:58.337Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
