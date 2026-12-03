@@ -1,13 +1,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-const API_BASE = "https://api.reefapi.com/getir/v1";
+const API_BASE = "https://api.reefapi.com";
 const API_KEY = process.env.REEFAPI_KEY ?? "";
 const FETCH_MODE = process.env.FETCH_MODE === "incremental" ? "incremental" : "full";
-const SERVICES = [
-  { key: "getir", market: "Getir" },
-  { key: "buyuk", market: "GetirBüyük" }
-];
+const FULL_SYNC_HOURS = Math.max(6, Number(process.env.REEFAPI_FULL_SYNC_HOURS || 24));
+const SERVICES = [{ key: "getir", market: "Getir" }, { key: "buyuk", market: "GetirBüyük" }];
+const SEARCH_TERMS = ["süt","peynir","yoğurt","yumurta","tereyağı","tavuk","et","balık","meyve","sebze","ekmek","makarna","pirinç","yağ","şeker","çay","kahve","su","bisküvi","çikolata","deterjan","temizlik","bebek bezi","kişisel bakım","kedi maması"];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export function extractApiRows(payload) {
@@ -15,10 +14,8 @@ export function extractApiRows(payload) {
   for (const candidate of [data.results, data.products, data.items, data.rows, data.category?.products]) {
     if (Array.isArray(candidate)) return candidate;
   }
-  if (Array.isArray(data)) return data;
-  return [];
+  return Array.isArray(data) ? data : [];
 }
-
 function getPrice(value) {
   const n = typeof value === "number" ? value : Number(String(value ?? "").replace(",", "."));
   return Number.isFinite(n) && n > 0 && n < 1e7 ? n : null;
@@ -28,62 +25,104 @@ function getBrand(value) {
   if (value && typeof value === "object") return value.name ?? value.title ?? null;
   return null;
 }
-function trustedGetirUrl(value, productId, service) {
+function getPack(product) {
+  const direct = product?.size ?? product?.pack_size ?? product?.package_size ?? product?.net_quantity ?? product?.netQuantity;
+  if (direct) return String(direct);
+  const name = String(product?.title ?? product?.name ?? "");
+  return name.match(/\b\d+(?:[.,]\d+)?\s?(?:kg|gr|g|ml|lt|l|adet|'li|lı)\b/i)?.[0] ?? null;
+}
+function safeOfficialUrl(value, market, productId) {
+  const hosts = {
+    "A101": ["a101.com.tr", "www.a101.com.tr"],
+    "CarrefourSA": ["carrefoursa.com", "www.carrefoursa.com"],
+    "ŞOK": ["sokmarket.com.tr", "www.sokmarket.com.tr"],
+    "Getir": ["getir.com", "www.getir.com"],
+    "GetirBüyük": ["getir.com", "www.getir.com"]
+  };
   try {
     const u = new URL(value);
-    if (u.protocol === "https:" && (u.hostname === "getir.com" || u.hostname.endsWith(".getir.com"))) return u.href;
+    if (u.protocol === "https:" && hosts[market]?.includes(u.hostname)) return u.href;
   } catch {}
-  if (!productId) return "https://getir.com/";
-  return service === "buyuk"
-    ? `https://getir.com/buyuk/urun/${encodeURIComponent(productId)}/`
-    : `https://getir.com/urun/${encodeURIComponent(productId)}/`;
+  if (market === "Getir" && productId) return `https://getir.com/urun/${encodeURIComponent(productId)}/`;
+  if (market === "GetirBüyük" && productId) return `https://getir.com/buyuk/urun/${encodeURIComponent(productId)}/`;
+  const root = market === "A101" ? "https://www.a101.com.tr/kapida"
+    : market === "CarrefourSA" ? "https://www.carrefoursa.com/"
+    : market === "ŞOK" ? "https://www.sokmarket.com.tr/"
+    : "https://getir.com/";
+  return root;
 }
-
-export function normalizeGetirProduct(product, service, checkedAt = new Date().toISOString()) {
-  const name = String(product?.title ?? product?.name ?? product?.short_name ?? "").replace(/\\s+/g, " ").trim();
-  const productId = String(product?.product_id ?? product?.id ?? "").trim();
-  const price = getPrice(product?.price ?? product?.current_price);
-  const currency = String(product?.currency ?? "TRY").toUpperCase();
-  if (name.length < 3 || !price || currency !== "TRY") return null;
-  const originalPrice = getPrice(product?.original_price ?? product?.struck_price ?? product?.old_price);
-  const market = service === "buyuk" ? "GetirBüyük" : "Getir";
-  const image = typeof product?.image === "string" ? product.image : Array.isArray(product?.images) ? product.images.find(x => typeof x === "string") : null;
+function makeOffer({ market, product, price, priceType, originalPrice, suffix = "", sourceMethod, checkedAt, condition = null }) {
+  const productId = String(product?.product_id ?? product?.id ?? product?.sku ?? "").trim();
+  const name = String(product?.title ?? product?.name ?? product?.short_name ?? "").replace(/\s+/g, " ").trim();
+  const numericPrice = getPrice(price);
+  if (name.length < 3 || !numericPrice || String(product?.currency ?? "TRY").toUpperCase() !== "TRY") return null;
+  const image = product?.image ?? product?.image_url ?? (Array.isArray(product?.images) ? product.images.find(x => typeof x === "string") : null);
+  const sourceSku = productId ? productId + suffix : null;
   const category = typeof product?.category === "string" ? product.category : product?.category?.name ?? null;
-  const subcategory = typeof product?.subcategory === "string" ? product.subcategory : product?.subcategory?.name ?? null;
+  const sourceUrl = safeOfficialUrl(product?.url ?? product?.product_url, market, productId);
+  const scope = product?.store_id ?? product?.store_code ?? product?.store?.store_id ?? null;
   return {
-    id: `external-getir-${service}-${productId || Buffer.from(name.toLocaleLowerCase("tr")).toString("base64url").slice(0, 20)}`,
-    market,
-    productName: name,
-    packSize: product?.size ?? product?.pack_size ?? null,
-    sourceSku: productId || null,
-    barcode: product?.barcode ?? product?.gtin ?? null,
-    brand: getBrand(product?.brand),
-    imageUrl: image,
-    price,
-    originalPrice: originalPrice && originalPrice > price ? originalPrice : null,
-    currency: "TRY",
-    priceType: originalPrice && originalPrice > price ? "indirimli" : "normal",
-    sourceUrl: trustedGetirUrl(product?.url, productId, service),
-    checkedAt,
-    region: "Getir herkese açık katalog fiyatı; teslimat adresi/şube fiyatı doğrulanmadı",
-    district: null,
-    sourceMethod: FETCH_MODE === "incremental" ? "reefapi-getir-deals" : "reefapi-getir-category",
-    sourceNote: "ReefAPI üzerinden alınan Getir herkese açık katalog verisi; Getir'in resmî API'si değildir. Adrese özel fiyat ve stok bilgisi doğrulanmadı.",
-    priceObservedAt: checkedAt,
-    lastSeenAt: checkedAt,
-    verification: "third-party-public-catalogue",
-    automatedRefresh: "reefapi-public-catalogue",
-    category,
-    subcategory,
-    unitPrice: getPrice(product?.unit_price),
-    unitPriceUnit: product?.unit_price_unit ?? null,
-    discountPercent: getPrice(product?.discount_percent),
-    stockStatus: null
+    id: "external-" + market.toLocaleLowerCase("tr").replace(/[^a-z0-9]+/g, "-") + "-" + (sourceSku || Buffer.from(name.toLocaleLowerCase("tr")).toString("base64url").slice(0, 20)),
+    market, productName: name, packSize: getPack(product), sourceSku,
+    barcode: product?.barcode ?? product?.ean ?? product?.gtin ?? product?.gtin13 ?? null,
+    brand: getBrand(product?.brand), imageUrl: typeof image === "string" ? image : image?.url ?? null,
+    price: numericPrice, originalPrice: getPrice(originalPrice) && getPrice(originalPrice) > numericPrice ? getPrice(originalPrice) : null,
+    currency: "TRY", priceType,
+    sourceUrl, checkedAt, priceObservedAt: checkedAt, lastSeenAt: checkedAt,
+    region: market === "ŞOK" ? "ŞOK API varsayılan çevrimiçi mağazası; mağaza kodu kayıtta" : "Herkese açık çevrimiçi katalog; adres/şube fiyatı ayrıca doğrulanmadı",
+    district: null, storeCode: scope,
+    sourceMethod, sourceProvider: "ReefAPI",
+    sourceNote: "ReefAPI üzerinden alınan herkese açık katalog verisi; marketin resmî API'si veya marketle ortaklık değildir. " + (condition ? "Koşul: " + condition + ". " : "") + "Bölge ve stok kapsamı kaynak notunda belirtilmiştir.",
+    verification: "third-party-public-catalogue", automatedRefresh: "reefapi-public-catalogue",
+    category, unitPrice: getPrice(product?.unit_price), unitPriceUnit: product?.unit_price_unit ?? null,
+    stockStatus: product?.availability ?? (typeof product?.in_stock === "boolean" ? (product.in_stock ? "in_stock" : "out_of_stock") : null)
   };
 }
 
-async function apiPost(endpoint, body) {
-  const response = await fetch(`${API_BASE}/${endpoint}`, {
+export function normalizeGetirProduct(product, service, checkedAt = new Date().toISOString(), mode = FETCH_MODE) {
+  const market = service === "buyuk" ? "GetirBüyük" : "Getir";
+  const price = getPrice(product?.price ?? product?.current_price);
+  const original = getPrice(product?.original_price ?? product?.struck_price ?? product?.old_price);
+  const base = makeOffer({ market, product, price, priceType: original && original > price ? "indirimli" : "normal", originalPrice: original, sourceMethod: mode === "incremental" ? "reefapi-getir-deals" : "reefapi-getir-category", checkedAt });
+  if (!base) return null;
+  base.sourceNote = "ReefAPI üzerinden alınan Getir herkese açık katalog fiyatı; Getir'in resmî API'si değildir. Adrese özel fiyat ve stok bilgisi doğrulanmadı.";
+  base.discountPercent = getPrice(product?.discount_percent);
+  base.unitPrice = getPrice(product?.unit_price);
+  base.unitPriceUnit = product?.unit_price_unit ?? null;
+  return base;
+}
+
+export function normalizeRetailerProduct(market, product, checkedAt = new Date().toISOString()) {
+  const price = getPrice(product?.price ?? product?.shelf_price);
+  const original = getPrice(product?.price_before_discount ?? product?.original_price ?? product?.struck_price);
+  const sourceMethod = "reefapi-" + market.toLocaleLowerCase("tr").replace(/[^a-z0-9]+/g, "-") + "-search";
+  const main = makeOffer({ market, product, price, priceType: original && original > price ? "indirimli" : "normal", originalPrice: original, sourceMethod, checkedAt });
+  if (!main) return [];
+  const output = [main];
+  if (market === "CarrefourSA") {
+    const memberPrice = getPrice(product?.member_price);
+    if (memberPrice && memberPrice < price) {
+      const member = makeOffer({ market, product, price: memberPrice, priceType: "kartli", originalPrice: price, suffix: ":member", sourceMethod: "reefapi-carrefoursa-member-price", checkedAt, condition: product?.member_price_condition ?? "CarrefourSA Kart" });
+      if (member) output.push(member);
+    }
+  }
+  if (market === "A101") {
+    const basket = getPrice(product?.basket_offer?.price);
+    if (basket && basket < price) {
+      const conditional = makeOffer({ market, product, price: basket, priceType: "kosullu", originalPrice: price, suffix: ":basket", sourceMethod: "reefapi-a101-basket-offer", checkedAt, condition: product?.basket_offer?.condition ?? "Sepet koşulu" });
+      if (conditional) output.push(conditional);
+    }
+    const multi = getPrice(product?.multi_buy?.price_per_item ?? product?.multi_buy?.unit_price);
+    if (multi && multi < price) {
+      const conditional = makeOffer({ market, product, price: multi, priceType: "paket", originalPrice: price, suffix: ":multi", sourceMethod: "reefapi-a101-multi-buy", checkedAt, condition: product?.multi_buy?.condition ?? "Çok al az öde" });
+      if (conditional) output.push(conditional);
+    }
+  }
+  return output;
+}
+
+async function apiPost(path, body) {
+  const response = await fetch(`${API_BASE}/${path}`, {
     method: "POST",
     headers: { "x-api-key": API_KEY, "content-type": "application/json", "accept": "application/json" },
     body: JSON.stringify(body),
@@ -96,117 +135,155 @@ async function apiPost(endpoint, body) {
   }
   return payload;
 }
-
-async function fetchService(service) {
-  const rows = [];
-  const errors = [];
-  let calls = 0;
+function pageCount(payload) {
+  const d = payload?.data ?? {};
+  return Number(d.total_pages ?? d.page_count ?? d.pagination?.total_pages ?? d.pagination?.page_count ?? 1) || 1;
+}
+async function fetchGetir(service) {
   if (FETCH_MODE === "incremental") {
-    const payload = await apiPost("deals", { service: service.key, page: 1, page_size: 200 });
-    calls++;
-    rows.push(...extractApiRows(payload));
-    return { rows, errors, calls, categories: 0, mode: "deals-first-page" };
+    const payload = await apiPost("getir/v1/deals", { service, page: 1, page_size: 200 });
+    return { rows: extractApiRows(payload), calls: 1, categories: 0, errors: [] };
   }
-
-  const categoryPayload = await apiPost("categories", { service: service.key });
-  calls++;
-  const data = categoryPayload.data ?? {};
-  const categories = Array.isArray(data.categories) ? data.categories
-    : Array.isArray(data.results) ? data.results
-    : Array.isArray(data.items) ? data.items
-    : Array.isArray(data) ? data : [];
-  if (!categories.length) throw new Error("Kategori ağacı boş veya API yanıt şeması değişmiş.");
+  const categoriesPayload = await apiPost("getir/v1/categories", { service });
+  const d = categoriesPayload.data ?? {};
+  const categories = Array.isArray(d.categories) ? d.categories : Array.isArray(d.results) ? d.results : Array.isArray(d.items) ? d.items : Array.isArray(d) ? d : [];
+  if (!categories.length) throw new Error("Getir kategori ağacı boş.");
+  const rows = [], errors = [];
+  let calls = 1;
   for (const category of categories) {
     const categoryId = category.id ?? category.slug ?? category.name;
     if (!categoryId) continue;
-    let page = 1;
-    let pageCount = 1;
-    while (page <= pageCount && page <= 30) {
+    const first = await apiPost("getir/v1/category", { service, category: categoryId, page: 1, page_size: 200 });
+    calls++;
+    rows.push(...extractApiRows(first));
+    const pages = Math.min(pageCount(first), 20);
+    for (let page = 2; page <= pages; page++) {
       try {
-        const payload = await apiPost("category", { service: service.key, category: categoryId, page, page_size: 200 });
-        calls++;
-        rows.push(...extractApiRows(payload));
-        const meta = payload.data?.pagination ?? payload.data?.meta ?? payload.meta ?? payload.data ?? {};
-        pageCount = Number(meta.page_count ?? meta.pageCount ?? meta.total_pages ?? 1) || 1;
-      } catch (error) {
-        errors.push({ category: category.name ?? String(categoryId), page, error: String(error.message ?? error) });
-        break;
-      }
-      page++;
-      if (page <= pageCount) await sleep(250);
+        const next = await apiPost("getir/v1/category", { service, category: categoryId, page, page_size: 200 });
+        calls++; rows.push(...extractApiRows(next)); await sleep(200);
+      } catch (error) { errors.push({ category: category.name ?? categoryId, page, error: String(error.message ?? error) }); break; }
     }
   }
-  return { rows, errors, calls, categories: categories.length, mode: "all-categories" };
+  return { rows, calls, categories: categories.length, errors };
+}
+
+async function fetchSearchMarket(market) {
+  const rows = [], errors = [];
+  let calls = 0, queries = 0;
+  for (const query of SEARCH_TERMS) {
+    try {
+      const path = market === "A101" ? "a101/v1/search" : market === "CarrefourSA" ? "carrefoursa/v1/search" : "sok/v1/search";
+      const body = market === "A101" ? { query, channel: "kapida", page: 1 }
+        : market === "CarrefourSA" ? { query, page: 1, page_size: 100 }
+        : { query, channel: "market", page: 0, page_size: 100 };
+      const payload = await apiPost(path, body);
+      calls++; queries++;
+      rows.push(...extractApiRows(payload));
+      await sleep(150);
+    } catch (error) { errors.push({ query, error: String(error.message ?? error) }); }
+  }
+  return { rows, calls, queries, errors };
+}
+
+function upsertOffers(existingOffers, incomingOffers) {
+  const offers = [...existingOffers];
+  const index = new Map();
+  for (let i = 0; i < offers.length; i++) {
+    const o = offers[i];
+    if (o.verification === "third-party-public-catalogue") index.set(`${o.market}|${o.sourceSku || o.productName}|${o.priceType}`, i);
+  }
+  const stats = { added: 0, updated: 0, matchedOfficial: 0 };
+  for (const incoming of incomingOffers) {
+    const nameKey = String(incoming.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
+    const packKey = String(incoming.packSize ?? "").toLocaleLowerCase("tr").trim();
+    const officialMatch = offers.find(o => o.market === incoming.market && ["official-structured-data","official-page-observed"].includes(o.verification) &&
+      String(o.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === nameKey &&
+      String(o.packSize ?? "").toLocaleLowerCase("tr").trim() === packKey &&
+      o.priceType === incoming.priceType);
+    if (officialMatch) { stats.matchedOfficial++; continue; }
+    const key = `${incoming.market}|${incoming.sourceSku || nameKey}|${incoming.priceType}`;
+    const idx = index.get(key);
+    if (idx == null) { index.set(key, offers.length); offers.push(incoming); stats.added++; }
+    else {
+      const old = offers[idx];
+      if (old.price !== incoming.price) { incoming.previousPrice = old.price; incoming.priceChangedAt = incoming.checkedAt; }
+      offers[idx] = { ...old, ...incoming }; stats.updated++;
+    }
+  }
+  return { offers, stats };
 }
 
 async function main() {
-const checkedAt = new Date().toISOString();
-const report = {
-  checkedAt,
-  strategy: FETCH_MODE === "incremental" ? "getir-deals-refresh" : "getir-full-category-catalogue",
-  provider: "ReefAPI",
-  officialProvider: false,
-  sources: []
-};
-let offers = [];
-try { offers = JSON.parse(await readFile("data/offers.json", "utf8")); } catch {}
-if (!Array.isArray(offers)) offers = [];
+  const checkedAt = new Date().toISOString();
+  let offers = [];
+  let previousReport = {};
+  try { offers = JSON.parse(await readFile("data/offers.json", "utf8")); } catch {}
+  try { previousReport = JSON.parse(await readFile("data/external-fetch-report.json", "utf8")); } catch {}
+  if (!Array.isArray(offers)) offers = [];
+  const report = { checkedAt, strategy: FETCH_MODE === "incremental" ? "alternating-getir-deals-refresh" : "daily-third-party-public-catalogue-refresh", provider: "ReefAPI", officialProvider: false, sources: [] };
 
-if (!API_KEY) {
-  report.sources = SERVICES.map(service => ({
-    id: `getir-${service.key}`, market: service.market, status: "missing_api_key",
-    note: "GitHub Actions Secrets içine REEFAPI_KEY eklenince veri çekimi etkinleşir."
-  }));
-} else {
-  for (const service of SERVICES) {
-    const row = { id: `getir-${service.key}`, market: service.market, status: "started", calls: 0, categories: 0, productsFound: 0, errors: [] };
-    try {
-      const result = await fetchService(service.key);
-      row.calls = result.calls;
-      row.categories = result.categories;
-      row.errors = result.errors;
-      const normalized = result.rows.map(product => normalizeGetirProduct(product, service.key, checkedAt)).filter(Boolean);
-      row.productsFound = normalized.length;
-      row.apiRowsReceived = result.rows.length;
-      row.mode = result.mode;
-      const map = new Map(offers.map((offer, index) => [`${offer.market}|${offer.sourceSku || offer.productName}`, index]));
-      for (const incoming of normalized) {
-        const key = `${incoming.market}|${incoming.sourceSku || incoming.productName}`;
-        const index = map.get(key);
-        if (index == null) {
-          map.set(key, offers.length);
-          offers.push(incoming);
-          row.newRecords = (row.newRecords ?? 0) + 1;
-        } else {
-          const existing = offers[index];
-          if (existing.price !== incoming.price) {
-            incoming.previousPrice = existing.price;
-            incoming.priceChangedAt = checkedAt;
-          }
-          offers[index] = { ...existing, ...incoming };
-          row.updatedRecords = (row.updatedRecords ?? 0) + 1;
+  if (!API_KEY) {
+    report.sources = [
+      { market: "A101", status: "missing_api_key", note: "REEFAPI_KEY gerekli." },
+      { market: "CarrefourSA", status: "missing_api_key", note: "REEFAPI_KEY gerekli." },
+      { market: "ŞOK", status: "missing_api_key", note: "REEFAPI_KEY gerekli." },
+      ...SERVICES.map(x => ({ market: x.market, status: "missing_api_key", note: "REEFAPI_KEY gerekli." }))
+    ];
+  } else {
+    const incoming = [];
+    if (FETCH_MODE === "incremental") {
+      const bucket = Math.floor(Date.now() / 900000);
+      const service = SERVICES[bucket % SERVICES.length];
+      const row = { market: service.market, status: "started", calls: 0, productsFound: 0 };
+      try {
+        const result = await fetchGetir(service.key);
+        row.calls = result.calls; row.productsFound = result.rows.length;
+        incoming.push(...result.rows.map(x => normalizeGetirProduct(x, service.key, checkedAt, "incremental")).filter(Boolean));
+        row.status = row.productsFound ? "products_extracted" : "no_verified_products";
+        row.note = "İndirimli Getir kataloğu yenilendi; Getir ve GetirBüyük sırayla 15 dakikalık aralıklarla kontrol edilir.";
+      } catch (error) { row.status = "source_unavailable"; row.errors = [{ error: String(error.message ?? error) }]; }
+      report.sources.push(row);
+    } else {
+      const lastFull = Date.parse(previousReport.fullCatalogueCheckedAt ?? "");
+      const recentFull = Number.isFinite(lastFull) && Date.now() - lastFull < FULL_SYNC_HOURS * 3600000;
+      if (recentFull) {
+        report.sources.push(...["A101","CarrefourSA","ŞOK",...SERVICES.map(x=>x.market)].map(market => ({ market, status: "skipped_recent_full_sync", note: "Geniş katalog taraması günlük sınır nedeniyle atlandı." })));
+        report.fullCatalogueCheckedAt = previousReport.fullCatalogueCheckedAt;
+      } else {
+        for (const market of ["A101","CarrefourSA","ŞOK"]) {
+          const row = { market, status: "started", calls: 0, queriesAttempted: 0, productsFound: 0, errors: [] };
+          try {
+            const result = await fetchSearchMarket(market);
+            row.calls = result.calls; row.queriesAttempted = result.queries; row.errors = result.errors;
+            const normalized = result.rows.flatMap(p => normalizeRetailerProduct(market, p, checkedAt));
+            row.productsFound = normalized.length; incoming.push(...normalized);
+            row.status = normalized.length ? "products_extracted" : "no_verified_products";
+            row.note = "ReefAPI üzerinden herkese açık ürün aramaları; yalnız ilk sonuç sayfası, kaynak/mağaza kapsamı ayrıca belirtilir.";
+          } catch (error) { row.status = "source_unavailable"; row.errors.push({ error: String(error.message ?? error) }); }
+          report.sources.push(row);
         }
+        for (const service of SERVICES) {
+          const row = { market: service.market, status: "started", calls: 0, categories: 0, productsFound: 0, errors: [] };
+          try {
+            const result = await fetchGetir(service.key);
+            row.calls = result.calls; row.categories = result.categories ?? 0; row.errors = result.errors;
+            const normalized = result.rows.map(p => normalizeGetirProduct(p, service.key, checkedAt, "full")).filter(Boolean);
+            row.productsFound = normalized.length; incoming.push(...normalized);
+            row.status = normalized.length ? "products_extracted" : "no_verified_products";
+            row.note = "Getir ve GetirBüyük ayrı kataloglar; herkese açık servis fiyatı, adrese özel fiyat/stock değil.";
+          } catch (error) { row.status = "source_unavailable"; row.errors.push({ error: String(error.message ?? error) }); }
+          report.sources.push(row);
+        }
+        report.fullCatalogueCheckedAt = checkedAt;
       }
-      row.status = normalized.length ? "products_extracted" : "no_verified_products";
-      row.note = "Getir ve GetirBüyük ayrı fiyat listeleri olarak kaydedildi; bölgesel fiyat ve stok ayrıca doğrulanmadı.";
-    } catch (error) {
-      row.status = "source_unavailable";
-      row.errors.push({ error: String(error.message ?? error) });
     }
-    report.sources.push(row);
+    const result = upsertOffers(offers, incoming);
+    offers = result.offers;
+    report.summary = { incomingValidOffers: incoming.length, added: result.stats.added, updated: result.stats.updated, matchedOfficial: result.stats.matchedOfficial, totalStoredOffers: offers.length };
+    await writeFile("data/offers.json", JSON.stringify(offers, null, 2) + "\n");
   }
-  const unique = new Map();
-  for (const offer of offers) {
-    const key = offer.market + "|" + (offer.sourceSku || String(offer.productName).toLocaleLowerCase("tr").replace(/\\s+/g, " ").trim());
-    const previous = unique.get(key);
-    if (!previous || Date.parse(offer.checkedAt ?? 0) >= Date.parse(previous.checkedAt ?? 0)) unique.set(key, offer);
-  }
-  offers = [...unique.values()];
-  await writeFile("data/offers.json", JSON.stringify(offers, null, 2) + "\n");
-}
-await writeFile("data/external-fetch-report.json", JSON.stringify(report, null, 2) + "\n");
-console.log(JSON.stringify(report, null, 2));
-
+  await writeFile("data/external-fetch-report.json", JSON.stringify(report, null, 2) + "\n");
+  console.log(JSON.stringify(report, null, 2));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main();
