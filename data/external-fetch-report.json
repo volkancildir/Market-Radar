@@ -1,0 +1,34 @@
+{
+  "checkedAt": null,
+  "fullCatalogueCheckedAt": null,
+  "strategy": "daily-third-party-public-catalogue-refresh",
+  "provider": "ReefAPI",
+  "officialProvider": false,
+  "sources": [
+    {
+      "market": "A101",
+      "status": "missing_api_key",
+      "note": "REEFAPI_KEY gerekli."
+    },
+    {
+      "market": "CarrefourSA",
+      "status": "missing_api_key",
+      "note": "REEFAPI_KEY gerekli."
+    },
+    {
+      "market": "ŞOK",
+      "status": "missing_api_key",
+      "note": "REEFAPI_KEY gerekli."
+    },
+    {
+      "market": "Getir",
+      "status": "missing_api_key",
+      "note": "REEFAPI_KEY gerekli."
+    },
+    {
+      "market": "GetirBüyük",
+      "status": "missing_api_key",
+      "note": "REEFAPI_KEY gerekli."
+    }
+  ]
+}
