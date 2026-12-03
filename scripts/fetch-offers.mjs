@@ -87,7 +87,7 @@ function extractCatalogCardProducts(html, pageUrl) {
       const end = headings[i + 1]?.index ?? html.length;
       const block = html.slice(start, end);
       const text = cleanText(block.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " "));
-      const priceMatch = text.match(/([0-9][0-9.,\s]*)\s*(?:₺|TL)\b/i);
+      const priceMatch = text.match(/([0-9][0-9.,\s]*)\s*(?:₺|TL)(?![A-Za-z])/i);
       const price = parsePrice(priceMatch?.[1]);
       const name = cleanText(headings[i][1]);
       if (!name || name.length < 4 || !price || /AKTÜEL ÜRÜNLER|İNDİRİM|BİM’E ÖZEL MARKALAR/i.test(name)) continue;
