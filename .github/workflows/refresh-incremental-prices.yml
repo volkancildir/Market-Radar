@@ -1,11 +1,5 @@
 name: Incremental market price refresh (15 min)
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/fetch-offers.mjs"
-      - "data/source-registry.json"
-      - ".github/workflows/refresh-incremental-prices.yml"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
