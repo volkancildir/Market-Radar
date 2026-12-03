@@ -268,11 +268,11 @@ function extractProductLinks(html, pageUrl) {
   const origin = new URL(pageUrl).origin;
   const retailerId = retailerIdForHost(new URL(pageUrl).hostname);
   const links = new Set();
-  for (const m of html.matchAll(/<a\\b[^>]*href=["']([^"'#]+)["']/gi)) {
+  for (const m of html.matchAll(/<a\b[^>]*href=["']([^"'#]+)["']/gi)) {
     const url = absoluteUrl(m[1], pageUrl);
     if (!url || new URL(url).origin !== origin) continue;
     const path = new URL(url).pathname;
-    if (isRetailerProductUrl(url, retailerId) || /(?:_p-[a-z0-9]{4,}|-p-[a-z0-9]{4,}|\\/\\d{5,}\\/?$)/i.test(path)) links.add(url);
+    if (isRetailerProductUrl(url, retailerId) || /(?:_p-[a-z0-9]{4,}|-p-[a-z0-9]{4,}|\/\d{5,}\/?$)/i.test(path)) links.add(url);
   }
   return [...links];
 }
@@ -281,7 +281,7 @@ function extractCatalogPageLinks(html, pageUrl) {
   const origin = new URL(pageUrl).origin;
   const retailerId = retailerIdForHost(new URL(pageUrl).hostname);
   const found = new Set(extractRetailerCategoryLinks(html, pageUrl, retailerId));
-  for (const m of html.matchAll(/<a\\b([^>]*)href=["']([^"'#]+)["']([^>]*)>/gi)) {
+  for (const m of html.matchAll(/<a\b([^>]*)href=["']([^"'#]+)["']([^>]*)>/gi)) {
     const attrs = m[1] + " " + m[3];
     const href = absoluteUrl(m[2], pageUrl);
     if (!href || new URL(href).origin !== origin) continue;
