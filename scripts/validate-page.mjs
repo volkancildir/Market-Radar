@@ -47,7 +47,21 @@ const cases = [
   ["Taze Elma Starking 1 Kg", "meyve-sebze"],
   ["Hipp Organik Elma ve Muz Püresi 190 G", "bebek"],
   ["Migros Domates Püresi 700 G", "temel-gida"],
-  ["TK Anadolu Elma Sirkesi 750 Ml", "temel-gida"],
+  ["TK Anadolu Elma Sirkesi 750 Ml", "temel-gida"],,
+["Peysan Tam Yağlı Tava Peyniri","sut-kahvalti"],
+["Kayseri Şeker Organik Kristal Şeker 500 G","temel-gida"],
+["Dr.Oetker Wolke Limonlu Kek Karışımı 430 G","firin-hazir"],
+["Pakmaya Muzlu Puding 117 G","firin-hazir"],
+["Dr.Oetker Krem Şanti","firin-hazir"],
+["Hünnap Keçi Sütlü Bebe Bisküvisi 400 G","bebek"],
+["Hero Goodies Bisküvi - Muz - Portakal Pouch 100 G","bebek"],
+["Hero Goodies Çilek Kakao Meyve Bar 30 G","bebek"],
+["Hipp Organik Elmalı İçecek 200 Ml","bebek"],
+["SuperFresh Bezelye 450 G","firin-hazir"],
+["ROOC MEYVE SEBZE BIÇAĞI","ev-yasam"],
+["Çaykur Bardak Poşet Çay 25'li","icecek"],
+["Burcu Rende Domates 685 G","temel-gida"],
+["Tariş Kuru İncir 250 G","atistirmalik"]
 ];
 for (const [name, expected] of cases) {
   assert.equal(catFor(name), expected, "Wrong category for: " + name);
