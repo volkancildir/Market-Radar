@@ -253,11 +253,12 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
 
 const nextOffers = [...oldOffers];
 for (const retailer of registry.retailers) {
-  const seed = retailer.fetchUrl ?? retailer.officialUrl;
-  const row = { id: retailer.id, name: retailer.name, seedUrl: seed, status: "started", httpStatus: null, sitemapUrlsFound: 0, pagesAttempted: 0, pagesRead: 0, productsFound: 0, added: 0, blocked: 0, newRecords: 0, updatedRecords: 0, errors: [], discoveryWarnings: [] };
+  const seed = retailer.fetchUrl ?? retailer.fetchUrls?.[0] ?? retailer.officialUrl;
+  const seeds = [...new Set([...(retailer.fetchUrls ?? []), seed, ...(retailer.catalogUrls ?? []), ...(retailer.catalogUrl ? [retailer.catalogUrl] : [])])];
+  const row = { id: retailer.id, name: retailer.name, seedUrl: seed, seedUrls: seeds, status: "started", httpStatus: null, sitemapUrlsFound: 0, pagesAttempted: 0, pagesRead: 0, productsFound: 0, added: 0, blocked: 0, newRecords: 0, updatedRecords: 0, errors: [], discoveryWarnings: [] };
   try {
-    const urls = new Set([seed, ...(retailer.catalogUrl ? [retailer.catalogUrl] : []), ...await discoverSitemapUrls(retailer.officialUrl, row)]);
-    row.sitemapUrlsFound = Math.max(0, urls.size - 1 - (retailer.catalogUrl ? 1 : 0));
+    const urls = new Set([...seeds, ...await discoverSitemapUrls(retailer.officialUrl, row)]);
+    row.sitemapUrlsFound = Math.max(0, urls.size - 1 - (seeds.length - 1));
     const pageUrls = [...urls].slice(0, report.limits.maxProductPagesPerRetailer + 1);
     const checkedAt = new Date().toISOString();
     const readPages = async list => mapLimit(list, report.limits.concurrency, async url => {
@@ -268,7 +269,7 @@ for (const retailer of registry.retailers) {
     let pages = await readPages(pageUrls);
     const categoryLinks = new Set();
     for (const page of pages) {
-      if (page.html && (page.url === seed || page.url === retailer.catalogUrl || /\/(?:kategori|category|c|kapida)\//i.test(new URL(page.url).pathname))) {
+      if (page.html && (page.url === seed || seeds.includes(page.url) || /\/(?:kategori|category|c|kapida)\//i.test(new URL(page.url).pathname))) {
         for (const link of extractProductLinks(page.html, page.url)) if (!urls.has(link)) categoryLinks.add(link);
       }
     }
