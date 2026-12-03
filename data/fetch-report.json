@@ -1,9 +1,10 @@
 {
-  "checkedAt": "2026-12-02T22:40:45.958Z",
+  "checkedAt": "2026-12-03T00:47:09.105Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
-    "maxProductPagesPerRetailer": 180,
-    "concurrency": 3
+    "maxProductPagesPerRetailer": 220,
+    "maxSitemaps": 12,
+    "concurrency": 4
   },
   "sources": [
     {
@@ -12,36 +13,38 @@
       "seedUrl": "https://www.migros.com.tr/migros-uht-yagli-sut-1-l-p-a805d5",
       "status": "products_extracted",
       "httpStatus": 200,
-      "sitemapUrlsFound": 180,
-      "pagesAttempted": 181,
-      "pagesRead": 181,
-      "productsFound": 181,
-      "added": 181,
+      "sitemapUrlsFound": 220,
+      "pagesAttempted": 221,
+      "pagesRead": 221,
+      "productsFound": 221,
+      "added": 183,
       "blocked": 0,
+      "newRecords": 183,
+      "updatedRecords": 38,
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Hasek Kuzu Kokoreç 200 G",
-          "price": 299.95
+          "name": "Çaykur Kamelya Çay 1 Kg",
+          "price": 439.95
         },
         {
-          "name": "Pınar EkoBurger 545 G",
-          "price": 649.95
+          "name": "Çaykur Filiz Çay 500 G",
+          "price": 230
         },
         {
-          "name": "Pınar Gurme Burger 450 G",
-          "price": 866.95
+          "name": "Çaykur Çay Çiçeği 200 G",
+          "price": 109.95
         },
         {
-          "name": "Pınar Akçaabat Köfte 400 G",
-          "price": 699.95
+          "name": "Çaykur Çay Çiçeği 500 G",
+          "price": 234.95
         },
         {
-          "name": "Pınar Köfte Tekirdağ 390 G",
-          "price": 713.95
+          "name": "Çaykur Altınbaş Çay 500 G",
+          "price": 314.95
         }
       ]
     },
@@ -57,6 +60,8 @@
       "productsFound": 0,
       "added": 0,
       "blocked": 1,
+      "newRecords": 0,
+      "updatedRecords": 0,
       "errors": [
         {
           "url": "https://www.carrefoursa.com/sut-ve-sut-urunleri/c/9006",
@@ -85,7 +90,7 @@
     {
       "id": "a101",
       "name": "A101",
-      "seedUrl": "https://www.a101.com.tr/kapida/markalar/kahve-dunyasi",
+      "seedUrl": "https://www.a101.com.tr/kapida",
       "status": "blocked_or_limited",
       "httpStatus": 403,
       "sitemapUrlsFound": 0,
@@ -94,9 +99,11 @@
       "productsFound": 0,
       "added": 0,
       "blocked": 1,
+      "newRecords": 0,
+      "updatedRecords": 0,
       "errors": [
         {
-          "url": "https://www.a101.com.tr/kapida/markalar/kahve-dunyasi",
+          "url": "https://www.a101.com.tr/kapida",
           "status": 403,
           "error": "HTTP 403"
         }
@@ -127,6 +134,8 @@
       "productsFound": 0,
       "added": 0,
       "blocked": 1,
+      "newRecords": 0,
+      "updatedRecords": 0,
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/",
@@ -155,15 +164,17 @@
     {
       "id": "bim",
       "name": "BİM",
-      "seedUrl": "https://www.bim.com.tr/default?Bim_AktuelTarihKey=1721",
-      "status": "pages_read_no_verified_prices",
+      "seedUrl": "https://www.bim.com.tr/",
+      "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
       "pagesAttempted": 1,
       "pagesRead": 1,
-      "productsFound": 0,
-      "added": 0,
+      "productsFound": 67,
+      "added": 67,
       "blocked": 0,
+      "newRecords": 67,
+      "updatedRecords": 0,
       "errors": [],
       "discoveryWarnings": [
         {
@@ -176,26 +187,84 @@
         }
       ],
       "categoryProductLinksFound": 0,
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
+      "sampleProducts": [
+        {
+          "name": "Tayaş Mini yum Meyve Sulu Yumuşak Şekerleme",
+          "price": 159
+        },
+        {
+          "name": "Haribo Rubino Çilek Aromalı Marshmallow",
+          "price": 69
+        },
+        {
+          "name": "Ülker Yıldız Şekersiz Sakız Çeşitleri",
+          "price": 25
+        },
+        {
+          "name": "Bigbabol Karpuz Aromalı Balonlu Sakız",
+          "price": 12.5
+        },
+        {
+          "name": "Burcu Rende Domates",
+          "price": 42.5
+        }
+      ]
     },
     {
       "id": "tarim-kredi",
       "name": "Tarım Kredi",
       "seedUrl": "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
-      "status": "pages_read_no_verified_prices",
+      "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 12,
-      "pagesRead": 12,
-      "productsFound": 0,
-      "added": 0,
+      "pagesAttempted": 23,
+      "pagesRead": 23,
+      "productsFound": 6,
+      "added": 6,
       "blocked": 0,
+      "newRecords": 6,
+      "updatedRecords": 0,
       "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 11,
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "categoryProductLinksFound": 21,
+      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
+      "sampleProducts": [
+        {
+          "name": "TK ANADOLU ELMA SİRKESİ 27,",
+          "price": 50
+        },
+        {
+          "name": "TK KARABİBER 59,",
+          "price": 90
+        },
+        {
+          "name": "TK KIRMIZI TATLI PUL BİBER 49,",
+          "price": 90
+        },
+        {
+          "name": "TK KIRMIZI TATLI TOZ BİBER 54,",
+          "price": 90
+        },
+        {
+          "name": "NAMET HİNDİ FÜME 7/24 33,",
+          "price": 50
+        }
+      ]
     }
-  ]
+  ],
+  "summary": {
+    "totalStoredObservations": 437,
+    "byMarket": {
+      "Migros": 364,
+      "CarrefourSA": 0,
+      "A101": 0,
+      "ŞOK": 0,
+      "BİM": 67,
+      "Tarım Kredi": 6
+    },
+    "refreshedThisRun": 294,
+    "newThisRun": 256,
+    "updatedThisRun": 38
+  }
 }
