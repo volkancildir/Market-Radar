@@ -62,6 +62,13 @@
  .products{grid-template-columns:1fr}
  .markets{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* December usability redesign: mobile-first search and shopping flow */
+:root{--green:#123f34;--green2:#1e7658;--lime:#c7f36b;--bg:#f2f6f2;--shadow:0 8px 26px rgba(18,63,52,.07)}
+body{background:var(--bg)}.top{padding-bottom:54px}.hero h1{max-width:700px}.search{border-radius:18px;padding:5px}.search input{min-height:48px}.search input::placeholder{color:#89958e}.panel{border-radius:18px;box-shadow:0 5px 20px rgba(18,63,52,.055)}
+.toolbar{border:1px solid #dfe9e1}.category-panel{background:#fbfdfb}.category-button{font-weight:650}.category-button.active{background:#e4f4e8;border-color:#8dc5a0}.product{border-radius:17px;box-shadow:0 2px 10px rgba(18,63,52,.035)}.product h3{font-weight:750}.price{color:#123f34}.add{min-height:40px}.compare-cell{background:#f7faf7}.compare-detail{font-size:10px;color:#56665d;line-height:1.5;margin-top:6px;padding-top:6px;border-top:1px solid #e4ebe5;overflow-wrap:anywhere}
+@media(max-width:760px){.wrap{padding-left:14px;padding-right:14px}.top{padding-top:12px;padding-bottom:44px}.hero{padding-top:23px;display:block}.hero h1{font-size:30px;line-height:1.12;letter-spacing:-.8px}.hero p{font-size:13px}.main{margin-top:-22px}.markets{grid-template-columns:repeat(3,minmax(0,1fr))}.market{min-height:58px}.toolbar-title{align-items:stretch}.toolbar-tools{display:grid;grid-template-columns:minmax(0,1fr) auto}.catalog-layout{display:flex;flex-direction:column;gap:12px}.category-panel{position:static;width:100%;padding:13px}.category-list{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;padding:5px 2px 9px}.category-button{width:auto;flex:0 0 auto;white-space:nowrap;min-height:40px;border-radius:999px;padding:8px 12px;font-size:11px}.category-button small{display:inline;margin-left:5px}.catalog-results{width:100%}.catalog-head{flex-direction:row;align-items:center}.catalog-head .sort{width:auto;max-width:150px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:10px}.p-visual{height:120px}.product h3{font-size:12px;min-height:48px}.product .price{font-size:19px}.product .add{font-size:10px;padding:8px}.product .p-top{align-items:flex-start}.product .p-top .tag{font-size:8px}.basket{grid-template-columns:1fr}.basket>div:nth-child(2){text-align:left!important}.basket-total{font-size:24px}.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head h2{font-size:18px}.location-info{font-size:11px}}
+@media(max-width:380px){.products{grid-template-columns:1fr}.p-visual{height:145px}.markets{grid-template-columns:repeat(2,minmax(0,1fr))}.product h3{font-size:13px}.product .price{font-size:21px}}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="nav"><div class="brand"><div class="mark">M</div>MarketRadar</div><div class="navright"><select id="district" class="location" aria-label="Kayıtlı ilçe"></select><button class="location-settings" id="locationSettings" type="button">⚙ Konum</button></div></div>
 <div class="hero"><div><div class="eyebrow">Akıllı alışveriş, daha az harcama</div><h1>Sepetini market market karşılaştır.</h1><p>Ürün fiyatlarını seçtiğin marketlerin resmî kaynaklarından takip et. Fiyatı doğrulanmayan ürünü tahmin etmeyiz.</p><div class="search"><input id="search" placeholder="Ürün, marka veya kategori ara…"><button id="searchBtn">Ara</button></div></div>
@@ -179,12 +186,47 @@ function brandForDisplay(o){
 }
 const iconFor=n=>/süt|ayran/i.test(n)?"🥛":/yumurta/i.test(n)?"🥚":/patates|soğan|domates|havuç|maydanoz/i.test(n)?"🥬":/yağ/i.test(n)?"🫒":/şeker|üzüm|kekik/i.test(n)?"🧂":/kahve/i.test(n)?"☕":/kağıt/i.test(n)?"🧻":/gofret|çikolata|kreması/i.test(n)?"🍫":"🛒";
 function renderMarkets(){const box=document.getElementById("markets");box.innerHTML=names.map(n=>{const c=offers.filter(x=>x.market===n).length;const row=(sourceReport.sources||[]).find(x=>x.name===n);const blocked=!!(row&&(row.blocked>0||row.status==="blocked_or_limited"));const paused=row?.status==="skipped_recent_403";const status=c?(blocked?"kayıt var · yeni tarama engelli":c+" fiyat kaydı"):paused?"Önceki 403 nedeniyle bekletiliyor":blocked?"Site otomatik erişimi engelledi (403)":row?.status==="products_extracted"?"Bu taramada fiyat bulunamadı":"Veri bekleniyor";return '<div class="market '+(c?'ok':'warn')+'"><b>'+n+'</b><span><i class="dot"></i>'+esc(status)+'</span></div>'}).join("");}
+function searchNorm(value){return String(value||"").toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/[^a-z0-9]+/g," ").trim();}
+function searchMatches(query,o){
+ if(!query)return true;
+ const q=searchNorm(query),name=searchNorm([o.productName,brandForDisplay(o),o.market,o.packSize||""].join(" "));
+ const tokens=q.split(/\\s+/).filter(Boolean);
+ const poultry=/\\b(tavuk|pilic|chicken)\\b/.test(q);
+ if(poultry){
+  const product=searchNorm(o.productName);
+  const foodFlavour=/corba|cesnili|aromali|tavuk suyu|tavukgogsu|tavuk gogsu tatli/.test(product);
+  const actualPoultry=/\\b(tavuk|pilic|chicken)\\b/.test(product);
+  if(!actualPoultry||foodFlavour)return false;
+ }
+ const expanded=tokens.flatMap(t=>(t==="tavuk"||t==="pilic"||t==="chicken")?["tavuk","pilic","chicken"]:[t]);
+ return expanded.every(t=>name.includes(t)||((t==="tavuk"||t==="pilic"||t==="chicken")&&/\\b(tavuk|pilic|chicken)\\b/.test(name)));
+}
+function poultryType(value){
+ const n=searchNorm(value);
+ if(!/\\b(tavuk|pilic|chicken)\\b/.test(n))return "";
+ if(/corba|cesnili|aromali|tavuk suyu|tavukgogsu|tavuk gogsu tatli/.test(n))return "";
+ if(/butun|govde/.test(n))return "whole";
+ if(/gogus/.test(n))return "breast";
+ if(/kanat/.test(n))return "wing";
+ if(/but/.test(n))return "leg";
+ if(/kroket/.test(n))return "croquette";
+ if(/toplari|tavuk top/.test(n))return "balls";
+ if(/doner/.test(n))return "doner";
+ if(/sucuk/.test(n))return "sausage";
+ if(/rosto|fume/.test(n))return "deli";
+ return "poultry-other";
+}
+function equivalentOffer(a,b){
+ if(a.market===b.market)return false;
+ const ap=poultryType(a.productName),bp=poultryType(b.productName);
+ if(ap||bp)return !!ap&&ap===bp;
+ const norm=x=>searchNorm(x).replace(/\\b(migros|carrefour|a101|sok|bim|tarim kredi|tk anadolu)\\b/g,"").replace(/\\b\\d+(?:[.,]\\d+)?\\s*(g|kg|ml|l)\\b/g,"").replace(/\\s+/g," ").trim();
+ return norm(a.productName)===norm(b.productName);
+}
 function renderProducts(){
- let q=document.getElementById("search").value.trim().toLocaleLowerCase("tr");
+ let q=document.getElementById("search").value.trim();
  let list=offers.filter(o=>{
-  const brand=brandForDisplay(o);
-  const searchable=(o.productName+" "+brand+" "+o.market+" "+(o.packSize||"")).toLocaleLowerCase("tr");
-  return (!q||searchable.includes(q))&&(category==="all"||catFor(o.productName)===category)&&(marketFilter==="all"||o.market===marketFilter)&&(quickFilter==="all"||(quickFilter==="indirimli"&&o.priceType==="indirimli")||(quickFilter==="kartli"&&o.priceType==="kartli")||(quickFilter==="kosullu"&&o.priceType==="kosullu")||(quickFilter==="normal"&&o.priceType==="normal")||(quickFilter==="aktuel"&&o.priceType==="aktuel"));
+  return searchMatches(q,o)&&(category==="all"||catFor(o.productName)===category)&&(marketFilter==="all"||o.market===marketFilter)&&(quickFilter==="all"||(quickFilter==="indirimli"&&o.priceType==="indirimli")||(quickFilter==="kartli"&&o.priceType==="kartli")||(quickFilter==="kosullu"&&o.priceType==="kosullu")||(quickFilter==="normal"&&o.priceType==="normal")||(quickFilter==="aktuel"&&o.priceType==="aktuel"));
  });
  const sort=document.getElementById("sort").value;
  if(sort==="low")list.sort((a,b)=>a.price-b.price);else if(sort==="high")list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>new Date(b.checkedAt)-new Date(a.checkedAt));
@@ -212,10 +254,11 @@ function renderBasket(){
  document.getElementById("basketItems").innerHTML=basket.map((x,i)=>'<span class="basket-item">'+x.productName+' · '+x.market+' · '+money(x.price)+' <button data-remove="'+i+'">×</button></span>').join("");
  const unique=[...new Map(basket.map(x=>[[x.productName,x.packSize||""].join("|"),x])).values()];
  document.getElementById("basketCompare").innerHTML=unique.length?names.map(m=>{
-  const found=unique.map(item=>offers.find(o=>o.market===m&&o.productName===item.productName&&(o.packSize||"")===(item.packSize||"")));
+  const found=unique.map(item=>offers.find(o=>o.market===m&&equivalentOffer(item,o)));
   const count=found.filter(Boolean).length;
   const sum=found.filter(Boolean).reduce((s,x)=>s+x.price,0);
-  return '<div class="compare-cell"><small>'+m+'</small><b>'+(count===unique.length?money(sum):count+" / "+unique.length+" ürün")+'</b><small>'+(count===unique.length?"Tam sepet fiyatı":"Eksik eşleşme")+'</small></div>';
+  const detail=found.map((x,i)=>x?unique[i].productName+" → "+x.productName+" ("+money(x.price)+")":null).filter(Boolean);
+  return '<div class="compare-cell"><small>'+m+'</small><b>'+(count===unique.length?money(sum):count+" / "+unique.length+" ürün")+'</b><small>'+(count===unique.length?"Eşleşen sepet":"Eksik eşleşme")+'</small>'+(detail.length?'<div class="compare-detail">'+detail.map(esc).join("<br>")+'</div>':"")+'</div>';
  }).join(""):"";
  document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{basket.splice(+b.dataset.remove,1);renderBasket()});
 }
