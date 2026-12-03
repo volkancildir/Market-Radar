@@ -61,7 +61,7 @@ function visibleProductPrice(html, pageUrl) {
   if (!/(\/urun\/|\/product\/|(?:_p-|[-_]p\d{4,}|-p-[a-z0-9]{4,}))/i.test(path)) return null;
   const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
   const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
-  const name = cleanText(h1?.[1] ?? pageMeta(html, "og:title") ?? pageMeta(html, "twitter:title") ?? title?.[1]).replace(/\s*[-|–]\s*(?:KOOP MARKET|Migros|A101).*$/i, "").trim();
+  const name = cleanText(h1?.[1] ?? pageMeta(html, "og:title") ?? pageMeta(html, "twitter:title") ?? title?.[1]).replace(/\s*[-|–]\s*(?:KOOP MARKET|Migros|A101).*$/i, "").replace(/\s+\d{1,3}(?:[.,]\d{2})?\s*(?:₺|TL)?$/i, "").trim();
   if (!name) return null;
   const start = h1 ? html.indexOf(h1[0]) : Math.max(0, html.indexOf(name));
   const region = html.slice(Math.max(0, start), Math.max(0, start) + 7000)
@@ -71,8 +71,8 @@ function visibleProductPrice(html, pageUrl) {
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/\s+/g, " ");
-  const priceMatch = region.match(/(?:₺|TL)\s*([0-9][0-9.,]*)|([0-9][0-9.,]*)\s*(?:₺|TL)\b/i);
-  const price = parsePrice(priceMatch?.[1] ?? priceMatch?.[2]);
+  const priceMatches = [...region.matchAll(/(\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:[.,]\d{1,2})?)\s*(?:₺|TL)\b/gi)];
+  const price = parsePrice(priceMatches[0]?.[1] ?? null);
   if (!price) return null;
   const image = pageMeta(html, "og:image") ?? html.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1] ?? null;
   const sku = path.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;
