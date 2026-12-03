@@ -2,7 +2,15 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const registry = JSON.parse(await readFile("data/source-registry.json", "utf8"));
 const oldOffers = JSON.parse(await readFile("data/offers.json", "utf8"));
-const report = { checkedAt: new Date().toISOString(), strategy: "official-sitemap-category-product-pages", limits: { maxProductPagesPerRetailer: 1500, maxSitemaps: 80, concurrency: 3 }, sources: [] };
+let previousReport = { sources: [] };
+try { previousReport = JSON.parse(await readFile("data/fetch-report.json", "utf8")); } catch {}
+const incrementalMode = process.env.FETCH_MODE === "incremental";
+const report = {
+  checkedAt: new Date().toISOString(),
+  strategy: incrementalMode ? "incremental-15-minute-price-refresh" : "official-sitemap-category-product-pages",
+  limits: { maxProductPagesPerRetailer: incrementalMode ? 40 : 1500, maxSitemaps: 80, concurrency: 3 },
+  sources: []
+};
 const UA = "MarketRadarPublicPriceReader/2.0 (+https://volkancildir.github.io/Market-Radar/)";
 const MAX_HTML = 8_000_000;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -332,12 +340,28 @@ const nextOffers = oldOffers.filter(o => {
 for (const retailer of registry.retailers) {
   const seed = retailer.fetchUrl ?? retailer.fetchUrls?.[0] ?? retailer.officialUrl;
   const seeds = [...new Set([...(retailer.fetchUrls ?? []), seed, ...(retailer.catalogUrls ?? []), ...(retailer.catalogUrl ? [retailer.catalogUrl] : [])])];
-  const row = { id: retailer.id, name: retailer.name, seedUrl: seed, seedUrls: seeds, status: "started", httpStatus: null, sitemapUrlsFound: 0, pagesAttempted: 0, pagesRead: 0, productsFound: 0, added: 0, blocked: 0, newRecords: 0, updatedRecords: 0, errors: [], discoveryWarnings: [] };
+  const row = { id: retailer.id, name: retailer.name, seedUrl: seed, seedUrls: seeds, status: "started", httpStatus: null, sitemapUrlsFound: 0, pagesAttempted: 0, pagesRead: 0, productsFound: 0, added: 0, blocked: 0, newRecords: 0, updatedRecords: 0, lastAttemptAt: null, errors: [], discoveryWarnings: [] };
+  const previousSource = (previousReport.sources || []).find(x => x.id === retailer.id);
+  const previousAttempt = previousSource?.lastAttemptAt ?? previousReport.checkedAt ?? null;
+  if (incrementalMode && previousSource?.blocked > 0 && previousAttempt && Date.now() - Date.parse(previousAttempt) < 6 * 60 * 60 * 1000) {
+    row.status = "skipped_recent_403";
+    row.blocked = previousSource.blocked;
+    row.lastAttemptAt = previousAttempt;
+    row.note = "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi.";
+    report.sources.push(row);
+    continue;
+  }
   try {
-    const urls = new Set([...seeds, ...await discoverSitemapUrls(retailer.officialUrl, row)]);
-    row.sitemapUrlsFound = Math.max(0, urls.size - 1 - (seeds.length - 1));
-    const pageUrls = [...urls].slice(0, report.limits.maxProductPagesPerRetailer + 1);
+    const urls = new Set(incrementalMode ? seeds : [...seeds, ...await discoverSitemapUrls(retailer.officialUrl, row)]);
+    row.sitemapUrlsFound = incrementalMode ? 0 : Math.max(0, urls.size - seeds.length);
+    const incrementalUrls = incrementalMode
+      ? [...new Set(oldOffers.filter(o => o.market === retailer.name && (/\\/(?:urun|product|p)\\//i.test(String(o.sourceUrl || "")) || /(?:_p-|[-_]p-)[a-z0-9]+$/i.test(String(o.sourceUrl || "")))).sort((a,b) => Date.parse(a.checkedAt || 0) - Date.parse(b.checkedAt || 0)).map(o => o.sourceUrl).filter(url => !seeds.includes(url))]
+      : [];
+    const pageUrls = incrementalMode
+      ? [...new Set([...seeds, ...incrementalUrls.slice(0, report.limits.maxProductPagesPerRetailer)])]
+      : [...urls].slice(0, report.limits.maxProductPagesPerRetailer + 1);
     const checkedAt = new Date().toISOString();
+    row.lastAttemptAt = checkedAt;
     const readPages = async list => mapLimit(list, report.limits.concurrency, async url => {
       await sleep(350);
       try { const { text: html, status } = await request(url); return { url, status, html, products: extractProducts(html, url) }; }
@@ -345,14 +369,16 @@ for (const retailer of registry.retailers) {
     });
     let pages = await readPages(pageUrls);
     const categoryLinks = new Set();
-    for (const page of pages) {
-      if (page.html && (page.url === seed || seeds.includes(page.url) || /\/(?:kategori|category|c|kapida)\//i.test(new URL(page.url).pathname))) {
-        for (const link of extractProductLinks(page.html, page.url)) if (!urls.has(link)) categoryLinks.add(link);
+    if (!incrementalMode) {
+      for (const page of pages) {
+        if (page.html && (seeds.includes(page.url) || /\/(?:kategori|category|c|kapida)\//i.test(new URL(page.url).pathname))) {
+          for (const link of extractProductLinks(page.html, page.url)) if (!urls.has(link)) categoryLinks.add(link);
+        }
       }
+      const remaining = Math.max(0, report.limits.maxProductPagesPerRetailer + seeds.length - pages.length);
+      const extraUrls = [...categoryLinks].slice(0, remaining);
+      if (extraUrls.length) pages = pages.concat(await readPages(extraUrls));
     }
-    const remaining = Math.max(0, report.limits.maxProductPagesPerRetailer + 1 - pages.length);
-    const extraUrls = [...categoryLinks].slice(0, remaining);
-    if (extraUrls.length) pages = pages.concat(await readPages(extraUrls));
     row.categoryProductLinksFound = categoryLinks.size;
     row.pagesAttempted = pages.length;
     row.pagesRead = pages.filter(x => !x.error).length;
