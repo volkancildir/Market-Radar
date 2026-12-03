@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
 const API_BASE = "https://api.reefapi.com/getir/v1";
 const API_KEY = process.env.REEFAPI_KEY ?? "";
@@ -138,6 +139,7 @@ async function fetchService(service) {
   return { rows, errors, calls, categories: categories.length, mode: "all-categories" };
 }
 
+async function main() {
 const checkedAt = new Date().toISOString();
 const report = {
   checkedAt,
@@ -204,3 +206,7 @@ if (!API_KEY) {
 }
 await writeFile("data/external-fetch-report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));
+
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main();
