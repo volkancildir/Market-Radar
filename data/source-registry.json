@@ -49,10 +49,14 @@
       "id": "bim",
       "name": "BİM",
       "officialUrl": "https://www.bim.com.tr/",
-      "fetchUrl": "https://www.bim.com.tr/",
-      "status": "official_current_aktuel_page",
+      "fetchUrl": "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
+      "status": "official_current_aktuel_catalogue",
       "priceAvailability": "partial",
-      "note": "Resmî ana sayfadaki aktüel ürün kartları ve fiyatları ayrı aktüel kayıt olarak taranır; sürekli ürün fiyatı varsayılmaz."
+      "note": "Resmî Aktüel Ürünler kataloğu ve ana sayfa taranır; yalnızca katalogda açıkça görünen kampanyalı ürünler fiyat olarak kaydedilir, sürekli ürün fiyatı varsayılmaz.",
+      "fetchUrls": [
+        "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
+        "https://www.bim.com.tr/"
+      ]
     },
     {
       "id": "tarim-kredi",
