@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const registry = JSON.parse(await readFile("data/source-registry.json", "utf8"));
 const oldOffers = JSON.parse(await readFile("data/offers.json", "utf8"));
-const report = { checkedAt: new Date().toISOString(), strategy: "official-sitemap-category-product-pages", limits: { maxProductPagesPerRetailer: 500, maxSitemaps: 40, concurrency: 4 }, sources: [] };
+const report = { checkedAt: new Date().toISOString(), strategy: "official-sitemap-category-product-pages", limits: { maxProductPagesPerRetailer: 1500, maxSitemaps: 80, concurrency: 3 }, sources: [] };
 const UA = "MarketRadarPublicPriceReader/2.0 (+https://volkancildir.github.io/Market-Radar/)";
 const MAX_HTML = 8_000_000;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -323,7 +323,7 @@ for (const retailer of registry.retailers) {
     const pageUrls = [...urls].slice(0, report.limits.maxProductPagesPerRetailer + 1);
     const checkedAt = new Date().toISOString();
     const readPages = async list => mapLimit(list, report.limits.concurrency, async url => {
-      await sleep(250);
+      await sleep(350);
       try { const { text: html, status } = await request(url); return { url, status, html, products: extractProducts(html, url) }; }
       catch (error) { return { url, status: error.status ?? null, error: String(error.message ?? error), products: [] }; }
     });
