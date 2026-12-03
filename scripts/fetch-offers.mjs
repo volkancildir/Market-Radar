@@ -31,7 +31,10 @@ function parsePrice(value) {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 function absoluteUrl(value, base) {
-  try { const u = new URL(value, base); return u.protocol === "https:" && !/\.(?:jpg|jpeg|png|webp|gif|svg|pdf|mp4|zip)(?:$|\?)/i.test(u.pathname) ? u.href : null; } catch { return null; }
+  if (typeof value !== "string" || !value.trim()) return null;
+  const raw = value.trim();
+  if (/^(?:null|undefined|#|about:blank)$/i.test(raw) || /(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(raw)) return null;
+  try { const u = new URL(raw, base); return u.protocol === "https:" && !/\.(?:jpg|jpeg|png|webp|gif|svg|pdf|mp4|zip)(?:$|\?)/i.test(u.pathname) ? u.href : null; } catch { return null; }
 }
 function typeHas(type, expected) { return type === expected || (Array.isArray(type) && type.includes(expected)); }
 function imageValue(value) {
