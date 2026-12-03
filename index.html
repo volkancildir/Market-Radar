@@ -24,6 +24,43 @@
  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product{padding:9px;border-radius:14px}.p-visual{height:104px}.product h3{font-size:11px;min-height:45px;margin:8px 0 3px}.product .pack,.product .classification,.product .brand-line,.product .market-name{font-size:9px}.product .p-top .tag{font-size:8px;padding:4px 6px}.product .price{font-size:17px}.product .price-row{gap:5px;align-items:center}.add{font-size:9px;padding:8px 7px}.source-note{font-size:9px;line-height:1.4}.basket-float{bottom:72px}
 }
 @media(min-width:521px) and (max-width:850px){.catalog-layout{grid-template-columns:180px minmax(0,1fr)}}
+
+/* Mobile-first override: also works when Android browser requests desktop-site layout. */
+@media (pointer:coarse) and (max-width:1100px){
+ .wrap{padding-left:12px;padding-right:12px}
+ .hero{grid-template-columns:1fr;gap:12px}
+ .hero-card{display:none}
+ .markets{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .toolbar-title{flex-direction:column;align-items:stretch}
+ .toolbar-tools{width:100%}
+ .toolbar-tools select{flex:1;min-width:0}
+ .catalog-layout{display:flex;flex-direction:column;gap:10px}
+ .category-panel{position:static;width:100%;padding:10px}
+ .category-panel h2{font-size:15px}
+ .category-panel p{font-size:10px}
+ .category-list{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:2px 1px 8px;scrollbar-width:thin}
+ .category-button{flex:0 0 auto;width:auto;min-height:38px;white-space:nowrap;border-radius:999px;padding:8px 11px;font-size:11px}
+ .category-button small{display:inline;margin-left:5px}
+ .catalog-results{width:100%}
+ .catalog-head{flex-direction:row;align-items:center}
+ .catalog-head .sort{width:auto;max-width:145px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .product{padding:9px;border-radius:14px}
+ .p-visual{height:104px}
+ .product h3{font-size:11px;min-height:42px;margin:8px 0 3px}
+ .product .pack,.product .classification,.product .brand-line,.product .market-name{font-size:9px}
+ .product .p-top .tag{font-size:8px;padding:4px 6px}
+ .product .price{font-size:17px}
+ .product .price-row{gap:5px;align-items:center}
+ .add{font-size:9px;padding:8px 7px}
+ .source-note{font-size:9px;line-height:1.4}
+ .basket{grid-template-columns:1fr}
+ .compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (pointer:coarse) and (max-width:390px){
+ .products{grid-template-columns:1fr}
+ .markets{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="nav"><div class="brand"><div class="mark">M</div>MarketRadar</div><div class="navright"><select id="district" class="location" aria-label="Kayıtlı ilçe"></select><button class="location-settings" id="locationSettings" type="button">⚙ Konum</button></div></div>
 <div class="hero"><div><div class="eyebrow">Akıllı alışveriş, daha az harcama</div><h1>Sepetini market market karşılaştır.</h1><p>Ürün fiyatlarını seçtiğin marketlerin resmî kaynaklarından takip et. Fiyatı doğrulanmayan ürünü tahmin etmeyiz.</p><div class="search"><input id="search" placeholder="Ürün, marka veya kategori ara…"><button id="searchBtn">Ara</button></div></div>
@@ -65,6 +102,8 @@ function catFor(n){
  if(inc("puding","sütlaç","muhallebi","supangle","krem şanti","cool dream","kek karışımı","kek mix","pasta kreması","glazür","topping","köstebek pasta","şelalesi","krep","waffle","pancake","poğaça karışımı")) return "firin-hazir";
  if(inc("dondurulmuş","donuk","superfresh","patates kroket","bezelye 450","ıspanak 450","garnitür 450","süt mısır 450","tatlı beyaz soğan")) return "firin-hazir";
 
+ // Processed vegetables and tomato products are pantry goods, never fresh produce.
+ if(inc("biber salçası","acı biber salçası","tatlı biber salçası","domates salçası","domates rendesi","domates rendesi","doğranmış domates","dogranmis domates","soyulmuş domates","konserve domates","domates püresi","domates sosu","pizza sosu","makarna sosu","tamek acı biber")) return "temel-gida";
  // Product-specific catalogue corrections run before broad keyword matching.
  if(inc("bademli içecek","bitkisel içecek")) return "sut-kahvalti";
  if(inc("3'ü1","3ü1","3'ü 1","nesquik","coffee mate","maltlı içecek","malt içeceği","elma aromalı granül","portakal aromalı granül","granül içecek","mango şeftali aromalı avokado yaprağı","form mango","avokado yaprağı","yeşilçay","yeşil çay","siyah çay","bardak poşet çay","süzen poşet","demlik poşet","çaykur","lipton","doğuş","tazedem","ahmad tea","teekanne","herby","pekoe","ceylon tea","türk kahvesi","filtre kahve","hazır kahve","kapsül kahve","çekirdek kahve","nescafe","nescafé","jacobs","starbucks","davidoff","tchibo","kahve","çay","maden suyu","sıcak çikolata","soğuk kahve","meyve suyu","enerji içeceği","bubble tea")) return "icecek";
