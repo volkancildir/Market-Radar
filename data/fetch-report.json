@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T00:49:04.246Z",
+  "checkedAt": "2026-12-03T00:50:54.688Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
     "maxProductPagesPerRetailer": 220,
@@ -11,6 +11,9 @@
       "id": "migros",
       "name": "Migros",
       "seedUrl": "https://www.migros.com.tr/migros-uht-yagli-sut-1-l-p-a805d5",
+      "seedUrls": [
+        "https://www.migros.com.tr/migros-uht-yagli-sut-1-l-p-a805d5"
+      ],
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 220,
@@ -51,7 +54,10 @@
     {
       "id": "carrefoursa",
       "name": "CarrefourSA",
-      "seedUrl": "https://www.carrefoursa.com/sut-ve-sut-urunleri/c/9006",
+      "seedUrl": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
+      "seedUrls": [
+        "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
+      ],
       "status": "blocked_or_limited",
       "httpStatus": 403,
       "sitemapUrlsFound": 0,
@@ -64,7 +70,7 @@
       "updatedRecords": 0,
       "errors": [
         {
-          "url": "https://www.carrefoursa.com/sut-ve-sut-urunleri/c/9006",
+          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
           "status": 403,
           "error": "HTTP 403"
         }
@@ -90,20 +96,47 @@
     {
       "id": "a101",
       "name": "A101",
-      "seedUrl": "https://www.a101.com.tr/kapida",
+      "seedUrl": "https://www.a101.com.tr/kapida/meyve-sebze",
+      "seedUrls": [
+        "https://www.a101.com.tr/kapida/meyve-sebze",
+        "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
+        "https://www.a101.com.tr/kapida/atistirmalik/helva",
+        "https://www.a101.com.tr/kapida/dondurma/kap-urunler",
+        "https://www.a101.com.tr/kapida/donuk-hazir-yemek-meze/hazir-tatli"
+      ],
       "status": "blocked_or_limited",
       "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 1,
+      "pagesAttempted": 5,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
-      "blocked": 1,
+      "blocked": 5,
       "newRecords": 0,
       "updatedRecords": 0,
       "errors": [
         {
-          "url": "https://www.a101.com.tr/kapida",
+          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/kapida/atistirmalik/helva",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/kapida/dondurma/kap-urunler",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/kapida/donuk-hazir-yemek-meze/hazir-tatli",
           "status": 403,
           "error": "HTTP 403"
         }
@@ -125,7 +158,10 @@
     {
       "id": "sok",
       "name": "ŞOK",
-      "seedUrl": "https://www.sokmarket.com.tr/",
+      "seedUrl": "https://www.sokmarket.com.tr/market-c-10",
+      "seedUrls": [
+        "https://www.sokmarket.com.tr/market-c-10"
+      ],
       "status": "blocked_or_limited",
       "httpStatus": 403,
       "sitemapUrlsFound": 0,
@@ -138,7 +174,7 @@
       "updatedRecords": 0,
       "errors": [
         {
-          "url": "https://www.sokmarket.com.tr/",
+          "url": "https://www.sokmarket.com.tr/market-c-10",
           "status": 403,
           "error": "HTTP 403"
         }
@@ -165,6 +201,9 @@
       "id": "bim",
       "name": "BİM",
       "seedUrl": "https://www.bim.com.tr/",
+      "seedUrls": [
+        "https://www.bim.com.tr/"
+      ],
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
@@ -215,16 +254,20 @@
       "id": "tarim-kredi",
       "name": "Tarım Kredi",
       "seedUrl": "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
+      "seedUrls": [
+        "https://www.tkkoop.com.tr/urun/tk-kup-seker-405-ad-1-kg",
+        "https://www.tkkoop.com.tr/"
+      ],
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
       "pagesAttempted": 23,
       "pagesRead": 23,
       "productsFound": 9,
-      "added": 9,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 9,
-      "updatedRecords": 0,
+      "newRecords": 0,
+      "updatedRecords": 9,
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 21,
@@ -264,7 +307,7 @@
       "Tarım Kredi": 15
     },
     "refreshedThisRun": 297,
-    "newThisRun": 9,
-    "updatedThisRun": 288
+    "newThisRun": 0,
+    "updatedThisRun": 297
   }
 }
