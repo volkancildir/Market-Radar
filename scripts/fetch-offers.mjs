@@ -81,7 +81,7 @@ function visibleProductPrice(html, pageUrl) {
 function extractCatalogCardProducts(html, pageUrl) {
   const host = new URL(pageUrl).hostname;
   const results = [];
-  if (host === "www.bim.com.tr" && /\/default$/i.test(new URL(pageUrl).pathname)) {
+  if (host === "www.bim.com.tr" && (new URL(pageUrl).pathname === "/" || /\/default$/i.test(new URL(pageUrl).pathname))) {
     const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)];
     for (let i = 0; i < headings.length; i++) {
       const start = headings[i].index;
