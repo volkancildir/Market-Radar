@@ -60,9 +60,10 @@ function visibleProductPrice(html, pageUrl) {
   const path = new URL(pageUrl).pathname;
   if (!/(\/urun\/|\/product\/|(?:_p-|[-_]p\d{4,}|-p-[a-z0-9]{4,}))/i.test(path)) return null;
   const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-  const name = cleanText(h1?.[1] ?? pageMeta(html, "og:title") ?? pageMeta(html, "twitter:title"));
+  const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+  const name = cleanText(h1?.[1] ?? pageMeta(html, "og:title") ?? pageMeta(html, "twitter:title") ?? title?.[1]).replace(/\s*[-|–]\s*(?:KOOP MARKET|Migros|A101).*$/i, "").trim();
   if (!name) return null;
-  const start = h1 ? html.indexOf(h1[0]) : 0;
+  const start = h1 ? html.indexOf(h1[0]) : Math.max(0, html.indexOf(name));
   const region = html.slice(Math.max(0, start), Math.max(0, start) + 7000)
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
@@ -244,7 +245,7 @@ for (const retailer of registry.retailers) {
     let pages = await readPages(pageUrls);
     const categoryLinks = new Set();
     for (const page of pages) {
-      if (page.html && (page.url === seed || /\/(?:kategori|category|c|kapida)\//i.test(new URL(page.url).pathname))) {
+      if (page.html && (page.url === seed || page.url === retailer.catalogUrl || /\/(?:kategori|category|c|kapida)\//i.test(new URL(page.url).pathname))) {
         for (const link of extractProductLinks(page.html, page.url)) if (!urls.has(link)) categoryLinks.add(link);
       }
     }
