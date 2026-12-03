@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T00:58:36.383Z",
+  "checkedAt": "2026-12-03T01:04:58.976Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
     "maxProductPagesPerRetailer": 1500,
@@ -24,6 +24,7 @@
       "blocked": 0,
       "newRecords": 938,
       "updatedRecords": 563,
+      "lastAttemptAt": "2026-12-03T01:05:17.649Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -68,6 +69,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
+      "lastAttemptAt": "2026-12-03T01:10:05.300Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -114,6 +116,7 @@
       "blocked": 5,
       "newRecords": 0,
       "updatedRecords": 0,
+      "lastAttemptAt": "2026-12-03T01:10:06.044Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -172,6 +175,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
+      "lastAttemptAt": "2026-12-03T01:10:07.176Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/market-c-10",
@@ -215,6 +219,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
+      "lastAttemptAt": "2026-12-03T01:10:08.847Z",
       "errors": [],
       "discoveryWarnings": [
         {
@@ -269,6 +274,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
+      "lastAttemptAt": "2026-12-03T01:10:12.646Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 87,
