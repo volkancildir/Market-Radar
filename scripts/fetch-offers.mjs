@@ -118,7 +118,7 @@ function extractProductLinks(html, pageUrl) {
     const url = absoluteUrl(m[1], pageUrl);
     if (!url || new URL(url).origin !== origin) continue;
     const path = new URL(url).pathname;
-    if (/\/(?:urun|product|p)\//i.test(path) || /(?:_p-\d{4,}|-p-\d{4,}|\/\d{5,}\/?$)/i.test(path)) links.add(url);
+    if (/\/(?:urun|product|p)\//i.test(path) || /(?:_p-[a-z0-9]{4,}|-p-[a-z0-9]{4,}|\/\d{5,}\/?$)/i.test(path)) links.add(url);
   }
   return [...links];
 }
