@@ -128,6 +128,24 @@ function extractCatalogCardProducts(html, pageUrl) {
       });
     }
   }
+  if (host === "www.tkkoop.com.tr" && new URL(pageUrl).pathname === "/") {
+    for (const anchor of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const href = anchor[1].match(/\bhref=["']([^"']*\/urun\/[^"']+)["']/i)?.[1] ?? null;
+      if (!href) continue;
+      const label = cleanText(anchor[2]).replace(/(\d+)[,.]\s*(\d{2})\s*(?=TL\b)/gi, "$1.$2 ");
+      const match = label.match(/(\d{1,3}(?:\.\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)\s*TL\b/i);
+      const price = parsePrice(match?.[1]);
+      if (!price) continue;
+      const name = cleanText(label.slice(0, match.index)).replace(/[|·–-]+\s*$/, "").trim();
+      if (name.length < 5 || /^(?:Ürünler|Kampanyalar|Mağaza Bul)$/i.test(name)) continue;
+      const imageRaw = anchor[2].match(/<img\b[^>]*(?:data-zoom-image|data-original|data-src|data-lazy-src|src)=["']([^"']+)["']/i)?.[1] ?? null;
+      results.push({
+        name, price, currency: "TRY", sku: null, brand: null, image: imageRaw,
+        url: absoluteUrl(href, pageUrl) ?? pageUrl,
+        sourceMethod: "official-homepage-product-card", priceType: "normal"
+      });
+    }
+  }
   if (host === "www.bim.com.tr" && (new URL(pageUrl).pathname === "/" || /\/default$/i.test(new URL(pageUrl).pathname) || /\/Categories\/100\/aktuel-urunler\.aspx$/i.test(new URL(pageUrl).pathname))) {
     const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)];
     for (let i = 0; i < headings.length; i++) {
