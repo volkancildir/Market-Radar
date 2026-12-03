@@ -164,13 +164,15 @@ function extractCatalogCardProducts(html, pageUrl) {
       if (!price) continue;
       const previous = headings[i - 1];
       const brand = previous && start - previous.index < 220 ? cleanText(previous[1]) : null;
-      const imageRaw = matchingAnchor?.[2].match(/<img[^>]+(?:data-zoom-image|data-original|data-src|data-lazy-src|srcset|src)=["']([^"']+)["']/i)?.[1]?.split(",")[0]?.trim().split(/\s+/)[0] ?? null;
-      const image = imageRaw && !/(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(imageRaw.trim()) && !/^(?:#|about:blank)$/i.test(imageRaw.trim()) ? imageRaw : null;
+      // BİM's public aktüel markup does not reliably bind the image asset to the named product.
+      // Keep the price and catalogue page, but do not publish a potentially mismatched image.
+      const image = null;
       const href = matchingAnchor?.[1].match(/\bhref=["']([^"']+)["']/i)?.[1] ?? null;
+      const productPageUrl = href && href.trim() !== "#" ? absoluteUrl(href, pageUrl) : pageUrl;
       results.push({
         name: brand && brand.length < 35 && brand !== name ? brand + " " + name : name,
         price, currency: "TRY", sku: null, brand, image,
-        url: absoluteUrl(href, pageUrl) ?? pageUrl,
+        url: productPageUrl ?? pageUrl,
         sourceMethod: "official-aktuel-catalogue", priceType: "aktuel"
       });
     }
