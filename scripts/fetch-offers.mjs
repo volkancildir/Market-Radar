@@ -8,7 +8,7 @@ const incrementalMode = process.env.FETCH_MODE === "incremental";
 const report = {
   checkedAt: new Date().toISOString(),
   strategy: incrementalMode ? "incremental-15-minute-price-refresh" : "official-sitemap-category-product-pages",
-  limits: { maxProductPagesPerRetailer: incrementalMode ? 40 : 1500, maxSitemaps: 80, concurrency: 3 },
+  limits: { maxProductPagesPerRetailer: incrementalMode ? 40 : 5000, maxSitemaps: 120, concurrency: 3 },
   sources: []
 };
 const UA = "MarketRadarPublicPriceReader/2.0 (+https://volkancildir.github.io/Market-Radar/)";
