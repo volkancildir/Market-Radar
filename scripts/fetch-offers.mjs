@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const registry = JSON.parse(await readFile("data/source-registry.json", "utf8"));
 const oldOffers = JSON.parse(await readFile("data/offers.json", "utf8"));
-const report = { checkedAt: new Date().toISOString(), strategy: "official-sitemap-category-product-pages", limits: { maxProductPagesPerRetailer: 300, maxSitemaps: 40, concurrency: 3 }, sources: [] };
+const report = { checkedAt: new Date().toISOString(), strategy: "official-sitemap-category-product-pages", limits: { maxProductPagesPerRetailer: 300, maxSitemaps: 16, concurrency: 3 }, sources: [] };
 const UA = "MarketRadarPublicPriceReader/2.0 (+https://volkancildir.github.io/Market-Radar/)";
 const MAX_HTML = 8_000_000;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
