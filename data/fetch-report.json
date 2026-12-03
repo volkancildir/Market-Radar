@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T01:17:22.999Z",
+  "checkedAt": "2026-12-03T01:18:15.695Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -24,31 +24,31 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 41,
-      "lastAttemptAt": "2026-12-03T01:17:23.002Z",
+      "lastAttemptAt": "2026-12-03T01:18:15.699Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Kurukahveci Mehmet Efendi Türk Kahvesi 100 G",
-          "price": 110.95
+          "name": "Migros 3'ü1 Arada 10 x 18 G",
+          "price": 59.95
         },
         {
-          "name": "Kurukahveci Mehmet Efendi Türk Kahvesi 250 G",
-          "price": 329.95
+          "name": "Starbucks Hazelnut Mocha 23 G",
+          "price": 36.95
         },
         {
-          "name": "Kurukahveci Mehmet Efendi Türk Kahvesi 500 G",
-          "price": 595.5
+          "name": "Jacobs Southeast Origin 6KVN 95 G",
+          "price": 459
         },
         {
-          "name": "İstanbul Hazır Türk Kahvesi Orta 9 G",
-          "price": 8
+          "name": "Kent Boringer Irish Cream Aromalı Kahve Şurubu 355 Ml",
+          "price": 129.5
         },
         {
-          "name": "İstanbul Hazır Türk Kahvesi Şekerli 10 G",
-          "price": 8
+          "name": "Nescafé Classic 100 G",
+          "price": 349.5
         }
       ]
     },
@@ -140,7 +140,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-03T01:17:31.653Z",
+      "lastAttemptAt": "2026-12-03T01:18:26.127Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -186,7 +186,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-03T01:17:33.450Z",
+      "lastAttemptAt": "2026-12-03T01:18:32.770Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
