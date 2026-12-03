@@ -222,8 +222,8 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
     market: retailer.name, productName: p.name, packSize: packFromName(p.name), sourceSku: p.sku ?? null, brand: p.brand ?? null,
     imageUrl: absoluteUrl(p.image, pageUrl), price: p.price, originalPrice: null, currency: "TRY", priceType: p.priceType ?? "normal",
     sourceUrl: productUrl, checkedAt, region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı", district: null,
-    sourceMethod: p.sourceMethod, sourceNote: "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
-    verification: "official-structured-data", automatedRefresh: "public-catalog-crawl"
+    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün sayfasında görülen katalog fiyatı; mağaza stoğu ayrıca doğrulanmadı." : p.sourceMethod === "official-weekly-campaign-listing" ? "Tarım Kredi resmî haftalık kampanya vitrininde görülen fiyat." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
+    verification: ["jsonld-product-offer","schema-microdata-product-offer","open-graph-product-price"].includes(p.sourceMethod) ? "official-structured-data" : "official-page-observed", automatedRefresh: "public-catalog-crawl"
   };
 }
 
