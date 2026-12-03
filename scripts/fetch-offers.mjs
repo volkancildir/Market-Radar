@@ -236,7 +236,7 @@ function extractProducts(html, pageUrl) {
     if (!found.some(x => x.name === card.name && x.price === card.price)) found.push(card);
   }
   const productPath = /\/(?:urun|product)\//i.test(new URL(pageUrl).pathname) || /(?:-p-|_p-)[a-z0-9]+$/i.test(new URL(pageUrl).pathname);
-  const fallbackImage = productPath ? firstProductImage(html, pageUrl) : pageMeta(html, "og:image");
+  const fallbackImage = productPath ? firstProductImage(html, pageUrl) : null; // Never assign a category/homepage banner to every product card.
   if (fallbackImage) for (const item of found) if (!item.image) item.image = fallbackImage;
   const pathSku = new URL(pageUrl).pathname.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;
   if (pathSku) for (const item of found) if (!item.sku) item.sku = pathSku;
