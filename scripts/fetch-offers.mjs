@@ -102,7 +102,13 @@ function extractProducts(html, pageUrl) {
     const currency = String(meta("product:price:currency") ?? meta("og:price:currency") ?? "TRY").toUpperCase();
     if (name && price && currency === "TRY" && !found.some(x => x.name === name && x.price === price)) found.push({ name, price, currency, sku: meta("product:retailer_item_id"), brand: null, image: meta("og:image"), url: pageUrl, sourceMethod: "open-graph-product-price" });
   }
-  const visible = visibleProductPrice(html, pageUrl);\n  if (visible && !found.some(x => x.name === visible.name && x.price === visible.price)) found.push(visible);\n  const fallbackImage = pageMeta(html, "og:image");\n  if (fallbackImage) for (const item of found) if (!item.image) item.image = fallbackImage;\n  const pathSku = new URL(pageUrl).pathname.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;\n  if (pathSku) for (const item of found) if (!item.sku) item.sku = pathSku;\n  return found.filter(x => x.name && x.price > 0);
+  const visible = visibleProductPrice(html, pageUrl);
+  if (visible && !found.some(x => x.name === visible.name && x.price === visible.price)) found.push(visible);
+  const fallbackImage = pageMeta(html, "og:image");
+  if (fallbackImage) for (const item of found) if (!item.image) item.image = fallbackImage;
+  const pathSku = new URL(pageUrl).pathname.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;
+  if (pathSku) for (const item of found) if (!item.sku) item.sku = pathSku;
+  return found.filter(x => x.name && x.price > 0);
 }
 
 function extractProductLinks(html, pageUrl) {
