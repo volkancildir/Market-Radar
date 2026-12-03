@@ -1,0 +1,46 @@
+import fs from "node:fs";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+
+const html = fs.readFileSync("index.html", "utf8");
+const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+  .map((match) => match[1])
+  .filter((code) => code.trim());
+assert.ok(inlineScripts.length > 0, "index.html must contain its application script");
+inlineScripts.forEach((code, index) => {
+  new vm.Script(code, { filename: \`index.html:inline-script-\${index + 1}\` });
+});
+
+function extractFunction(startMarker, endMarker) {
+  const start = html.indexOf(startMarker);
+  const end = html.indexOf(endMarker, start);
+  assert.ok(start >= 0 && end > start, \`Could not find \${startMarker}\`);
+  return html.slice(start, end).trim();
+}
+
+const classifierSource = extractFunction("function catFor(n){", "\nfunction renderCategoryList");
+const catFor = vm.runInNewContext(\`\${classifierSource}\ncatFor\`);
+const cases = [
+  ["Nescafe 3ü1 Arada Ice Choco Çikolata Aromalı 10,6 G", "icecek"],
+  ["L'or Çikolata Aromalı Kapsül Kahve 10'lu 52 G", "icecek"],
+  ["Eti Çikolatalı Gofret 29 G", "atistirmalik"],
+  ["Cif Limonlu Yüzey Temizleyici", "temizlik"],
+  ["Cif Limonlu Krem Temizleyici", "temizlik"],
+  ["Taze Elma Starking 1 Kg", "meyve-sebze"],
+  ["Hipp Organik Elma ve Muz Püresi 190 G", "bebek"],
+  ["Migros Domates Püresi 700 G", "temel-gida"],
+  ["TK Anadolu Elma Sirkesi 750 Ml", "temel-gida"],
+];
+for (const [name, expected] of cases) {
+  assert.equal(catFor(name), expected, \`Wrong category for: \${name}\`);
+}
+
+const brandSource = extractFunction("function brandForDisplay(o){", "\nconst iconFor");
+const brandForDisplay = vm.runInNewContext(\`\${brandSource}\nbrandForDisplay\`);
+assert.equal(brandForDisplay({ productName: "ETİ PİZZA KRAKER" }), "Eti");
+assert.equal(brandForDisplay({ productName: "TK ANADOLU ELMA SİRKESİ" }), "TK Anadolu");
+assert.equal(brandForDisplay({ productName: "CIF LIMONLU TEMIZLEYICI" }), "Cif");
+assert.ok(html.includes("Marka: <b>"), "Product cards must show brand");
+assert.ok(html.includes("Market: <b>"), "Product cards must show retailer");
+
+console.log(\`Validated \${inlineScripts.length} inline script(s), \${cases.length} category cases, brand fallbacks, and product-card retailer/brand labels.\`);
