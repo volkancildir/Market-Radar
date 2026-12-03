@@ -190,20 +190,20 @@ function searchNorm(value){return String(value||"").toLocaleLowerCase("tr").repl
 function searchMatches(query,o){
  if(!query)return true;
  const q=searchNorm(query),name=searchNorm([o.productName,brandForDisplay(o),o.market,o.packSize||""].join(" "));
- const tokens=q.split(/\\s+/).filter(Boolean);
- const poultry=/\\b(tavuk|pilic|chicken)\\b/.test(q);
+ const tokens=q.split(/\s+/).filter(Boolean);
+ const poultry=/\b(tavuk|pilic|chicken)\b/.test(q);
  if(poultry){
   const product=searchNorm(o.productName);
   const foodFlavour=/corba|cesnili|aromali|tavuk suyu|tavukgogsu|tavuk gogsu/.test(product);
-  const actualPoultry=/\\b(tavuk|pilic|chicken)\\b/.test(product);
+  const actualPoultry=/\b(tavuk|pilic|chicken)\b/.test(product);
   if(!actualPoultry||foodFlavour)return false;
  }
  const expanded=tokens.flatMap(t=>(t==="tavuk"||t==="pilic"||t==="chicken")?["tavuk","pilic","chicken"]:[t]);
- return expanded.every(t=>name.includes(t)||((t==="tavuk"||t==="pilic"||t==="chicken")&&/\\b(tavuk|pilic|chicken)\\b/.test(name)));
+ return expanded.every(t=>name.includes(t)||((t==="tavuk"||t==="pilic"||t==="chicken")&&/\b(tavuk|pilic|chicken)\b/.test(name)));
 }
 function poultryType(value){
  const n=searchNorm(value);
- if(!/\\b(tavuk|pilic|chicken)\\b/.test(n))return "";
+ if(!/\b(tavuk|pilic|chicken)\b/.test(n))return "";
  if(/corba|cesnili|aromali|tavuk suyu|tavukgogsu|tavuk gogsu/.test(n))return "";
  if(/butun|govde/.test(n))return "whole";
  if(/gogus/.test(n))return "breast";
@@ -220,7 +220,7 @@ function equivalentOffer(a,b){
  if(a.market===b.market)return false;
  const ap=poultryType(a.productName),bp=poultryType(b.productName);
  if(ap||bp)return !!ap&&ap===bp;
- const norm=x=>searchNorm(x).replace(/\\b(migros|carrefour|a101|sok|bim|tarim kredi|tk anadolu)\\b/g,"").replace(/\\b\\d+(?:[.,]\\d+)?\\s*(g|kg|ml|l)\\b/g,"").replace(/\\s+/g," ").trim();
+ const norm=x=>searchNorm(x).replace(/\b(migros|carrefour|a101|sok|bim|tarim kredi|tk anadolu)\b/g,"").replace(/\b\d+(?:[.,]\d+)?\s*(g|kg|ml|l)\b/g,"").replace(/\s+/g," ").trim();
  return norm(a.productName)===norm(b.productName);
 }
 function renderProducts(){
