@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const registry = JSON.parse(await readFile("data/source-registry.json", "utf8"));
 const oldOffers = JSON.parse(await readFile("data/offers.json", "utf8"));
-const report = { checkedAt: new Date().toISOString(), strategy: "official-sitemap-category-product-pages", limits: { maxProductPagesPerRetailer: 180, concurrency: 3 }, sources: [] };
+const report = { checkedAt: new Date().toISOString(), strategy: "official-sitemap-category-product-pages", limits: { maxProductPagesPerRetailer: 300, maxSitemaps: 40, concurrency: 3 }, sources: [] };
 const UA = "MarketRadarPublicPriceReader/2.0 (+https://volkancildir.github.io/Market-Radar/)";
 const MAX_HTML = 8_000_000;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -48,6 +48,33 @@ function walkJsonLd(node, out, pageUrl) {
   }
   for (const value of Object.values(node)) if (value && typeof value === "object") walkJsonLd(value, out, pageUrl);
 }
+function pageMeta(html, key) {
+  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\function extractProducts(html, pageUrl) {");
+  const a = html.match(new RegExp("<meta[^>]+(?:property|name)=[\"']" + escaped + "[\"'][^>]+content=[\"']([^\"']+)[\"']", "i"));
+  if (a) return a[1];
+  return html.match(new RegExp("<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+(?:property|name)=[\"']" + escaped + "[\"']", "i"))?.[1] ?? null;
+}
+function visibleProductPrice(html, pageUrl) {
+  const path = new URL(pageUrl).pathname;
+  if (!/(?:\\/urun\\/|\\/product\\/|(?:_p-|[-_]p\\d{4,}|-p-[a-z0-9]{4,}))/i.test(path)) return null;
+  const h1 = html.match(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/i);
+  const name = cleanText(h1?.[1] ?? pageMeta(html, "og:title") ?? pageMeta(html, "twitter:title"));
+  if (!name) return null;
+  const start = h1 ? html.indexOf(h1[0]) : 0;
+  const region = html.slice(Math.max(0, start), Math.max(0, start) + 7000)
+    .replace(/<script\\b[\\s\\S]*?<\\/script>/gi, " ")
+    .replace(/<style\\b[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/\\s+/g, " ");
+  const priceMatch = region.match(/(?:₺|TL)\\s*([0-9][0-9.,]*)|([0-9][0-9.,]*)\\s*(?:₺|TL)\\b/i);
+  const price = parsePrice(priceMatch?.[1] ?? priceMatch?.[2]);
+  if (!price) return null;
+  const image = pageMeta(html, "og:image") ?? html.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1] ?? null;
+  const sku = path.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;
+  return { name, price, currency: "TRY", sku, brand: null, image, url: pageUrl, sourceMethod: "visible-product-price" };
+}
 function extractProducts(html, pageUrl) {
   const found = [];
   for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
@@ -73,7 +100,7 @@ function extractProducts(html, pageUrl) {
     const currency = String(meta("product:price:currency") ?? meta("og:price:currency") ?? "TRY").toUpperCase();
     if (name && price && currency === "TRY" && !found.some(x => x.name === name && x.price === price)) found.push({ name, price, currency, sku: meta("product:retailer_item_id"), brand: null, image: meta("og:image"), url: pageUrl, sourceMethod: "open-graph-product-price" });
   }
-  return found.filter(x => x.name && x.price > 0);
+  const visible = visibleProductPrice(html, pageUrl);\n  if (visible && !found.some(x => x.name === visible.name && x.price === visible.price)) found.push(visible);\n  const fallbackImage = pageMeta(html, "og:image");\n  if (fallbackImage) for (const item of found) if (!item.image) item.image = fallbackImage;\n  const pathSku = new URL(pageUrl).pathname.match(/(?:-p-|_p-)([a-z0-9]+)$/i)?.[1] ?? null;\n  if (pathSku) for (const item of found) if (!item.sku) item.sku = pathSku;\n  return found.filter(x => x.name && x.price > 0);
 }
 
 function extractProductLinks(html, pageUrl) {
@@ -99,7 +126,7 @@ async function discoverSitemapUrls(baseUrl, row) {
   const origin = new URL(baseUrl).origin;
   const queue = [origin + "/robots.txt", origin + "/sitemap.xml", origin + "/sitemap_index.xml"];
   const visited = new Set(), productUrls = new Set();
-  while (queue.length && visited.size < 12) {
+  while (queue.length && visited.size < report.limits.maxSitemaps) {
     const url = queue.shift();
     if (visited.has(url)) continue;
     visited.add(url);
@@ -116,7 +143,7 @@ async function discoverSitemapUrls(baseUrl, row) {
         const next = absoluteUrl(cleanText(m[1]), origin);
         if (!next || new URL(next).origin !== origin) continue;
         if (/\.xml(?:\?|$)/i.test(new URL(next).pathname)) queue.push(next);
-        else if (/\/(?:urun|product|p)\//i.test(new URL(next).pathname) || /(?:_p-|[-_]p\d{5,}|-p-\d{5,})/i.test(new URL(next).pathname)) productUrls.add(next);
+        else if (/\/(?:urun|product|p)\//i.test(new URL(next).pathname) || /(?:_p-|[-_]p\d{5,}|-p-[a-z0-9]{4,}|-p[a-z0-9]{4,})/i.test(new URL(next).pathname)) productUrls.add(next);
       }
     } catch (error) { row.discoveryWarnings.push({ url, error: String(error.message ?? error) }); }
   }
@@ -139,12 +166,12 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
     market: retailer.name, productName: p.name, packSize: packFromName(p.name), sourceSku: p.sku ?? null, brand: p.brand ?? null,
     imageUrl: absoluteUrl(p.image, pageUrl), price: p.price, originalPrice: null, currency: "TRY", priceType: "normal",
     sourceUrl: productUrl, checkedAt, region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı", district: null,
-    sourceMethod: p.sourceMethod, sourceNote: "Resmî alan adında herkese açık ürün sayfasındaki yapılandırılmış ürün/fiyat alanından alındı.",
+    sourceMethod: p.sourceMethod, sourceNote: "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
     verification: "official-structured-data", automatedRefresh: "public-catalog-crawl"
   };
 }
 
-const nextOffers = oldOffers.filter(o => !String(o.automatedRefresh ?? "").startsWith("public-catalog-crawl"));
+const nextOffers = [...oldOffers];
 for (const retailer of registry.retailers) {
   const seed = retailer.fetchUrl ?? retailer.officialUrl;
   const row = { id: retailer.id, name: retailer.name, seedUrl: seed, status: "started", httpStatus: null, sitemapUrlsFound: 0, pagesAttempted: 0, pagesRead: 0, productsFound: 0, added: 0, blocked: 0, errors: [], discoveryWarnings: [] };
@@ -176,9 +203,9 @@ for (const retailer of registry.retailers) {
     for (const page of pages) {
       if (page.error) { row.errors.push({ url: page.url, status: page.status, error: page.error }); continue; }
       for (const p of page.products) {
-        const nameKey = String(p.name).toLocaleLowerCase("tr").replace(/\\s+/g, " ").trim();
+        const nameKey = String(p.name).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
         const skuKey = String(p.sku ?? "").toLocaleLowerCase("tr");
-        const duplicateIndex = nextOffers.findIndex(o => o.market === retailer.name && ((skuKey && String(o.sourceSku ?? "").toLocaleLowerCase("tr") === skuKey) || String(o.productName).toLocaleLowerCase("tr").replace(/\\s+/g, " ").trim() === nameKey));
+        const duplicateIndex = nextOffers.findIndex(o => o.market === retailer.name && ((skuKey && String(o.sourceSku ?? "").toLocaleLowerCase("tr") === skuKey) || String(o.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() === nameKey));
         const incoming = toOffer(retailer, p, page.url, checkedAt);
         if (duplicateIndex >= 0) {
           const existing = nextOffers[duplicateIndex];
