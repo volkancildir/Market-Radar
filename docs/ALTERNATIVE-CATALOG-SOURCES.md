@@ -11,6 +11,12 @@ Resmî market sayfalarına doğrudan erişim 403/429 ile sınırlandığında Ma
 
 Migros, BİM ve Tarım Kredi için mevcut resmî sayfa toplayıcısı birincil kaynak olmaya devam eder. Bu kaynaklar için üçüncü taraf alternatif entegrasyon henüz etkinleştirilmedi.
 
+## Sağlayıcı dokümanları
+- [Getir ve GetirBüyük](https://reefapi.com/getir-api)
+- [A101 Kapıda](https://reefapi.com/docs/a101)
+- [CarrefourSA](https://reefapi.com/docs/carrefoursa)
+- [ŞOK Market](https://reefapi.com/tr/sok-api)
+
 ## API anahtarı ekleme
 1. ReefAPI hesabı açıp ücretsiz deneme anahtarını oluştur.
 2. GitHub deposunda **Settings → Secrets and variables → Actions → New repository secret** yoluna git.
