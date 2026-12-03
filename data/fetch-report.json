@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-03T11:20:18.802Z",
+  "checkedAt": "2026-12-03T11:21:06.578Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
-    "maxSitemaps": 80,
+    "maxSitemaps": 120,
     "concurrency": 3
   },
   "sources": [
@@ -24,7 +24,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 41,
-      "lastAttemptAt": "2026-12-03T11:20:18.805Z",
+      "lastAttemptAt": "2026-12-03T11:21:06.581Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -69,7 +69,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-03T11:20:28.935Z",
+      "lastAttemptAt": "2026-12-03T11:21:15.399Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -105,7 +105,7 @@
       "blocked": 7,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-03T11:20:29.382Z",
+      "lastAttemptAt": "2026-12-03T11:21:15.814Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -170,7 +170,7 @@
       "blocked": 6,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-03T11:20:30.706Z",
+      "lastAttemptAt": "2026-12-03T11:21:17.166Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -226,7 +226,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-03T11:20:31.688Z",
+      "lastAttemptAt": "2026-12-03T11:21:17.929Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -272,7 +272,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-03T11:20:33.132Z",
+      "lastAttemptAt": "2026-12-03T11:21:19.453Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
