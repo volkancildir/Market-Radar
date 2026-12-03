@@ -15,6 +15,7 @@ Migros, CarrefourSA, A101, ŞOK, BİM, Happy Center, Bizim Toptan ve Tarım Kred
 ## Dosyalar
 - `index.html`: sıfırdan oluşturulmuş mobil uyumlu arayüz.
 - `data/offers.json`: resmî kaynak sayfalarında görülen fiyat kayıtları.
+- `data/observed-offers.json`: A101, ŞOK ve CarrefourSA resmî kataloglarından web üzerinden doğrulanıp elle kaydedilen ilk 102 ürün-fiyat gözlemi; koşullu/kartlı fiyatlar ayrı işaretlenir. Bu dosya otomatik tarama değildir ve her kayıt kaynak sayfasına bağlanır.
 - `data/source-registry.json`: sekiz marketin kaynak ve erişim durumu.
 - `data/fetch-report.json`: otomatik kaynak kontrolünün son raporu.
 - TÜBİTAK Market Fiyatı (https://marketfiyati.org.tr/): altı seçili market için şube bazlı kamu fiyatlarını kontrol etmek üzere resmî referans bağlantısı; API entegrasyonu belgelenmiş ve izinli erişim doğrulanana kadar etkin değildir.
