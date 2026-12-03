@@ -88,7 +88,7 @@
       ]
     }
   ],
-  "implementationGate": "Retailer sites: public pages only, stop after first 403/429 per market and do not evade access controls. Getir: ReefAPI key stored only as GitHub Actions secret REEFAPI_KEY; Getir and GetirBüyük are distinct catalogues. Third-party/community prices are labeled separately from official retailer prices. No guessed prices.",
+  "implementationGate": "Retailer sites: public pages only, stop after first 403/429 per market and do not evade access controls. Third-party catalogue API calls are disabled until REEFAPI_KEY is configured. Provider data is labeled separately from official retailer prices. Daily full catalogue sweep; Getir/GetirBüyük discount refresh alternates every 15 minutes. No guessed prices.",
   "publicPricePlatform": {
     "name": "TÜBİTAK Market Fiyatı",
     "url": "https://marketfiyati.org.tr/",
@@ -107,16 +107,65 @@
   },
   "externalCatalogSources": [
     {
+      "id": "a101-api",
+      "name": "A101 Kapıda",
+      "provider": "ReefAPI",
+      "providerType": "third-party-public-catalogue",
+      "integrationStatus": "api_key_required",
+      "refresh": "daily search sweep; official direct pages remain primary",
+      "sourceScope": "A101 Kapıda default online store; not every physical-store-only product",
+      "priceFields": [
+        "shelf price",
+        "struck price",
+        "conditional basket offer",
+        "multi-buy offer"
+      ],
+      "officialApi": false,
+      "note": "Basket and multi-buy prices remain separate conditional offers; do not merge with shelf price."
+    },
+    {
+      "id": "carrefoursa-api",
+      "name": "CarrefourSA",
+      "provider": "ReefAPI",
+      "providerType": "third-party-public-catalogue",
+      "integrationStatus": "api_key_required",
+      "refresh": "daily search sweep; official direct pages remain primary",
+      "sourceScope": "Public online catalogue; delivery-address scope not guaranteed",
+      "priceFields": [
+        "regular price",
+        "CarrefourSA Kart member price",
+        "unit price"
+      ],
+      "officialApi": false,
+      "note": "CarrefourSA Kart price is stored as a separate offer with the card condition."
+    },
+    {
+      "id": "sok-api",
+      "name": "ŞOK",
+      "provider": "ReefAPI",
+      "providerType": "third-party-public-catalogue",
+      "integrationStatus": "api_key_required",
+      "refresh": "daily search sweep; official direct pages remain primary",
+      "sourceScope": "Provider's default online store; store_id recorded when returned",
+      "priceFields": [
+        "shelf price",
+        "discounted price",
+        "store code"
+      ],
+      "officialApi": false,
+      "note": "Prices are not assumed universal across all branches; store code remains attached."
+    },
+    {
       "id": "getir",
       "name": "Getir",
       "provider": "ReefAPI",
       "providerType": "third-party-public-catalogue",
       "service": "getir",
       "integrationStatus": "api_key_required",
-      "refresh": "full catalogue every 6 hours; discounted products every 15 minutes",
+      "refresh": "full catalogue daily; deals on alternating 15-minute refreshes",
       "officialApi": false,
       "priceScope": "public service-wide catalogue; not address or store specific",
-      "note": "Getir fiyatları GetirBüyük'ten ayrı tutulur. Provider ücret/limitleri uygulanır; Getir ile resmî ortaklık iddiası yoktur."
+      "note": "Getir prices remain separate from GetirBüyük. Public service-wide price only."
     },
     {
       "id": "getir-buyuk",
@@ -125,10 +174,10 @@
       "providerType": "third-party-public-catalogue",
       "service": "buyuk",
       "integrationStatus": "api_key_required",
-      "refresh": "full catalogue every 6 hours; discounted products every 15 minutes",
+      "refresh": "full catalogue daily; deals on alternating 15-minute refreshes",
       "officialApi": false,
       "priceScope": "public service-wide catalogue; not address or store specific",
-      "note": "Getir fiyatları GetirBüyük'ten ayrı tutulur. Provider ücret/limitleri uygulanır; Getir ile resmî ortaklık iddiası yoktur."
+      "note": "Getir prices remain separate from GetirBüyük. Public service-wide price only."
     },
     {
       "id": "open-food-facts",
