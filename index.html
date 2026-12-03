@@ -32,7 +32,7 @@ function saveLocation(){const value=document.getElementById("districtChoice").va
 function changeLocation(value){if(!value)return;selectedLocation=value;try{localStorage.setItem(LOCATION_KEY,JSON.stringify({province:"İstanbul",district:value,updatedAt:new Date().toISOString()}));}catch(e){}syncLocationUI();toast("Konum güncellendi: "+value);}
 const money=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(n);
 function catFor(n){
- const v=String(n||"").toLocaleLowerCase("tr").replace(/[ıİ]/g,"i").replace(/\s+/g," ").trim();
+ const v=String(n||"").toLocaleLowerCase("tr").replace(/\s+/g," ").trim();
  const has=(re)=>{
   const source=re.source.replace(/\\b/g,"");
   return new RegExp("(^|[^a-z0-9çğıöşü])(?:"+source+")(?=$|[^a-z0-9çğıöşü])",re.flags).test(v);
