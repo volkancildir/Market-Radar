@@ -29,12 +29,12 @@ for(const [i,o] of offers.entries()){
  assert.ok(typeof o.productName==="string"&&o.productName.trim(),at+" ürün adı boş");
  assert.ok(typeof o.price==="number"&&Number.isFinite(o.price)&&o.price>0,at+" fiyat geçersiz");
  assert.equal(o.currency,"TRY",at+" para birimi TRY olmalı");
- assert.ok(["normal","indirimli","kartli","kosullu","paket"].includes(o.priceType),at+" fiyat türü geçersiz");
+ assert.ok(["normal","indirimli","kartli","kosullu","paket","aktuel"].includes(o.priceType),at+" fiyat türü geçersiz");
  assert.ok(!Number.isNaN(Date.parse(o.checkedAt)),at+" kontrol tarihi geçersiz");
  const u=new URL(o.sourceUrl);
  assert.equal(u.protocol,"https:",at+" kaynak HTTPS olmalı");
  assert.ok(hosts[o.market].includes(u.hostname),at+" kaynak resmî market alan adı değil");
- assert.ok(o.sourceMethod&&o.sourceNote,at+" veri kökeni açıklanmalı");
+ assert.ok(o.sourceMethod&&o.sourceNote,at+" veri kökeni açıklanmalı");\n assert.ok(["official-page-observed","official-structured-data"].includes(o.verification),at+" doğrulama yöntemi belirtilmeli");
  const k=[o.market,o.productName,o.packSize||"",o.price,o.sourceUrl].join("|");
  assert.ok(!seen.has(k),at+" yinelenen fiyat kaydı");seen.add(k);
 }
