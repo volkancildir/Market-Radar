@@ -260,6 +260,26 @@ function extractProductLinks(html, pageUrl) {
   return [...links];
 }
 
+function extractCatalogPageLinks(html, pageUrl) {
+  const origin = new URL(pageUrl).origin;
+  const host = new URL(pageUrl).hostname;
+  const found = new Set();
+  for (const m of html.matchAll(/<a\\b([^>]*)href=["']([^"'#]+)["']([^>]*)>/gi)) {
+    const attrs = m[1] + " " + m[3];
+    const href = absoluteUrl(m[2], pageUrl);
+    if (!href || new URL(href).origin !== origin) continue;
+    const u = new URL(href), path = u.pathname;
+    const isProduct = /\\/(?:urun|product|p)\\//i.test(path) || /(?:_p-[a-z0-9]{4,}|-p-[a-z0-9]{4,})/i.test(path);
+    if (isProduct) continue;
+    const isPagination = /(?:^|[?&])(?:page|p|currentPage|pageNo|sayfa|offset|startIndex)=/i.test(u.search) || /rel=["']?next/i.test(attrs);
+    const isA101Category = host.endsWith("a101.com.tr") && /^\\/kapida\\/(?!product(?:[/?]|$)|search(?:[/?]|$)|kampanyalar)/i.test(path);
+    const isSokCategory = host.endsWith("sokmarket.com.tr") && /-(?:c|sgrp|pgrp)-[a-z0-9-]+$/i.test(path);
+    const isCarrefourCategory = host.endsWith("carrefoursa.com") && (/\\/c\\/\\d+\\/?$/i.test(path) || /-c-\\d+\\/?$/i.test(path));
+    if (isPagination || isA101Category || isSokCategory || isCarrefourCategory) found.add(u.href);
+  }
+  return [...found];
+}
+
 async function request(url, accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8") {
   const response = await fetch(url, { headers: { "user-agent": UA, accept }, signal: AbortSignal.timeout(12000), redirect: "follow" });
   if (!response.ok) throw Object.assign(new Error("HTTP " + response.status), { status: response.status });
@@ -384,13 +404,38 @@ for (const retailer of registry.retailers) {
     });
     let pages = await readPages(pageUrls);
     const categoryLinks = new Set();
+    const catalogPageUrls = new Set();
     if (!incrementalMode) {
       for (const page of pages) {
-        if (page.html && (seeds.includes(page.url) || /\/(?:kategori|category|c|kapida)\//i.test(new URL(page.url).pathname))) {
-          for (const link of extractProductLinks(page.html, page.url)) if (!urls.has(link)) categoryLinks.add(link);
+        if (!page.html) continue;
+        for (const link of extractCatalogPageLinks(page.html, page.url)) {
+          if (!urls.has(link) && !pageUrls.includes(link)) catalogPageUrls.add(link);
         }
       }
-      const remaining = Math.max(0, report.limits.maxProductPagesPerRetailer + seeds.length - pages.length);
+      const visitedCatalogPages = new Set(pageUrls);
+      let frontier = [...catalogPageUrls];
+      let catalogPagesRead = 0;
+      while (frontier.length && pages.length < report.limits.maxProductPagesPerRetailer) {
+        const batch = frontier.filter(url => !visitedCatalogPages.has(url))
+          .slice(0, Math.min(250, report.limits.maxProductPagesPerRetailer - pages.length));
+        if (!batch.length) break;
+        for (const url of batch) visitedCatalogPages.add(url);
+        const categoryPages = await readPages(batch);
+        pages = pages.concat(categoryPages);
+        catalogPagesRead += categoryPages.length;
+        const nextFrontier = new Set();
+        for (const page of categoryPages) {
+          if (!page.html) continue;
+          for (const link of extractProductLinks(page.html, page.url)) if (!urls.has(link)) categoryLinks.add(link);
+          for (const link of extractCatalogPageLinks(page.html, page.url)) {
+            if (!visitedCatalogPages.has(link) && !urls.has(link)) nextFrontier.add(link);
+          }
+        }
+        frontier = [...nextFrontier];
+      }
+      row.catalogPagesDiscovered = catalogPageUrls.size;
+      row.catalogPagesRead = catalogPagesRead;
+      const remaining = Math.max(0, report.limits.maxProductPagesPerRetailer - pages.length);
       const extraUrls = [...categoryLinks].slice(0, remaining);
       if (extraUrls.length) pages = pages.concat(await readPages(extraUrls));
     }
