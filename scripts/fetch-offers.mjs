@@ -114,7 +114,8 @@ function extractCatalogCardProducts(html, pageUrl) {
       if (!name || name.length < 4 || !price || /AKTÜEL ÜRÜNLER|İNDİRİM|BİM’E ÖZEL MARKALAR/i.test(name)) continue;
       const previous = headings[i - 1];
       const brand = previous && start - previous.index < 220 ? cleanText(previous[1]) : null;
-      const image = block.match(/<img[^>]+(?:src|data-src|data-lazy-src)=["']([^"']+)["']/i)?.[1] ?? null;
+      const imageRaw = block.match(/<img[^>]+(?:src|data-src|data-lazy-src)=["']([^"']+)["']/i)?.[1] ?? null;
+      const image = imageRaw && !/^(?:null|undefined|#|about:blank)$/i.test(imageRaw.trim()) ? imageRaw : null;
       const href = block.match(/<a\b[^>]*href=["']([^"']+)["']/i)?.[1] ?? null;
       results.push({
         name: brand && brand.length < 35 && brand !== name ? brand + " " + name : name,
@@ -126,13 +127,14 @@ function extractCatalogCardProducts(html, pageUrl) {
   }
   if (host === "www.tkkoop.com.tr" && new URL(pageUrl).pathname === "/") {
     for (const anchor of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
-      const label = cleanText(anchor[2]).replace(/(\d+[,.])\s+(\d{2})(?=\s*TL\b)/gi, "$1$2");
-      const match = label.match(/([0-9][0-9.,]*)\s*TL\b/i);
+      const label = cleanText(anchor[2]).replace(/(\d+)[,.]\s*(\d{2})\s*(?=TL\b)/gi, "$1.$2 ");
+      const match = label.match(/(\d{1,3}(?:\.\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)\s*TL\b/i);
       const price = parsePrice(match?.[1]);
-      const name = cleanText(label.replace(match?.[0] ?? "", ""));
+      const name = cleanText(label.replace(match?.[0] ?? "", "")).replace(/[|·–-]+\s*$/, "").trim();
       if (!price || name.length < 7 || /BÜLTENİ İNDİR|ÜRÜNLERİNİ GÖR/i.test(name)) continue;
       const href = anchor[1].match(/\bhref=["']([^"']+)["']/i)?.[1] ?? null;
-      const image = anchor[2].match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1] ?? null;
+      const imageRaw = anchor[2].match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1] ?? null;
+      const image = imageRaw && !/^(?:null|undefined|#|about:blank)$/i.test(imageRaw.trim()) ? imageRaw : null;
       results.push({
         name, price, currency: "TRY", sku: null, brand: null, image,
         url: absoluteUrl(href, pageUrl) ?? pageUrl,
