@@ -265,14 +265,15 @@ function renderBasket(){
 function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",1600)}
 async function init(){
  try{
-  const [a,b,l,r,t]=await Promise.all([
+  const [a,b,l,r,t,o]=await Promise.all([
    fetch("data/offers.json").then(r=>r.json()),
    fetch("data/source-registry.json").then(r=>r.json()),
    fetch("data/locations.json").then(r=>r.json()),
    fetch("data/fetch-report.json").then(r=>r.json()).catch(()=>({sources:[]})),
-   fetch("data/categories.json").then(r=>r.json()).catch(()=>({categories:[]}))
+   fetch("data/categories.json").then(r=>r.json()).catch(()=>({categories:[]})),
+   fetch("data/observed-offers.json").then(r=>r.json()).then(x=>x.records||[]).catch(()=>[])
   ]);
-  offers=a.filter(x=>["official-structured-data","official-page-observed"].includes(x.verification)&&String(x.automatedRefresh||"").startsWith("public-"));registry=b;sourceReport=r;taxonomy=t.categories||[];renderCategoryList();renderMarkets();renderProducts();
+  offers=a.concat(o).filter(x=>["official-structured-data","official-page-observed"].includes(x.verification)&&String(x.automatedRefresh||"").startsWith("public-"));registry=b;sourceReport=r;taxonomy=t.categories||[];renderCategoryList();renderMarkets();renderProducts();
   const failed=(r.sources||[]).filter(x=>x.status==="fetch_failed").map(x=>x.name);
   const noSchema=(r.sources||[]).filter(x=>x.status==="page_reached_no_public_product_schema").map(x=>x.name);
   const readable=(r.sources||[]).filter(x=>x.status==="structured_products_found").map(x=>x.name);
