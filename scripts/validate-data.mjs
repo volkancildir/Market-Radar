@@ -41,6 +41,13 @@ for (const [name, expected] of [
  ["Biscolata Stix Sütlü 40 G","atistirmalik"],
  ["Pol's Freeze Fresh Tropikal Muz 20 G","atistirmalik"],
  ["Uno Grissuno Yulaflı Karabuğdaylı 150 G","firin-hazir"],
+ ["Aly Taco Shells 135 G","firin-hazir"],
+ ["Pesotti Kedidili 200 G","firin-hazir"],
+ ["Migros Profiterollü Pasta 580 G","firin-hazir"],
+ ["Coquette San Sebastian Cheesecake Kavanozda 180 G","firin-hazir"],
+ ["Unİstanbul 3 Yapraklı Yufka 500 G","firin-hazir"],
+ ["Çerezza Dev Yer Fıstıklı Mısır Çerezi Parti Boy 145 G","atistirmalik"],
+
  ["Untad Çavdar Ekmeği 500 G","firin-hazir"],
  ["Unabella Tortilla Sade 15 Cm 330 G","firin-hazir"],
 
