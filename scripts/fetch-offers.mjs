@@ -122,8 +122,7 @@ function extractCatalogCardProducts(html, pageUrl) {
       const originalPrice = prices[1] ? parsePrice(prices[1][1]) : null;
       const conditional = /TL\s*Sepette/i.test(label);
       const discounted = /%\s*\d+\s*İNDİRİM/i.test(label);
-      const imageRaw = anchor[2].match(/<img\b[^>]*(?:data-src|data-original|src)=["']([^"']+)["']/i)?.[1] ?? null;
-      const image = imageRaw && !/(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(imageRaw) ? imageRaw : null;
+      const image = findProductImage(anchor[2], pageUrl, name, href.match(/_p-(\d+)/i)?.[1] ?? null);
       results.push({
         name, price, originalPrice, currency: "TRY", sku: href.match(/_p-(\d+)/i)?.[1] ?? null,
         brand: null, image, url: absoluteUrl(href, pageUrl) ?? pageUrl,
@@ -142,9 +141,9 @@ function extractCatalogCardProducts(html, pageUrl) {
       if (!price) continue;
       const name = cleanText(label.slice(0, match.index)).replace(/[|·–-]+\s*$/, "").trim();
       if (name.length < 5 || /^(?:Ürünler|Kampanyalar|Mağaza Bul)$/i.test(name)) continue;
-      const imageRaw = anchor[2].match(/<img\b[^>]*(?:data-zoom-image|data-original|data-src|data-lazy-src|src)=["']([^"']+)["']/i)?.[1] ?? null;
+      const image = findProductImage(anchor[2], pageUrl, name);
       results.push({
-        name, price, currency: "TRY", sku: null, brand: null, image: imageRaw,
+        name, price, currency: "TRY", sku: null, brand: null, image,
         url: absoluteUrl(href, pageUrl) ?? pageUrl,
         sourceMethod: /\/haftalik-kampanyalar\//i.test(new URL(pageUrl).pathname) ? "official-weekly-campaign-card" : "official-homepage-product-card",
         priceType: /\/haftalik-kampanyalar\//i.test(new URL(pageUrl).pathname) ? "aktuel" : "normal"
