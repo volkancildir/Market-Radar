@@ -1,5 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { extractEmbeddedCatalogProducts, extractRetailerCategoryLinks, isRetailerProductUrl } from "./retailer-adapters.mjs";
+import { extractBimAktuelProducts, extractEmbeddedCatalogProducts, extractRetailerCategoryLinks, isRetailerProductUrl } from "./retailer-adapters.mjs";
 import { findProductImage, normalizeProductImage } from "./product-images.mjs";
 
 const registry = JSON.parse(await readFile("data/source-registry.json", "utf8"));
@@ -150,43 +150,6 @@ function extractCatalogCardProducts(html, pageUrl) {
       });
     }
   }
-  if (host === "www.bim.com.tr" && (new URL(pageUrl).pathname === "/" || /\/default$/i.test(new URL(pageUrl).pathname) || /\/Categories\/100\/aktuel-urunler\.aspx$/i.test(new URL(pageUrl).pathname))) {
-    const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)];
-    for (let i = 0; i < headings.length; i++) {
-      const start = headings[i].index;
-      const end = headings[i + 1]?.index ?? html.length;
-      const block = html.slice(start, end);
-      const text = cleanText(block.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " "));
-      const name = cleanText(headings[i][1]);
-      if (!name || name.length < 4 || /AKTÜEL ÜRÜNLER|İNDİRİM|BİM’E ÖZEL MARKALAR/i.test(name)) continue;
-      const matchingAnchor = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)]
-        .find(a => cleanText(a[2]).toLocaleLowerCase("tr").includes(name.toLocaleLowerCase("tr")));
-      const cardText = matchingAnchor ? cleanText(matchingAnchor[2]) : text;
-      const packSize = cardText.match(/\b\d+(?:[.,]\d+)?\s?(?:kg|gr|g|ml|lt|l|adet)\b/i)?.[0] ?? null;
-      const priceMatches = [...cardText.matchAll(/([0-9][0-9.,\s]*)\s*(?:₺|TL)(?![A-Za-z])/gi)];
-      const discountCatalogue = /(?:^|[?&])Bim_AktuelTarihKey=\d+/i.test(new URL(pageUrl).search);
-      const firstListedPrice = parsePrice(priceMatches[0]?.[1]);
-      const lastListedPrice = parsePrice(priceMatches.at(-1)?.[1]);
-      const hasDiscountPair = discountCatalogue && priceMatches.length >= 2 && firstListedPrice && lastListedPrice && firstListedPrice > lastListedPrice;
-      const price = hasDiscountPair ? lastListedPrice : firstListedPrice;
-      const originalPrice = hasDiscountPair ? firstListedPrice : null;
-      if (!price) continue;
-      const previous = headings[i - 1];
-      const brand = previous && start - previous.index < 220 ? cleanText(previous[1]) : null;
-      // BİM's public aktüel markup does not reliably bind the image asset to the named product.
-      // Keep the price and catalogue page, but do not publish a potentially mismatched image.
-      const image = null;
-      const href = matchingAnchor?.[1].match(/\bhref=["']([^"']+)["']/i)?.[1] ?? null;
-      const productPageUrl = href && href.trim() !== "#" ? absoluteUrl(href, pageUrl) : pageUrl;
-      results.push({
-        name: brand && brand.length < 35 && brand !== name ? brand + " " + name : name,
-        price, originalPrice, packSize, currency: "TRY", sku: null, brand, image,
-        url: productPageUrl ?? pageUrl,
-        sourceMethod: discountCatalogue ? "official-discount-catalogue" : "official-aktuel-catalogue",
-        priceType: discountCatalogue ? (hasDiscountPair ? "indirimli" : "normal") : "aktuel"
-      });
-    }
-  }
   if (host === "www.tkkoop.com.tr" && new URL(pageUrl).pathname === "/") {
     for (const anchor of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
       const label = cleanText(anchor[2]).replace(/(\d+)[,.]\s*(\d{2})\s*(?=TL\b)/gi, "$1.$2 ");
@@ -246,6 +209,12 @@ function extractProducts(html, pageUrl) {
   const retailerId = retailerIdForHost(new URL(pageUrl).hostname);
   for (const item of extractEmbeddedCatalogProducts(html, pageUrl, retailerId)) {
     if (!found.some(x => x.name === item.name && x.price === item.price && (x.sku || x.url) === (item.sku || item.url))) found.push(item);
+  }
+  // BİM has a dedicated server-rendered product-card structure; it carries the exact brand, size, price, image and product URL.
+  if (retailerId === "bim") {
+    for (const item of extractBimAktuelProducts(html, pageUrl)) {
+      if (!found.some(x => (item.sku && String(x.sku ?? "") === item.sku) || (x.name === item.name && x.price === item.price))) found.push(item);
+    }
   }
   // Generic text scraping can mistake instalments or unit prices for shelf prices; require structured or retailer-specific card data.
   for (const card of extractCatalogCardProducts(html, pageUrl)) {
@@ -370,7 +339,7 @@ function toOffer(retailer, p, pageUrl, checkedAt) {
     market: retailer.name, productName: p.name, packSize: p.packSize ?? packFromProduct(p.name, productUrl), sourceSku: p.sku ?? null, brand: p.brand ?? null,
     imageUrl: normalizeProductImage(p.image, pageUrl), price: p.price, originalPrice: p.originalPrice ?? null, currency: "TRY", priceType: p.priceType ?? "normal",
     sourceUrl: productUrl, checkedAt, region: "Resmî sayfanın herkese açık görünümü; ilçe/şube kapsamı doğrulanmadı", district: null,
-    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün kartında görülen katalog fiyatı; mağaza stoğu ayrıca teyit edilmelidir." : p.sourceMethod === "official-discount-catalogue" ? "BİM resmî indirim kataloğunda görülen fiyat; normal fiyat ve indirimli fiyat ayrı alanlarda saklanır, kampanya süresi kontrol edilmelidir." : p.sourceMethod === "official-homepage-product-card" ? "Tarım Kredi resmî ana sayfasındaki ürün kartında görülen fiyat; şube bazında farklılık gösterebilir." : p.sourceMethod === "official-weekly-campaign-card" ? "Tarım Kredi resmî haftalık kampanya sayfasındaki fiyat; kampanya tarihleri içinde geçerlidir." : p.sourceMethod === "official-category-product-card" ? "A101 Kapıda resmî kategori kartında görülen fiyat; indirim ve sepet koşulları ayrı işaretlenmiştir." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
+    sourceMethod: p.sourceMethod, sourceNote: p.sourceMethod === "official-bim-aktuel-product-card" ? "BİM resmî aktüel ürün kartından marka, ürün adı, gramaj, fiyat ve görsel birlikte alındı; mağaza stoğu ayrıca teyit edilmelidir." : p.sourceMethod === "official-aktuel-catalogue" ? "BİM resmî aktüel ürün kartında görülen katalog fiyatı; mağaza stoğu ayrıca teyit edilmelidir." : p.sourceMethod === "official-discount-catalogue" ? "BİM resmî indirim kataloğunda görülen fiyat; normal fiyat ve indirimli fiyat ayrı alanlarda saklanır, kampanya süresi kontrol edilmelidir." : p.sourceMethod === "official-homepage-product-card" ? "Tarım Kredi resmî ana sayfasındaki ürün kartında görülen fiyat; şube bazında farklılık gösterebilir." : p.sourceMethod === "official-weekly-campaign-card" ? "Tarım Kredi resmî haftalık kampanya sayfasındaki fiyat; kampanya tarihleri içinde geçerlidir." : p.sourceMethod === "official-category-product-card" ? "A101 Kapıda resmî kategori kartında görülen fiyat; indirim ve sepet koşulları ayrı işaretlenmiştir." : "Resmî alan adında herkese açık ürün sayfasındaki ürün ve fiyat alanından alındı.", priceObservedAt: checkedAt, lastSeenAt: checkedAt,
     verification: ["jsonld-product-offer","schema-microdata-product-offer","open-graph-product-price"].includes(p.sourceMethod) ? "official-structured-data" : "official-page-observed", automatedRefresh: "public-catalog-crawl"
   };
 }
