@@ -28,6 +28,22 @@ assert.ok(categoryFn, "Category classifier must be present.");
 const classify = new Script(categoryFn + "; catFor").runInNewContext();
 for (const [name, expected] of [
  ["Cif Krem Temizleyici 750 ml","temizlik"],
+ ["Cappy %100 Elma Suyu Karton Kutu 1 L","icecek"],
+ ["Dimes Sıkma Portakal Suyu 250 Ml","icecek"],
+ ["Fersan Elma Suyu Konsantresi 340 G","temel-gida"],
+ ["Aknaz Yarım Yağlı Eritme Peyniri","sut-kahvalti"],
+ ["Hasmandıra Klasik İnek Peyniri 300 G","sut-kahvalti"],
+ ["Bind Activit Premium Bulaşık Makinesi Kapsül","temizlik"],
+ ["Sparx Winter Bulaşık Makinesi Kapsül","temizlik"],
+ ["Lay’s Fırınlanmış Yoğurtu & Mevsim Yeşillikli Süper Boy 110 G","atistirmalik"],
+ ["Doritos Twist Cheddar Peyniri Aromalı 115 G","atistirmalik"],
+ ["Eti Gong Pops Peynirli Acılı Mısır Patlaği 80 G","atistirmalik"],
+ ["Biscolata Stix Sütlü 40 G","atistirmalik"],
+ ["Pol's Freeze Fresh Tropikal Muz 20 G","atistirmalik"],
+ ["Uno Grissuno Yulaflı Karabuğdaylı 150 G","firin-hazir"],
+ ["Untad Çavdar Ekmeği 500 G","firin-hazir"],
+ ["Unabella Tortilla Sade 15 Cm 330 G","firin-hazir"],
+
  ["ROOC Meyve Sebze Bıçağı","ev-yasam"],
  ["Elma","meyve-sebze"],
  ["Taze Domates 1 Kg","meyve-sebze"],
