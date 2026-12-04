@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T01:58:14.388Z",
+  "checkedAt": "2026-12-04T21:38:48.822Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-04T01:58:14.401Z",
+      "lastAttemptAt": "2026-12-04T21:38:48.832Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Skittles Meyve Aromalı Şeker Kaplı Yumuşak Draje 38G",
-          "price": 49.95
+          "name": "Hasata Kadim Maş Fasulyesi 500 G",
+          "price": 89.95
         },
         {
-          "name": "Hamidiye Kaynak Suyu Pet 5 L",
-          "price": 36.5
+          "name": "Reis Royal Beyaz Kinoa 500 G",
+          "price": 291.95
         },
         {
-          "name": "Uludağ Frutti Elma Aromalı Mineralli Gazlı İçecek 200 Ml",
-          "price": 20.5
+          "name": "Atatürk Orman Çiftliği Türk Kahvesi 100 G",
+          "price": 95.5
         },
         {
-          "name": "Dimes Moments Sıkma Portakal Suyu Cam 700 Ml",
-          "price": 169.9
+          "name": "Kurukahveci Mehmet Efendi Türk Kahvesi 100 G",
+          "price": 110.95
         },
         {
-          "name": "Çıtır Fıstık Kg",
-          "price": 124.95
+          "name": "Kurukahveci Mehmet Efendi Türk Kahvesi 250 G",
+          "price": 329.95
         }
       ]
     },
@@ -75,7 +75,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-04T01:58:34.609Z",
+      "lastAttemptAt": "2026-12-04T21:39:09.484Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -112,7 +112,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-04T01:58:35.388Z",
+      "lastAttemptAt": "2026-12-04T21:39:10.220Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -153,7 +153,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-04T01:58:36.259Z",
+      "lastAttemptAt": "2026-12-04T21:39:11.087Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -186,11 +186,11 @@
       "pagesAttempted": 2,
       "pagesRead": 2,
       "productsFound": 134,
-      "added": 0,
+      "added": 65,
       "blocked": 0,
-      "newRecords": 0,
-      "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-04T01:58:37.119Z",
+      "newRecords": 65,
+      "updatedRecords": 69,
+      "lastAttemptAt": "2026-12-04T21:39:11.952Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -198,23 +198,23 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Tayaş Mini yum Meyve Sulu Yumuşak Şekerleme",
+          "name": "Meyve Sulu Yumuşak Şekerleme",
           "price": 159
         },
         {
-          "name": "Haribo Rubino Çilek Aromalı Marshmallow",
+          "name": "Çilek Aromalı Marshmallow",
           "price": 69
         },
         {
-          "name": "Ülker Yıldız Şekersiz Sakız Çeşitleri",
+          "name": "Şekersiz Sakız Çeşitleri",
           "price": 25
         },
         {
-          "name": "Bigbabol Karpuz Aromalı Balonlu Sakız",
+          "name": "Karpuz Aromalı Balonlu Sakız",
           "price": 12.5
         },
         {
-          "name": "Burcu Rende Domates",
+          "name": "Rende Domates",
           "price": 42.5
         }
       ]
@@ -237,7 +237,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-04T01:58:38.631Z",
+      "lastAttemptAt": "2026-12-04T21:39:13.532Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -268,17 +268,17 @@
     }
   ],
   "summary": {
-    "totalStoredObservations": 9262,
+    "totalStoredObservations": 9327,
     "byMarket": {
       "Migros": 8517,
       "CarrefourSA": 0,
       "A101": 0,
       "ŞOK": 0,
-      "BİM": 658,
+      "BİM": 723,
       "Tarım Kredi": 87
     },
     "refreshedThisRun": 271,
-    "newThisRun": 0,
-    "updatedThisRun": 271
+    "newThisRun": 65,
+    "updatedThisRun": 206
   }
 }
