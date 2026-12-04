@@ -1,12 +1,23 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { normalizeProductImage } from "./product-images.mjs";
 
 const API_BASE = "https://api.reefapi.com";
 const API_KEY = process.env.REEFAPI_KEY ?? "";
 const FETCH_MODE = process.env.FETCH_MODE === "incremental" ? "incremental" : "full";
 const FULL_SYNC_HOURS = Math.max(6, Number(process.env.REEFAPI_FULL_SYNC_HOURS || 24));
 const SERVICES = [{ key: "getir", market: "Getir" }, { key: "buyuk", market: "GetirBüyük" }];
-const SEARCH_TERMS = ["süt","peynir","yoğurt","yumurta","tereyağı","tavuk","et","balık","meyve","sebze","ekmek","makarna","pirinç","yağ","şeker","çay","kahve","su","bisküvi","çikolata","deterjan","temizlik","bebek bezi","kişisel bakım","kedi maması"];
+const SEARCH_TERMS = [
+  "süt","laktozsuz süt","UHT süt","yoğurt","süzme yoğurt","meyveli yoğurt","kefir","ayran","peynir","beyaz peynir","kaşar peynir","lor peyniri","labne","tereyağı","margarin","krema","yumurta",
+  "tavuk","tavuk göğsü","tavuk but","kanat","hindi","kıyma","dana eti","sucuk","salam","sosis","pastırma","balık","ton balığı",
+  "elma","muz","portakal","mandalina","limon","domates","salatalık","biber","patates","soğan","havuç","marul","yeşillik","mantar",
+  "ekmek","tost ekmeği","lavaş","yufka","simit","poğaça","un","pirinç","bulgur","mercimek","nohut","fasulye","makarna","erişte","yulaf","gevrek","müsli",
+  "ayçiçek yağı","zeytinyağı","şeker","tuz","salça","ketçap","mayonez","sos","sirke","baharat","reçel","bal","tahin","pekmez","zeytin",
+  "dondurulmuş sebze","dondurulmuş patates","pizza","mantı","börek","dondurma","bisküvi","gofret","çikolata","şekerleme","cips","kraker","kuruyemiş","kuru meyve","kek","pasta",
+  "su","maden suyu","soda","meyve suyu","gazlı içecek","soğuk çay","kahve","Türk kahvesi","filtre kahve","çay","bitki çayı","enerji içeceği",
+  "deterjan","bulaşık deterjanı","çamaşır deterjanı","yumuşatıcı","yüzey temizleyici","bulaşık makinesi tableti","çamaşır suyu","tuvalet kağıdı","kağıt havlu","peçete",
+  "şampuan","duş jeli","diş macunu","diş fırçası","sabun","deodorant","ıslak mendil","bebek bezi","bebek maması","kedi maması","köpek maması","kedi kumu"
+];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export function extractApiRows(payload) {
@@ -56,7 +67,7 @@ function makeOffer({ market, product, price, priceType, originalPrice, suffix = 
   const name = String(product?.title ?? product?.name ?? product?.short_name ?? "").replace(/\s+/g, " ").trim();
   const numericPrice = getPrice(price);
   if (name.length < 3 || !numericPrice || String(product?.currency ?? "TRY").toUpperCase() !== "TRY") return null;
-  const image = product?.image ?? product?.image_url ?? (Array.isArray(product?.images) ? product.images.find(x => typeof x === "string") : null);
+  const image = product?.image ?? product?.image_url ?? product?.thumbnail ?? product?.thumbnail_url ?? product?.main_image ?? product?.images ?? null;
   const sourceSku = productId ? productId + suffix : null;
   const category = typeof product?.category === "string" ? product.category : product?.category?.name ?? null;
   const sourceUrl = safeOfficialUrl(product?.url ?? product?.product_url, market, productId);
@@ -65,7 +76,7 @@ function makeOffer({ market, product, price, priceType, originalPrice, suffix = 
     id: "external-" + market.toLocaleLowerCase("tr").replace(/[^a-z0-9]+/g, "-") + "-" + (sourceSku || Buffer.from(name.toLocaleLowerCase("tr")).toString("base64url").slice(0, 20)),
     market, productName: name, packSize: getPack(product), sourceSku,
     barcode: product?.barcode ?? product?.ean ?? product?.gtin ?? product?.gtin13 ?? null,
-    brand: getBrand(product?.brand), imageUrl: typeof image === "string" ? image : image?.url ?? null,
+    brand: getBrand(product?.brand), imageUrl: normalizeProductImage(image, sourceUrl),
     price: numericPrice, originalPrice: getPrice(originalPrice) && getPrice(originalPrice) > numericPrice ? getPrice(originalPrice) : null,
     currency: "TRY", priceType,
     sourceUrl, checkedAt, priceObservedAt: checkedAt, lastSeenAt: checkedAt,
