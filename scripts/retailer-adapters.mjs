@@ -152,3 +152,70 @@ export function isRetailerProductUrl(url, retailerId) {
   if (retailerId === "tarim-kredi") return /\/urun\//i.test(path);
   return false;
 }
+
+
+function bimClean(value) {
+  return String(value ?? "")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\\s+/g, " ")
+    .trim();
+}
+
+function bimPrice(whole, cents) {
+  const lira = String(whole ?? "").replace(/[^0-9]/g, "");
+  const kurus = String(cents ?? "").replace(/[^0-9]/g, "");
+  if (!lira || !kurus) return null;
+  const price = Number(lira + "." + kurus.padStart(2, "0").slice(0, 2));
+  return Number.isFinite(price) && price > 0 ? price : null;
+}
+
+/**
+ * BİM's official Aktüel catalogue renders each priced product as a
+ * <div class="product ..."> card. The card itself binds brand, title,
+ * size, split TL price, image, product URL and BİM item ID.
+ */
+export function extractBimAktuelProducts(html, pageUrl) {
+  if (!/bim\\.com\\.tr$/i.test(new URL(pageUrl).hostname)) return [];
+  const output = [];
+  const blocks = String(html).split(/<div class="product /i).slice(1);
+  for (const block of blocks) {
+    const classes = block.slice(0, 180);
+    if (/^justImage\\b/i.test(classes)) continue;
+    const name = bimClean(block.match(/<h2 class="title">\\s*([\\s\\S]*?)\\s*<\\/h2>/i)?.[1]);
+    const whole = block.match(/class="text quantify">\\s*([^<]*)/i)?.[1];
+    const cents = block.match(/class="number">\\s*([^<]*)/i)?.[1];
+    const price = bimPrice(whole, cents);
+    if (!name || !price) continue;
+    const brand = bimClean(block.match(/<h2 class="subTitle">\\s*([\\s\\S]*?)\\s*<\\/h2>/i)?.[1]);
+    const size = bimClean(block.match(/class="gramajadet">\\s*•?\\s*([^<]*)/i)?.[1]);
+    const imageRaw = block.match(/<img[^>]+(?:src|data-src|data-original)="([^"]+)"/i)?.[1] ?? "";
+    let image = null;
+    try {
+      const parsed = new URL(imageRaw, pageUrl);
+      if (parsed.protocol === "https:" && /(?:^|\\.)bim\\.com\\.tr$/i.test(parsed.hostname) && /\\.(?:jpe?g|png|webp)(?:$|\\?)/i.test(parsed.pathname)) image = parsed.href;
+    } catch {}
+    const href = block.match(/<a[^>]+href="([^"]*\\/aktuel-urunler\\/[^"]+)"[^>]*>/i)?.[1] ?? "";
+    let url = pageUrl;
+    try {
+      const parsed = new URL(href, pageUrl);
+      if (parsed.protocol === "https:" && parsed.hostname.endsWith("bim.com.tr") && /\\/aktuel-urunler\\/.+\\/aktuel\\.aspx$/i.test(parsed.pathname)) url = parsed.href;
+    } catch {}
+    const bimId = block.match(/data-id="(\\d+)"/i)?.[1] ?? null;
+    output.push({
+      name, brand: brand || null, packSize: size || null, price,
+      currency: "TRY", sku: bimId, image, url,
+      sourceMethod: "official-bim-aktuel-product-card",
+      priceType: "aktuel"
+    });
+  }
+  const unique = new Map();
+  for (const item of output) {
+    const key = item.sku || item.url || item.name.toLocaleLowerCase("tr");
+    if (!unique.has(key)) unique.set(key, item);
+  }
+  return [...unique.values()];
+}
