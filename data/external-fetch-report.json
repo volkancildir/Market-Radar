@@ -1,6 +1,5 @@
 {
   "checkedAt": null,
-  "fullCatalogueCheckedAt": null,
   "strategy": "daily-third-party-public-catalogue-refresh",
   "provider": "ReefAPI",
   "officialProvider": false,
@@ -30,5 +29,6 @@
       "status": "missing_api_key",
       "note": "REEFAPI_KEY gerekli."
     }
-  ]
+  ],
+  "fullCatalogueCheckedAt": null
 }
