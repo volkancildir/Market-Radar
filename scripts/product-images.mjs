@@ -1,0 +1,86 @@
+const GENERIC_IMAGE = /(?:logo|sprite|placeholder|spinner|no[-_ ]?image|default[-_ ]?image|banner|hero|campaign|category|favicon|icon|loading|\bseo\b)/i;
+
+function asText(value) {
+  return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+export function normalizeProductImage(value, baseUrl) {
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const found = normalizeProductImage(item, baseUrl);
+      if (found) return found;
+    }
+    return null;
+  }
+  if (value && typeof value === "object") {
+    return normalizeProductImage(value.url ?? value.contentUrl ?? value.src ?? value.href, baseUrl);
+  }
+  if (typeof value !== "string" || !value.trim()) return null;
+  const raw = value.trim();
+  if (/^(?:data:|blob:|javascript:|#|about:blank)/i.test(raw) || /(?:^|\/)(?:null|undefined)(?:$|[?#])/i.test(raw)) return null;
+  try {
+    const url = new URL(raw, baseUrl);
+    if (url.protocol !== "https:" || GENERIC_IMAGE.test(decodeURIComponent(url.pathname))) return null;
+    if (/\.(?:svg|gif)(?:$|\?)/i.test(url.pathname)) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function imageTags(html) {
+  const rows = [];
+  for (const match of html.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
+    const attrs = {};
+    for (const item of match[0].matchAll(/([a-z:-]+)\s*=\s*["']([^"']*)["']/gi)) {
+      attrs[item[1].toLowerCase()] = item[2];
+    }
+    const raw = attrs["data-zoom-image"] ?? attrs["data-large_image"] ?? attrs["data-src"] ??
+      attrs["data-lazy-src"] ?? attrs["data-original"] ?? attrs.src ??
+      attrs.srcset?.split(",")[0]?.trim().split(/\s+/)[0];
+    if (!raw) continue;
+    rows.push({
+      raw,
+      evidence: [attrs.alt, attrs.title, attrs["data-product-name"], attrs["aria-label"], attrs.class, attrs.itemprop]
+        .filter(Boolean).join(" "),
+      strong: !!(attrs["data-zoom-image"] || attrs["data-large_image"] || attrs.itemprop === "image")
+    });
+  }
+  return rows;
+}
+
+export function findProductImage(html, pageUrl, productName, productSku = null) {
+  const nameTokens = asText(productName).split(" ").filter(x => x.length >= 4 && !/^\d+$/.test(x))
+    .filter(x => !["adet", "gram", "litre", "litre", "paket", "boy", "yeni", "urun"].includes(x));
+  const sku = asText(productSku).replace(/\s/g, "");
+  const candidates = [];
+
+  for (const item of imageTags(html)) {
+    const url = normalizeProductImage(item.raw, pageUrl);
+    if (!url) continue;
+    const searchable = asText(item.evidence + " " + decodeURIComponent(new URL(url).pathname));
+    const skuMatch = !!sku && sku.length >= 4 && searchable.replace(/\s/g, "").includes(sku);
+    const matched = nameTokens.filter(token => searchable.includes(token)).length;
+    const threshold = nameTokens.length <= 1 ? 1 : 2;
+    const score = (skuMatch ? 100 : 0) + matched * 10 + (item.strong ? 2 : 0);
+    if (skuMatch || matched >= threshold) candidates.push({ url, score });
+  }
+
+  for (const key of ["og:image", "twitter:image"]) {
+    const meta = new RegExp("<meta\\b(?=[^>]*(?:property|name)=[\\"']" + key + "[\\"'])(?=[^>]*content=[\\"']([^\\"']+)[\\"'])[^>]*>", "i").exec(html) ||
+      new RegExp("<meta\\b(?=[^>]*content=[\\"']([^\\"']+)[\\"'])(?=[^>]*(?:property|name)=[\\"']" + key + "[\\"'])[^>]*>", "i").exec(html);
+    const raw = meta?.[1];
+    if (!raw) continue;
+    const url = normalizeProductImage(raw, pageUrl);
+    if (!url) continue;
+    const searchable = asText(decodeURIComponent(new URL(url).pathname));
+    const skuMatch = !!sku && sku.length >= 4 && searchable.replace(/\s/g, "").includes(sku);
+    const matched = nameTokens.filter(token => searchable.includes(token)).length;
+    if (skuMatch || (nameTokens.length > 0 && matched >= Math.min(2, nameTokens.length))) {
+      candidates.push({ url, score: (skuMatch ? 100 : 0) + matched * 10 });
+    }
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+  return candidates[0]?.url ?? null;
+}
