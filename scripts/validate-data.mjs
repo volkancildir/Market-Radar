@@ -47,6 +47,16 @@ for (const [name, expected] of [
  ["Coquette San Sebastian Cheesecake Kavanozda 180 G","firin-hazir"],
  ["Unİstanbul 3 Yapraklı Yufka 500 G","firin-hazir"],
  ["Çerezza Dev Yer Fıstıklı Mısır Çerezi Parti Boy 145 G","atistirmalik"],
+ ["Lay's Klasik Süper Boy 125 G","atistirmalik"],
+ ["Pringles Sour Cream and Onion 140 G","atistirmalik"],
+ ["Foodry Freeze-Dried Dondurularak Kurutulmuş Mango 17 G","atistirmalik"],
+ ["Kellogg's Corn Flakes Mısır Gevreği 400 G","temel-gida"],
+ ["Eti Lifalif Kuru Meyveli ve Fındıklı Müsli 350 g","temel-gida"],
+ ["Bağdat Zerdeçal Tuzluklu Cam 55 G","temel-gida"],
+ ["Fıstıklı Baklava Kg","firin-hazir"],
+ ["Sade Açma Adet","firin-hazir"],
+ ["Coquette Mozaik Pasta 600 G","firin-hazir"],
+
 
  ["Untad Çavdar Ekmeği 500 G","firin-hazir"],
  ["Unabella Tortilla Sade 15 Cm 330 G","firin-hazir"],
