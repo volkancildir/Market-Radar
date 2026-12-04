@@ -163,8 +163,8 @@ function extractCatalogCardProducts(html, pageUrl) {
         .find(a => cleanText(a[2]).toLocaleLowerCase("tr").includes(name.toLocaleLowerCase("tr")));
       const cardText = matchingAnchor ? cleanText(matchingAnchor[2]) : text;
       const packSize = cardText.match(/\b\d+(?:[.,]\d+)?\s?(?:kg|gr|g|ml|lt|l|adet)\b/i)?.[0] ?? null;
-      const priceMatches = [...cardText.matchAll(/([0-9][0-9.,\\s]*)\\s*(?:₺|TL)(?![A-Za-z])/gi)];
-      const discountCatalogue = /(?:^|[?&])Bim_AktuelTarihKey=\\d+/i.test(new URL(pageUrl).search);
+      const priceMatches = [...cardText.matchAll(/([0-9][0-9.,\s]*)\s*(?:₺|TL)(?![A-Za-z])/gi)];
+      const discountCatalogue = /(?:^|[?&])Bim_AktuelTarihKey=\d+/i.test(new URL(pageUrl).search);
       const firstListedPrice = parsePrice(priceMatches[0]?.[1]);
       const lastListedPrice = parsePrice(priceMatches.at(-1)?.[1]);
       const hasDiscountPair = discountCatalogue && priceMatches.length >= 2 && firstListedPrice && lastListedPrice && firstListedPrice > lastListedPrice;
