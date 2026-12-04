@@ -161,7 +161,7 @@ function bimClean(value) {
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/<[^>]*>/g, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
@@ -179,32 +179,32 @@ function bimPrice(whole, cents) {
  * size, split TL price, image, product URL and BİM item ID.
  */
 export function extractBimAktuelProducts(html, pageUrl) {
-  if (!/bim\\.com\\.tr$/i.test(new URL(pageUrl).hostname)) return [];
+  if (!/bim\.com\.tr$/i.test(new URL(pageUrl).hostname)) return [];
   const output = [];
   const blocks = String(html).split(/<div class="product /i).slice(1);
   for (const block of blocks) {
     const classes = block.slice(0, 180);
-    if (/^justImage\\b/i.test(classes)) continue;
-    const name = bimClean(block.match(/<h2 class="title">\\s*([\\s\\S]*?)\\s*<\\/h2>/i)?.[1]);
-    const whole = block.match(/class="text quantify">\\s*([^<]*)/i)?.[1];
-    const cents = block.match(/class="number">\\s*([^<]*)/i)?.[1];
+    if (/^justImage\b/i.test(classes)) continue;
+    const name = bimClean(block.match(/<h2 class="title">\s*([\s\S]*?)\s*<\/h2>/i)?.[1]);
+    const whole = block.match(/class="text quantify">\s*([^<]*)/i)?.[1];
+    const cents = block.match(/class="number">\s*([^<]*)/i)?.[1];
     const price = bimPrice(whole, cents);
     if (!name || !price) continue;
-    const brand = bimClean(block.match(/<h2 class="subTitle">\\s*([\\s\\S]*?)\\s*<\\/h2>/i)?.[1]);
-    const size = bimClean(block.match(/class="gramajadet">\\s*•?\\s*([^<]*)/i)?.[1]);
+    const brand = bimClean(block.match(/<h2 class="subTitle">\s*([\s\S]*?)\s*<\/h2>/i)?.[1]);
+    const size = bimClean(block.match(/class="gramajadet">\s*•?\s*([^<]*)/i)?.[1]);
     const imageRaw = block.match(/<img[^>]+(?:src|data-src|data-original)="([^"]+)"/i)?.[1] ?? "";
     let image = null;
     try {
       const parsed = new URL(imageRaw, pageUrl);
-      if (parsed.protocol === "https:" && /(?:^|\\.)bim\\.com\\.tr$/i.test(parsed.hostname) && /\\.(?:jpe?g|png|webp)(?:$|\\?)/i.test(parsed.pathname)) image = parsed.href;
+      if (parsed.protocol === "https:" && /(?:^|\.)bim\.com\.tr$/i.test(parsed.hostname) && /\.(?:jpe?g|png|webp)(?:$|\?)/i.test(parsed.pathname)) image = parsed.href;
     } catch {}
-    const href = block.match(/<a[^>]+href="([^"]*\\/aktuel-urunler\\/[^"]+)"[^>]*>/i)?.[1] ?? "";
+    const href = block.match(/<a[^>]+href="([^"]*\/aktuel-urunler\/[^"]+)"[^>]*>/i)?.[1] ?? "";
     let url = pageUrl;
     try {
       const parsed = new URL(href, pageUrl);
-      if (parsed.protocol === "https:" && parsed.hostname.endsWith("bim.com.tr") && /\\/aktuel-urunler\\/.+\\/aktuel\\.aspx$/i.test(parsed.pathname)) url = parsed.href;
+      if (parsed.protocol === "https:" && parsed.hostname.endsWith("bim.com.tr") && /\/aktuel-urunler\/.+\/aktuel\.aspx$/i.test(parsed.pathname)) url = parsed.href;
     } catch {}
-    const bimId = block.match(/data-id="(\\d+)"/i)?.[1] ?? null;
+    const bimId = block.match(/data-id="(\d+)"/i)?.[1] ?? null;
     output.push({
       name, brand: brand || null, packSize: size || null, price,
       currency: "TRY", sku: bimId, image, url,
