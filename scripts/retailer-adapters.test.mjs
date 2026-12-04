@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   extractEmbeddedCatalogProducts,
+  extractBimAktuelProducts,
   extractRetailerCategoryLinks,
   isRetailerProductUrl
 } from "./retailer-adapters.mjs";
@@ -62,4 +63,32 @@ test("recognizes product paths and never follows external category links", () =>
 test("preserves pagination query links", () => {
   const html = '<a rel="next" href="?page=2">Sonraki</a>';
   assert.deepEqual(extractRetailerCategoryLinks(html, "https://www.carrefoursa.com/c/9577", "carrefoursa"), ["https://www.carrefoursa.com/c/9577?page=2"]);
+});
+
+
+test("extracts BİM's real Aktüel product card fields and ignores image-only banners", () => {
+  const html = `
+    <div class="product col-xl-3">
+      <h2 class="subTitle">TURNA</h2>
+      <h2 class="title">AYÇİÇEK YAĞI PET ŞİŞE</h2>
+      <div class="gramajadet">• 5 L</div>
+      <div class="text quantify">1.299,</div><span class="number">00</span><span class="curr">₺</span>
+      <img src="https://cdn1.bim.com.tr/uploads/aktuel-urunler/oil_kucuk.jpg">
+      <a href="/aktuel-urunler/aycicek-yagi-pet-sise/aktuel.aspx">Ürünü incele</a>
+      <span data-id="72460"></span>
+    </div>
+    <div class="product justImage"><img src="https://cdn1.bim.com.tr/uploads/banner.jpg"></div>
+    <div class="product col-xl-3">
+      <h2 class="title">Fiyatı olmayan görsel</h2>
+    </div>`;
+  const products = extractBimAktuelProducts(html, "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx");
+  assert.equal(products.length, 1);
+  assert.equal(products[0].brand, "TURNA");
+  assert.equal(products[0].name, "AYÇİÇEK YAĞI PET ŞİŞE");
+  assert.equal(products[0].packSize, "5 L");
+  assert.equal(products[0].price, 1299);
+  assert.equal(products[0].sku, "72460");
+  assert.equal(products[0].image, "https://cdn1.bim.com.tr/uploads/aktuel-urunler/oil_kucuk.jpg");
+  assert.equal(products[0].url, "https://www.bim.com.tr/aktuel-urunler/aycicek-yagi-pet-sise/aktuel.aspx");
+  assert.equal(products[0].sourceMethod, "official-bim-aktuel-product-card");
 });
