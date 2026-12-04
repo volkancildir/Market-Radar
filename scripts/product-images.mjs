@@ -68,23 +68,7 @@ export function findProductImage(html, pageUrl, productName, productSku = null) 
     if (skuMatch || matched >= threshold) candidates.push({ url, score });
   }
 
-  for (const key of ["og:image", "twitter:image"]) {
-    for (const tag of html.matchAll(/<meta\\b[^>]*>/gi)) {
-      const attrs = {};
-      for (const item of tag[0].matchAll(/([a-z:-]+)\\s*=\\s*["']([^"']*)["']/gi)) {
-        attrs[item[1].toLowerCase()] = item[2];
-      }
-      if ((attrs.property ?? attrs.name) !== key || !attrs.content) continue;
-      const url = normalizeProductImage(attrs.content, pageUrl);
-      if (!url) continue;
-      const searchable = asText(safeDecode(new URL(url).pathname));
-      const skuMatch = !!sku && sku.length >= 4 && searchable.replace(/\\s/g, "").includes(sku);
-      const matched = nameTokens.filter(token => searchable.includes(token)).length;
-      if (skuMatch || (nameTokens.length > 0 && matched >= Math.min(2, nameTokens.length))) {
-        candidates.push({ url, score: (skuMatch ? 100 : 0) + matched * 10 });
-      }
-    }
-  }
+
 
   candidates.sort((a, b) => b.score - a.score);
   return candidates[0]?.url ?? null;
