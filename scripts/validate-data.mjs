@@ -56,6 +56,12 @@ for (const [name, expected] of [
  ["Fıstıklı Baklava Kg","firin-hazir"],
  ["Sade Açma Adet","firin-hazir"],
  ["Coquette Mozaik Pasta 600 G","firin-hazir"],
+ ["Nesfit Kırmızı Meyveli Tam Tahıllı Bar 23,5 G","atistirmalik"],
+ ["Weetabix Proteinli Tam Tahıllı Bar 440 G","atistirmalik"],
+ ["Ülker Dankek Pöti Meyveli 35 G","atistirmalik"],
+ ["Grisini - Susamlı Kg.","temel-gida"],
+ ["Migros Kuru Nane 30 G","temel-gida"],
+
 
 
  ["Untad Çavdar Ekmeği 500 G","firin-hazir"],
