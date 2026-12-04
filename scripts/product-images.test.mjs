@@ -21,7 +21,7 @@ test("does not reuse an unrelated logo or category hero as a product image", () 
 });
 
 test("uses SKU evidence when the product image filename carries its SKU", () => {
-  const html = '<meta property="og:image" content="https://cdn.example.test/product/sku-ABC123.jpg">';
+  const html = '<img src="https://cdn.example.test/product/sku-ABC123.jpg" alt="Örnek Ürün">';
   assert.equal(findProductImage(html, "https://shop.example.test/urun/ornek", "Örnek Ürün", "ABC123"),
     "https://cdn.example.test/product/sku-ABC123.jpg");
 });
