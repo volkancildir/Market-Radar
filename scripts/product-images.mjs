@@ -28,6 +28,8 @@ export function normalizeProductImage(value, baseUrl) {
   }
 }
 
+function safeDecode(value) { try { return decodeURIComponent(value); } catch { return value; } }
+
 function imageTags(html) {
   const rows = [];
   for (const match of html.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
@@ -58,7 +60,7 @@ export function findProductImage(html, pageUrl, productName, productSku = null) 
   for (const item of imageTags(html)) {
     const url = normalizeProductImage(item.raw, pageUrl);
     if (!url) continue;
-    const searchable = asText(item.evidence + " " + decodeURIComponent(new URL(url).pathname));
+    const searchable = asText(item.evidence + " " + safeDecode(new URL(url).pathname));
     const skuMatch = !!sku && sku.length >= 4 && searchable.replace(/\s/g, "").includes(sku);
     const matched = nameTokens.filter(token => searchable.includes(token)).length;
     const threshold = nameTokens.length <= 1 ? 1 : 2;
@@ -67,17 +69,20 @@ export function findProductImage(html, pageUrl, productName, productSku = null) 
   }
 
   for (const key of ["og:image", "twitter:image"]) {
-    const meta = new RegExp("<meta\\b(?=[^>]*(?:property|name)=[\\"']" + key + "[\\"'])(?=[^>]*content=[\\"']([^\\"']+)[\\"'])[^>]*>", "i").exec(html) ||
-      new RegExp("<meta\\b(?=[^>]*content=[\\"']([^\\"']+)[\\"'])(?=[^>]*(?:property|name)=[\\"']" + key + "[\\"'])[^>]*>", "i").exec(html);
-    const raw = meta?.[1];
-    if (!raw) continue;
-    const url = normalizeProductImage(raw, pageUrl);
-    if (!url) continue;
-    const searchable = asText(decodeURIComponent(new URL(url).pathname));
-    const skuMatch = !!sku && sku.length >= 4 && searchable.replace(/\s/g, "").includes(sku);
-    const matched = nameTokens.filter(token => searchable.includes(token)).length;
-    if (skuMatch || (nameTokens.length > 0 && matched >= Math.min(2, nameTokens.length))) {
-      candidates.push({ url, score: (skuMatch ? 100 : 0) + matched * 10 });
+    for (const tag of html.matchAll(/<meta\\b[^>]*>/gi)) {
+      const attrs = {};
+      for (const item of tag[0].matchAll(/([a-z:-]+)\\s*=\\s*["']([^"']*)["']/gi)) {
+        attrs[item[1].toLowerCase()] = item[2];
+      }
+      if ((attrs.property ?? attrs.name) !== key || !attrs.content) continue;
+      const url = normalizeProductImage(attrs.content, pageUrl);
+      if (!url) continue;
+      const searchable = asText(safeDecode(new URL(url).pathname));
+      const skuMatch = !!sku && sku.length >= 4 && searchable.replace(/\\s/g, "").includes(sku);
+      const matched = nameTokens.filter(token => searchable.includes(token)).length;
+      if (skuMatch || (nameTokens.length > 0 && matched >= Math.min(2, nameTokens.length))) {
+        candidates.push({ url, score: (skuMatch ? 100 : 0) + matched * 10 });
+      }
     }
   }
 
