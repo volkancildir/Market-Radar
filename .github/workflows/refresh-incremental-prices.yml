@@ -21,7 +21,8 @@ jobs:
         run: |
           node --check scripts/fetch-offers.mjs
           node --check scripts/retailer-adapters.mjs
-          node --test scripts/retailer-adapters.test.mjs scripts/fetch-external-catalogs.test.mjs
+          node --check scripts/product-images.mjs
+          node --test scripts/retailer-adapters.test.mjs scripts/fetch-external-catalogs.test.mjs scripts/product-images.test.mjs
           node --check scripts/fetch-external-catalogs.mjs
       - name: Refresh a rotating batch of public product pages
         env:
