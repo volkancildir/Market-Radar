@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T03:04:23.816Z",
+  "checkedAt": "2026-12-05T11:49:30.757Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-05T03:04:23.830Z",
+      "lastAttemptAt": "2026-12-05T11:49:30.773Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Migros 3'ü1 Arada 10 x 18 G",
-          "price": 59.95
+          "name": "Moliendo Breakfast Blend Öğütülmüş Filtre Kahve 250 G",
+          "price": 437.47
         },
         {
-          "name": "Starbucks Hazelnut Mocha 23 G",
-          "price": 36.95
+          "name": "Moliendo Blonde Espresso Blend Çekirdek Kahve 250 G",
+          "price": 437.47
         },
         {
-          "name": "Jacobs Southeast Origin 6KVN 95 G",
-          "price": 459
+          "name": "Moliendo House Blend Öğütülmüş Filtre Kahve 250 G",
+          "price": 402.47
         },
         {
-          "name": "Kent Boringer Irish Cream Aromalı Kahve Şurubu 355 Ml",
-          "price": 129.5
+          "name": "Moliendo Amalfi Espresso Blend Çekirdek Kahve 250 G",
+          "price": 402.47
         },
         {
-          "name": "Nescafé Classic 100 G",
-          "price": 349.95
+          "name": "Nescafe Cappuccino Kahve Karışımı 14 G",
+          "price": 17.5
         }
       ]
     },
@@ -65,20 +65,29 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 1,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-04T21:39:09.484Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-05T11:49:51.037Z",
+      "errors": [
+        {
+          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "a101",
@@ -93,20 +102,34 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 2,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-04T21:39:10.220Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-05T11:49:51.797Z",
+      "errors": [
+        {
+          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "sok",
@@ -120,20 +143,34 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 2,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-04T21:39:11.087Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-05T11:49:52.563Z",
+      "errors": [
+        {
+          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "bim",
@@ -153,7 +190,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-05T03:04:45.210Z",
+      "lastAttemptAt": "2026-12-05T11:49:53.472Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -200,7 +237,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-05T03:04:47.256Z",
+      "lastAttemptAt": "2026-12-05T11:49:55.355Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
