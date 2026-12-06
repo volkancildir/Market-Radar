@@ -49,9 +49,9 @@ function imageTags(html) {
     });
   }
   const metaValues = {};
-  for (const match of html.matchAll(/<meta\\b[^>]*>/gi)) {
+  for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
     const attrs = {};
-    for (const item of match[0].matchAll(/([a-z:-]+)\\s*=\\s*["']([^"']*)["']/gi)) attrs[item[1].toLowerCase()] = item[2];
+    for (const item of match[0].matchAll(/([a-z:-]+)\s*=\s*["']([^"']*)["']/gi)) attrs[item[1].toLowerCase()] = item[2];
     const key = attrs.property ?? attrs.name;
     if (key && attrs.content) metaValues[key] = attrs.content;
   }
