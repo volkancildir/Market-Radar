@@ -48,13 +48,19 @@ function imageTags(html) {
       strong: !!(attrs["data-zoom-image"] || attrs["data-large_image"] || attrs.itemprop === "image")
     });
   }
+  const metaValues = {};
   for (const match of html.matchAll(/<meta\\b[^>]*>/gi)) {
     const attrs = {};
     for (const item of match[0].matchAll(/([a-z:-]+)\\s*=\\s*["']([^"']*)["']/gi)) attrs[item[1].toLowerCase()] = item[2];
     const key = attrs.property ?? attrs.name;
-    if (key === "og:image" || key === "twitter:image") {
-      rows.push({ raw: attrs.content, evidence: [attrs["og:title"], attrs["twitter:title"], attrs.title].filter(Boolean).join(" "), strong: true });
-    }
+    if (key && attrs.content) metaValues[key] = attrs.content;
+  }
+  for (const key of ["og:image", "twitter:image"]) {
+    if (metaValues[key]) rows.push({
+      raw: metaValues[key],
+      evidence: [metaValues["og:title"], metaValues["twitter:title"]].filter(Boolean).join(" "),
+      strong: true
+    });
   }
   return rows;
 }
