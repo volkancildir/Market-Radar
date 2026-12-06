@@ -15,7 +15,7 @@ function sameBimProduct(offer, product) {
   if (a === b) return true;
   const brand = norm(offer.brand);
   if (!brand || brand !== norm(product.brand)) return false;
-  const tokens = value => norm(value).split(" ").filter(token => token.length > 1 && !/^\\d+$/.test(token) && token !== brand);
+  const tokens = value => norm(value).split(" ").filter(token => token.length > 1 && !/^\d+$/.test(token) && token !== brand);
   const left = tokens(a), right = tokens(b);
   const common = left.filter(token => right.includes(token)).length;
   return common >= 2 && common / Math.max(left.length, right.length, 1) >= 0.8;
