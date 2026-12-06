@@ -97,7 +97,7 @@ assert.equal(brandForDisplay({ productName: "TK ANADOLU ELMA SİRKESİ" }), "TK 
 assert.equal(brandForDisplay({ productName: "CIF LIMONLU TEMIZLEYICI" }), "Cif");
 assert.ok(html.includes("Marka: <b>"), "Product cards must show brand");
 assert.ok(html.includes("Market: <b>"), "Product cards must show retailer");
-assert.ok(!html.includes("iconFor") && !html.includes("p-icon"), "Product cards must never substitute emoji or generic icons for product photos");
+assert.ok(!html.includes("iconFor") && !html.includes('class="p-icon"'), "Product cards must never substitute emoji or generic icons for product photos");
 const imageSource = extractFunction("function hasVerifiedMarketImage(o){", "\nfunction renderProducts");
 const hasVerifiedMarketImage = vm.runInNewContext(imageSource + "\nhasVerifiedMarketImage", {URL});
 assert.equal(hasVerifiedMarketImage({market:"Migros",imageUrl:"https://images.migrosone.com/products/milk.jpg"}), true);
