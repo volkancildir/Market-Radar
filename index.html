@@ -395,7 +395,7 @@ document.addEventListener("click",e=>{
  if(e.target.closest("#locationSettings")){e.preventDefault();openLocationSettings();return;}
  if(e.target.closest("#saveLocation")){e.preventDefault();saveLocation();return;}
  if(e.target.closest("#skipLocation")){e.preventDefault();closeLocationSettings();return;}
-});
+},true);
 document.getElementById("district").addEventListener("change",e=>changeLocation(e.target.value));
 document.getElementById("locationModal").addEventListener("click",e=>{if(e.target.id==="locationModal")closeLocationSettings();});
 init();
