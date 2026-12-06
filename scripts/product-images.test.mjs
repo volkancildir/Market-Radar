@@ -45,3 +45,8 @@ test("finds the exact pack shot from Product JSON-LD when image tags lack alt te
   assert.equal(findProductImage(html, "https://www.tkkoop.com.tr/urun/tk-anadolu-uzum-sirkesi-750-ml", "TK ANADOLU ÜZÜM SİRKESİ 750 ML"),
     "https://cdn.example.test/products/114962.jpg");
 });
+
+test("rejects an image that matches only a small part of a different product name", () => {
+  const html = '<img src="/images/chocolate-milk.jpg" alt="Sütlü Çikolata">';
+  assert.equal(findProductImage(html, "https://shop.example.test/urun/kahve", "Sütlü Çikolata Aromalı Kahve 250 G"), null);
+});
