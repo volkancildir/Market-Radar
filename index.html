@@ -211,7 +211,7 @@ function renderMarkets(){
   const paused=row?.status==="skipped_recent_403";
   const status=c?(n==="Getir"||n==="GetirBüyük"?c+" katalog fiyatı":blocked?"kayıt var · yeni tarama engelli":c+" fiyat kaydı"):row?.status==="missing_api_key"?"API anahtarı bekleniyor":paused?"Önceki 403 nedeniyle bekletiliyor":blocked?"Site erişimi sınırladı; tarama durduruldu":row?.status==="source_unavailable"?"Kaynak şu an kullanılamıyor":"Veri bekleniyor";
   const selected=selectedMarkets.length===0||selectedMarkets.length===names.length||selectedMarkets.includes(n);
-  return '<button type="button" class="market '+(c?'ok':'warn')+(selected?' selected':'')+'" data-market-toggle="'+esc(n)+'" aria-pressed="'+(selectedMarkets.includes(n)&&selectedMarkets.length!==names.length)+'"><b>'+n+'</b><span><i class="dot"></i>'+esc(status)+'</span></button>';
+  return '<button type="button" class="market '+(c?'ok':'warn')+(selected?' selected':'')+'" data-market-toggle="'+esc(n)+'" aria-pressed="'+selected+'"><b>'+n+'</b><span><i class="dot"></i>'+esc(status)+'</span></button>';
  }).join("");
 }
 function searchNorm(value){return String(value||"").toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/[^a-z0-9]+/g," ").trim();}
