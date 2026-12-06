@@ -4,9 +4,9 @@ import { normalizeProductImage } from "./product-images.mjs";
 
 const API_BASE = "https://api.reefapi.com";
 const API_KEY = process.env.REEFAPI_KEY ?? "";
-const FETCH_MODE = process.env.FETCH_MODE === "incremental" ? "incremental" : "full";
+const FETCH_MODE = "full";
 const FULL_SYNC_HOURS = Math.max(6, Number(process.env.REEFAPI_FULL_SYNC_HOURS || 24));
-const SERVICES = [{ key: "getir", market: "Getir" }, { key: "buyuk", market: "GetirBüyük" }];
+const SERVICES = [];
 const SEARCH_TERMS = [
   "süt","laktozsuz süt","UHT süt","yoğurt","süzme yoğurt","meyveli yoğurt","kefir","ayran","peynir","beyaz peynir","kaşar peynir","lor peyniri","labne","tereyağı","margarin","krema","yumurta",
   "tavuk","tavuk göğsü","tavuk but","kanat","hindi","kıyma","dana eti","sucuk","salam","sosis","pastırma","balık","ton balığı",
@@ -331,18 +331,6 @@ async function main() {
             row.note = market === "ŞOK"
               ? "ŞOK kategori ağacı ve her kategori için sayfalı ürün listesi tarandı; kaynak/mağaza kapsamı her kayıtta belirtilir."
               : "A101 Kapıda aramaları tüm bildirilen sonuç sayfalarıyla tarandı; arama tabanlı tarama, sitenin yayımlamadığı ürünleri garanti etmez.";
-          } catch (error) { row.status = "source_unavailable"; row.errors.push({ error: String(error.message ?? error) }); }
-          report.sources.push(row);
-        }
-        for (const service of SERVICES) {
-          const row = { market: service.market, status: "started", calls: 0, categories: 0, productsFound: 0, errors: [] };
-          try {
-            const result = await fetchGetir(service.key);
-            row.calls = result.calls; row.categories = result.categories ?? 0; row.errors = result.errors;
-            const normalized = result.rows.map(p => normalizeGetirProduct(p, service.key, checkedAt, "full")).filter(Boolean);
-            row.productsFound = normalized.length; incoming.push(...normalized);
-            row.status = normalized.length ? "products_extracted" : "no_verified_products";
-            row.note = "Getir ve GetirBüyük ayrı kataloglar; herkese açık servis fiyatı, adrese özel fiyat/stock değil.";
           } catch (error) { row.status = "source_unavailable"; row.errors.push({ error: String(error.message ?? error) }); }
           report.sources.push(row);
         }
