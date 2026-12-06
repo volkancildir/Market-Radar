@@ -125,6 +125,36 @@ button,[role="button"],select,input{position:relative;z-index:1;touch-action:man
  .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
  .p-visual{height:150px!important;max-height:165px!important}
 }
+
+/* User-approved compact catalogue: left category rail + 3 product columns */
+@media (pointer:coarse) and (max-width:760px){
+ .catalog-layout{display:grid!important;grid-template-columns:minmax(112px,26%) minmax(0,1fr)!important;gap:9px!important;align-items:start!important}
+ .category-panel{width:auto!important;min-width:0!important;position:static!important;padding:8px!important;margin:0!important}
+ .category-list{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;overflow:visible!important;gap:5px!important}
+ .category-button{width:100%!important;min-width:0!important;min-height:36px!important;padding:6px 5px!important;font-size:9px!important;white-space:normal!important;border-radius:8px!important}
+ .category-button small{display:none!important}
+ .catalog-results{width:100%!important;min-width:0!important}
+ .catalog-head{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important}
+ .catalog-head .sort{width:100%!important;max-width:none!important}
+ .products{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ .product{padding:6px!important;min-width:0!important;border-radius:11px!important}
+ .p-visual{height:112px!important;max-height:125px!important;aspect-ratio:3/4!important}
+ .p-visual img{width:100%!important;height:100%!important;object-fit:contain!important}
+ .product h3{font-size:9px!important;line-height:1.25!important;min-height:34px!important;margin:6px 0 3px!important}
+ .product .pack,.product .classification,.product .brand-line,.product .market-name{font-size:8px!important;line-height:1.25!important}
+ .product .p-top .tag{font-size:7px!important;padding:3px 4px!important}
+ .product .price{font-size:13px!important}
+ .product .price-row{display:block!important;margin-top:7px!important}
+ .product .add{display:block!important;width:100%!important;margin-top:5px!important;font-size:8px!important;padding:6px 3px!important;min-height:30px!important}
+ .source-note{font-size:7px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+}
+@media (pointer:coarse) and (max-width:480px){
+ .catalog-layout{grid-template-columns:minmax(92px,27%) minmax(0,1fr)!important;gap:6px!important}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .p-visual{height:125px!important}
+ .product h3{font-size:10px!important;min-height:38px!important}
+ .product .price{font-size:15px!important}
+}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="nav"><div class="brand"><div class="mark">M</div>MarketRadar</div><div class="navright"><select id="district" class="location" aria-label="Kayıtlı ilçe"></select><button class="location-settings" id="locationSettings" type="button">⚙ Konum</button></div></div>
 <div class="hero"><div><div class="eyebrow">Akıllı alışveriş, daha az harcama</div><h1>Sepetini market market karşılaştır.</h1><p>Ürün fiyatlarını seçtiğin marketlerin resmî kaynaklarından takip et. Fiyatı doğrulanmayan ürünü tahmin etmeyiz.</p><div class="search"><input id="search" placeholder="Ürün, marka veya kategori ara…"><button id="searchBtn">Ara</button></div></div>
