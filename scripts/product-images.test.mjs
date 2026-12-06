@@ -46,6 +46,11 @@ test("finds the exact pack shot from Product JSON-LD when image tags lack alt te
     "https://cdn.example.test/products/114962.jpg");
 });
 
+test("rejects a one-token overlap when there is no matching SKU", () => {
+  const html = '<img src="/images/milk.jpg" alt="Süt">';
+  assert.equal(findProductImage(html, "https://shop.example.test/urun/sut", "Sütlü Çikolata Aromalı Kahve 250 G"), null);
+});
+
 test("rejects an image that matches only a small part of a different product name", () => {
   const html = '<img src="/images/chocolate-milk.jpg" alt="Sütlü Çikolata">';
   assert.equal(findProductImage(html, "https://shop.example.test/urun/kahve", "Sütlü Çikolata Aromalı Kahve 250 G"), null);
