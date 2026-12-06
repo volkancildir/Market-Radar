@@ -88,7 +88,7 @@
       ]
     }
   ],
-  "implementationGate": "Retailer sites: public pages only, stop after first 403/429 per market and do not evade access controls. Third-party catalogue API calls are disabled until REEFAPI_KEY is configured. Provider data is labeled separately from official retailer prices. Daily full catalogue sweep for supported providers. No guessed prices.",
+  "implementationGate": "Retailer sites: public pages only, stop after first 403/429 per market and do not evade access controls. A101 full category ingestion requires MAVIAPI_KEY; ŞOK and CarrefourSA third-party catalogue calls require REEFAPI_KEY. Provider data is labeled separately from official retailer prices. Daily full catalogue sweep for supported providers. No guessed prices.",
   "publicPricePlatform": {
     "name": "TÜBİTAK Market Fiyatı",
     "url": "https://marketfiyati.org.tr/",
@@ -109,19 +109,19 @@
     {
       "id": "a101-api",
       "name": "A101 Kapıda",
-      "provider": "ReefAPI",
+      "provider": "MaviAPI",
       "providerType": "third-party-public-catalogue",
       "integrationStatus": "api_key_required",
-      "refresh": "daily search sweep; official direct pages remain primary",
-      "sourceScope": "A101 Kapıda default online store; not every physical-store-only product",
+      "refresh": "daily full category tree and category product lists",
+      "sourceScope": "A101 Kapıda online category catalogue; physical-store-only products are outside scope",
       "priceFields": [
-        "shelf price",
-        "struck price",
-        "conditional basket offer",
-        "multi-buy offer"
+        "regular price",
+        "original price",
+        "promotion price",
+        "stock"
       ],
       "officialApi": false,
-      "note": "Basket and multi-buy prices remain separate conditional offers; do not merge with shelf price."
+      "note": "Third-party API, not A101 official API. Traverse categories/subcategories and reconcile provider-reported totals with imported unique products before claiming complete coverage."
     },
     {
       "id": "carrefoursa-api",
