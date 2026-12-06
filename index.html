@@ -193,6 +193,11 @@ button,[data-market-toggle],[data-cat],[data-quick],[data-nav]{touch-action:mani
 /* Ensure hidden location overlay never intercepts taps */
 .location-modal:not(.open){display:none!important;pointer-events:none!important}
 .location-modal.open{pointer-events:auto!important}
+
+/* Category buttons: explicit hit targets on mobile */
+#categoryList{position:relative;z-index:8;pointer-events:auto!important}
+#categoryList .category-button{position:relative;z-index:9;display:flex!important;pointer-events:auto!important;cursor:pointer;touch-action:manipulation;min-height:40px}
+.category-panel{position:relative;z-index:7;pointer-events:auto!important}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="nav"><div class="brand"><div class="mark">M</div>MarketRadar</div><div class="navright"><select id="district" class="location" aria-label="Kayıtlı ilçe"></select><button class="location-settings" id="locationSettings" type="button">⚙ Konum</button></div></div>
 <div class="hero"><div><div class="eyebrow">Akıllı alışveriş, daha az harcama</div><h1>Sepetini market market karşılaştır.</h1><p>Ürün fiyatlarını seçtiğin marketlerin resmî kaynaklarından takip et. Fiyatı doğrulanmayan ürünü tahmin etmeyiz.</p><div class="search"><input id="search" placeholder="Ürün, marka veya kategori ara…"><button id="searchBtn">Ara</button></div></div>
@@ -287,7 +292,9 @@ function catFor(n){
  if(has(/\b(un|pirinç|bulgur|makarna|şehriye|nohut|mercimek|fasulye|barbunya|yağ|zeytinyağı|salça|tuz|karabiber|pul biber|toz biber|baharat|sirke|konserve|yulaf|kinoa|chia|keten tohumu|karabuğday|greçka|buğday|tatlandırıcı|stevia|irmik|ketçap|sos|menemen harcı|kahvaltılık sos|domates rendesi|rende domates|domates püresi|domates salçası|rendelenmiş domates|kuru bakliyat|çörek otu|susam|haşhaş|kabartma tozu|vanilin|nişasta|galeta unu|ekmek kırıntısı)\b/)) return "temel-gida";
  return "diger";
 }
-function renderCategoryList(){const box=document.getElementById("categoryList");const items=[{id:"all",name:"Tüm kategoriler"},...taxonomy.map(x=>({id:x.id,name:x.name})),{id:"diger",name:"Diğer / belirsiz"}];box.innerHTML=items.map(x=>{const count=x.id==="all"?offers.length:offers.filter(o=>catFor(o.productName)===x.id).length;return '<button class="category-button '+(category===x.id?'active':'')+'" data-cat="'+esc(x.id)+'"><span>'+esc(x.name)+'</span><small>'+count+'</small></button>';}).join("");}
+function renderCategoryList(){const box=document.getElementById("categoryList");const items=[{id:"all",name:"Tüm kategoriler"},...taxonomy.map(x=>({id:x.id,name:x.name})),{id:"diger",name:"Diğer / belirsiz"}];box.innerHTML=items.map(x=>{const count=x.id==="all"?offers.length:offers.filter(o=>catFor(o.productName)===x.id).length;return '<button type="button" class="category-button '+(category===x.id?'active':'')+'" data-cat="'+esc(x.id)+'"><span>'+esc(x.name)+'</span><small>'+count+'</small></button>';}).join("");
+ box.querySelectorAll("button[data-cat]").forEach(btn=>{btn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();productPage=1;category=btn.dataset.cat;renderCategoryList();renderProducts();},{passive:false});});
+}
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function brandForDisplay(o){
