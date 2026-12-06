@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-12-03",
-  "policy": "Seçili altı marketin resmî açık sayfaları; Getir ve GetirBüyük için ayrı etiketlenen üçüncü taraf katalog entegrasyonu; ürün kimliği/görsel zenginleştirmesi için lisans koşullarına uyulan açık ürün verileri. Kaynak ve doğrulama seviyesi her kayıtta gösterilir. CAPTCHA, oturum veya erişim kısıtı aşılmaz. Otomatik çekim başarısızsa fiyat uydurulmaz.",
+  "policy": "Seçili altı marketin resmî açık sayfaları; ürün kimliği/görsel zenginleştirmesi için lisans koşullarına uyulan açık ürün verileri. Kaynak ve doğrulama seviyesi her kayıtta gösterilir. CAPTCHA, oturum veya erişim kısıtı aşılmaz. Otomatik çekim başarısızsa fiyat uydurulmaz.",
   "retailers": [
     {
       "id": "migros",
@@ -88,7 +88,7 @@
       ]
     }
   ],
-  "implementationGate": "Retailer sites: public pages only, stop after first 403/429 per market and do not evade access controls. Third-party catalogue API calls are disabled until REEFAPI_KEY is configured. Provider data is labeled separately from official retailer prices. Daily full catalogue sweep; Getir/GetirBüyük discount refresh alternates every 15 minutes. No guessed prices.",
+  "implementationGate": "Retailer sites: public pages only, stop after first 403/429 per market and do not evade access controls. Third-party catalogue API calls are disabled until REEFAPI_KEY is configured. Provider data is labeled separately from official retailer prices. Daily full catalogue sweep for supported providers. No guessed prices.",
   "publicPricePlatform": {
     "name": "TÜBİTAK Market Fiyatı",
     "url": "https://marketfiyati.org.tr/",
@@ -154,30 +154,6 @@
       ],
       "officialApi": false,
       "note": "Prices are not assumed universal across all branches; store code remains attached."
-    },
-    {
-      "id": "getir",
-      "name": "Getir",
-      "provider": "ReefAPI",
-      "providerType": "third-party-public-catalogue",
-      "service": "getir",
-      "integrationStatus": "api_key_required",
-      "refresh": "full catalogue daily; deals on alternating 15-minute refreshes",
-      "officialApi": false,
-      "priceScope": "public service-wide catalogue; not address or store specific",
-      "note": "Getir prices remain separate from GetirBüyük. Public service-wide price only."
-    },
-    {
-      "id": "getir-buyuk",
-      "name": "GetirBüyük",
-      "provider": "ReefAPI",
-      "providerType": "third-party-public-catalogue",
-      "service": "buyuk",
-      "integrationStatus": "api_key_required",
-      "refresh": "full catalogue daily; deals on alternating 15-minute refreshes",
-      "officialApi": false,
-      "priceScope": "public service-wide catalogue; not address or store specific",
-      "note": "Getir prices remain separate from GetirBüyük. Public service-wide price only."
     },
     {
       "id": "open-food-facts",
