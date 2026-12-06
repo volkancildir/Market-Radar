@@ -192,11 +192,17 @@ export function extractBimAktuelProducts(html, pageUrl) {
     if (!name || !price) continue;
     const brand = bimClean(block.match(/<h2 class="subTitle">\s*([\s\S]*?)\s*<\/h2>/i)?.[1]);
     const size = bimClean(block.match(/class="gramajadet">\s*•?\s*([^<]*)/i)?.[1]);
-    const imageRaw = block.match(/<img[^>]+(?:src|data-src|data-original)="([^"]+)"/i)?.[1] ?? "";
+    const imageTag = block.match(/<img\\b[^>]*>/i)?.[0] ?? "";
+    const imageAttrs = {};
+    for (const attr of imageTag.matchAll(/([a-z:-]+)\\s*=\\s*["']([^"']*)["']/gi)) imageAttrs[attr[1].toLowerCase()] = attr[2];
+    const imageRaw = imageAttrs["data-zoom-image"] || imageAttrs["data-large_image"] ||
+      imageAttrs["data-src"] || imageAttrs["data-lazy-src"] || imageAttrs["data-original"] ||
+      imageAttrs.src || imageAttrs.srcset?.split(",")[0]?.trim().split(/\\s+/)[0] || "";
     let image = null;
     try {
       const parsed = new URL(imageRaw, pageUrl);
-      if (parsed.protocol === "https:" && /(?:^|\.)bim\.com\.tr$/i.test(parsed.hostname) && /\.(?:jpe?g|png|webp)(?:$|\?)/i.test(parsed.pathname)) image = parsed.href;
+      if (parsed.protocol === "https:" && /(?:^|\\.)bim\\.com\\.tr$/i.test(parsed.hostname) &&
+          !/(?:logo|sprite|placeholder|no[-_ ]?image|banner|hero|icon)/i.test(parsed.pathname)) image = parsed.href;
     } catch {}
     const href = block.match(/<a[^>]+href="([^"]*\/aktuel-urunler\/[^"]+)"[^>]*>/i)?.[1] ?? "";
     let url = pageUrl;
