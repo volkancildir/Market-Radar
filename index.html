@@ -254,6 +254,16 @@ function catFor(n){
  };
  const word=(words)=>new RegExp("(^|[^a-z0-9çğıöşü])(?:"+words+")(?=$|[^a-z0-9çğıöşü])","i").test(v);
  const inc=(...terms)=>terms.some(x=>v.includes(x));
+ // Migros Sanal Market ana kategori ağacıyla uyumlu ürün-formu öncelikleri.
+ // Aroma/ingredient kelimeleri tek başına taze ürün kategorisi oluşturamaz.
+ if(inc("meyveli içecek","meyve aromalı içecek","soğuk içecek","vişneli içecek","kayısılı içecek","içecek vişne","içecek kayısı","gazlı içecek","enerji içeceği","sporcu içeceği","meyve suyu","nektar","limonata","şalgam")) return "icecek";
+ if(inc("közlenmiş biber","közlenmiş patlıcan","közlenmiş domates","ızgara biber","konserve biber","biber salçası","acı biber salçası","tatlı biber salçası","domates salçası","domates püresi","domates rendesi","doğranmış domates","soyulmuş domates","konserve domates","turşu")) return "temel-gida";
+ if(inc("dondurma","sorbe")) return "dondurma";
+ if(inc("dondurulmuş","donuk","superfresh","patates kroket","dondurulmuş pizza","dondurulmuş sebze","dondurulmuş patates")) return "dondurulmus";
+ if(inc("çorba","tarhana","noodle","ramen","hazır yemek","hazır makarna","meze","mantı","börek","lahmacun","pizza","puding","sütlaç","muhallebi","supangle","kaşık tatlısı","spoonful","köfte hazır","tavukgöğsü")) return "hazir-yemek";
+ if(inc("ekmek","lavaş","pide","bazlama","simit","poğaça","kruvasan","pastane","yaş pasta","baklava","kadayıf","şekerpare","yufka","galeta","grissini","çörek","açma")) return "firin-pastane";
+ if(inc("tuvalet kağıdı","kağıt havlu","peçete","ıslak mendil","kutu mendil","cep mendili")) return "kagit-islak-mendil";
+
 
  // Audited catalogue fixes: classify the actual product form before flavour/ingredient words.
  if(inc("zahterli çörek")) return "temel-gida";
@@ -265,15 +275,15 @@ function catFor(n){
  if(inc("elma suyu","portakal suyu","şeftali suyu","domates suyu","nar suyu","havuç suyu","meyve suyu","vişne suyu","üzüm suyu","karışık meyve suyu","nektar")) return "icecek";
  if(inc("inek peyniri","eritme peyniri","tulum peyniri","kaşar peyniri","beyaz peynir","tost peyniri","dil peyniri","lor peyniri","mozzarella","ricotta","labne","çökelek")) return "sut-kahvalti";
  if(inc("freeze fresh","dondurularak kurutulmuş","patates cipsi","mısır cipsi","cipsi","cips ","lays ","lay’s","lay's","pringles","long chips","çerezza","doritos","ruffles","cipso","gong pops","gong çilek","biscolata stix","petito","züber noutos","cheddar peyniri aromalı","peynirli taco çubuk","peynirli mısır patlağı","mısır patlaği","mısır patlağı","patlayan mısır","patlamalık mısır","mısır çerezi","mısır çereği","taco çerezi","popkek","kekstra","olala","sufle")) return "atistirmalik";
- if(inc("grissuno","grissini","tandır ekmeği","çavdar ekmeği","tahıl ekmeği","tava ekmeği","tortilla","lavaş","bruschetta","gözleme","kanepe","pastaban","protein ekmeği","sandviç ekmeği","sandviç eko","ekmek 500","ekmek 450","ekmek 400","ekmek 300","alman ekmeği","açma","yaş pasta","tek pasta","mozaik pasta","ayçöreği","paskalya","katmer","baklava","kadayıf","şekerpare","halka tatlı","kuru pasta","beze","kruvasan","galeta","kruton","bazlama","pide","simit","poğaça","çörek","taco shells","taco shell","kedidili","profiterol","cheesecake","san sebastian","ekler","yufka","kandil simidi")) return "firin-hazir";
+ if(inc("grissuno","grissini","tandır ekmeği","çavdar ekmeği","tahıl ekmeği","tava ekmeği","tortilla","lavaş","bruschetta","gözleme","kanepe","pastaban","protein ekmeği","sandviç ekmeği","sandviç eko","ekmek 500","ekmek 450","ekmek 400","ekmek 300","alman ekmeği","açma","yaş pasta","tek pasta","mozaik pasta","ayçöreği","paskalya","katmer","baklava","kadayıf","şekerpare","halka tatlı","kuru pasta","beze","kruvasan","galeta","kruton","bazlama","pide","simit","poğaça","çörek","taco shells","taco shell","kedidili","profiterol","cheesecake","san sebastian","ekler","yufka","kandil simidi")) return "firin-pastane";
 
  // Audited exceptions: baby foods, cooking utensils, pantry sugar, and prepared desserts.
  if(inc("hipp","hero baby","hero goodies","gerber","aptamil","bebelac","sma optipro","milupa","hünnap","hunap") &&
     inc("bisküvi","biskuvi","kraker","gevrek","diş tekerciği","meyve bar","meyveli lokma","pouch","püre","püresi","ek besin","ek gıda","mama","bebek","devam sütü","bebek sütü","sütlaç")) return "bebek";
  if(inc("tava peyniri")) return "sut-kahvalti";
  if(inc("kristal şeker","toz şeker","pudra şekeri","küp şeker")) return "temel-gida";
- if(inc("puding","sütlaç","muhallebi","supangle","krem şanti","cool dream","kek karışımı","kek mix","pasta kreması","glazür","topping","köstebek pasta","şelalesi","krep","waffle","pancake","poğaça karışımı")) return "firin-hazir";
- if(inc("dondurulmuş","donuk","superfresh","patates kroket","bezelye 450","ıspanak 450","garnitür 450","süt mısır 450","tatlı beyaz soğan")) return "firin-hazir";
+ if(inc("puding","sütlaç","muhallebi","supangle","krem şanti","cool dream","kek karışımı","kek mix","pasta kreması","glazür","topping","köstebek pasta","şelalesi","krep","waffle","pancake","poğaça karışımı")) return "firin-pastane";
+ if(inc("dondurulmuş","donuk","superfresh","patates kroket","bezelye 450","ıspanak 450","garnitür 450","süt mısır 450","tatlı beyaz soğan")) return "dondurulmus";
 
  // Processed vegetables and tomato products are pantry goods, never fresh produce.
  if(inc("biber salçası","acı biber salçası","tatlı biber salçası","domates salçası","domates rendesi","domates rendesi","doğranmış domates","dogranmis domates","soyulmuş domates","konserve domates","domates püresi","domates sosu","pizza sosu","makarna sosu","tamek acı biber")) return "temel-gida";
@@ -283,13 +293,13 @@ function catFor(n){
  if(inc("browni","brownie","eti browni gold")) return "atistirmalik";
  if(inc("domates salças","domates rend","rende domates","domates püres","rendelenmiş domates","kurutulmuş domates","üzüm sirkesi","elma sirkesi","pul biber","toz biber","karabiber","zeytinyağı","zeytiyağı","ayçiçekyağı","ayçiçek yağı","mısır yağı","kanola","aspir yağı","natüral sızma","naturel sızma","soğuk sıkım","hindistan cevizi yağı","badem yağı","çörekotu yağı","fındık yağı","pirinç","bulgur","makarna","şehriye","erişte","nohut","mercimek","fasulye","barbunya","maş fasulyesi","iç bakla","amarant","baldo","osmancık","yasemin pirinci","jasmine pirinç","jasmin pirinç","sushi pirinci","risotto pirinci","kepekli pirinç","siyah pirinç","pilavlık pirinç","basmati pirinç","spaghetti","tagliatelle","rotini","rigatoni","linguini","fettuccine","penne","fusilli","fusili","fusillata","farfalle","caserecce","gnocchi","lasagne","lasagna","kalem kesme","yüksük","burgu makarna","fiyonk makarna","glutensiz makarna","toz şeker","küp şeker","pudra şekeri","kakao","un "," unu","siyez unu","badem unu","mısır unu","mısır irmiği","pirinç unu","irmik","nişasta","karbonat","kabartma tozu","vanilin","maya","hamur kabartma","ketçap","mayonez","menemen harcı","lutenitsa","acuka","pekmez","reçeli","sirkesi","baharat","karnıyarık otu","besin mayası","stevia","aşurelik buğday","beluga mercimeği","börülce","kazdağlarından kekik","zahter","lazanya","junior sebzeli uzay","junior sevimli rakamlar","glutensiz burgu","mutlu burgu","mutlu fiyonk","glutensiz spagetti","smart mix glutensiz akıllı toz karışım")) return "temel-gida";
  if(inc("kuru incir","kuru kayısı","kuru üzüm","antepfıst","antep fıst","yer fıstığı","muni ballı","muni hindistan","browni","brownı","laviva","crax","burçak","yupo","haribo","olips","gofret","bisküvi","biskuvi","çikolata","şekerleme","wafer","granola","kuruyemiş","fıstık kreması","humm organic","humm organik","grissini","galeta","kornet","kömbe","kurabiye","kıtıruno","party mix","metro","organuca hindistan cevizi ananas mango aromalı")) return "atistirmalik";
- if(inc("cool dream","çorba","tarhana","noodle","ramen","hazır yemek","hazır makarna","kaşık tatlısı","spoonful","puding","sütlaç","muhallebi","supangle","tavukgöğsü","pastacı kreması","krem şanti","pasta kreması","glazür","topping","pankek","pancake","krep","waffle","hamur mayası","instant maya","ekşi maya","patates püresi","ilikli kemik suyu","kemik suyu","kelle paça","işkembe çorbası","beyran çorbası","analı kızlı","mini gül böreği","paçanga böreği","kalem böreği","revani","köstebek pasta","vanilya sıvı aroma","güllaç","trileçe","dekor renkli harfler","dekor kalpli karışım","dekor pembe kristal","dekor galaksi","dekor mavi kristal","uno denge tam buğdaylı","uno premium çok tahıllı","uno premium çavdarlı","untad kanepe sandviç")) return "firin-hazir";
+ if(inc("cool dream","çorba","tarhana","noodle","ramen","hazır yemek","hazır makarna","kaşık tatlısı","spoonful","puding","sütlaç","muhallebi","supangle","tavukgöğsü","pastacı kreması","krem şanti","pasta kreması","glazür","topping","pankek","pancake","krep","waffle","hamur mayası","instant maya","ekşi maya","patates püresi","ilikli kemik suyu","kemik suyu","kelle paça","işkembe çorbası","beyran çorbası","analı kızlı","mini gül böreği","paçanga böreği","kalem böreği","revani","köstebek pasta","vanilya sıvı aroma","güllaç","trileçe","dekor renkli harfler","dekor kalpli karışım","dekor pembe kristal","dekor galaksi","dekor mavi kristal","uno denge tam buğdaylı","uno premium çok tahıllı","uno premium çavdarlı","untad kanepe sandviç")) return "firin-pastane";
  if(inc("piliç kroket","ekoburger","burger","dana döner","piliç yaprak döner","tekirdağ köfte","kangal sucuk","hindi füme","dana salam","pastırma","antrikot","çipura","karides","bıldırcın eti")) return "et-balik-sarkuteri";
  if(inc("çamaşır suyu","sıvı deterjan","bulaşık deterjanı","sıvı krem amonyak","sıvı krem limonlu")) return "temizlik";
  if(inc("güzellik sabunu","aloe vera sabun","gül sabun","lavanta sabun","colgate","diş macunu","emici külot")) return "kisisel-bakim";
  if(inc("kilitli buzdolabı poşet","buzdolabı poşet","pişirme kağıdı","filtre kağıdı","meyve sebze bıçağı","sebze bıçağı","bıçak seti","mikrodalga fırın","makas 2li")) return "ev-yasam";
  if(inc("tost peyniri","tulum peyniri","tam yağlı olg","keçi peyniri","sümeli yarım yağlı","sancak tam yağlı","terem gurme","kaymaklı kase","bizim yağ","lurpak")) return "sut-kahvalti";
- if(inc("börek","böreği","sandviç ekmeği","hamburger ekmeği","tost ekmeği","glutensiz ev ekmeği","ciabettine","gluten free lavash","süper sandviç","gurme sandviç")) return "firin-hazir";
+ if(inc("börek","böreği","sandviç ekmeği","hamburger ekmeği","tost ekmeği","glutensiz ev ekmeği","ciabettine","gluten free lavash","süper sandviç","gurme sandviç")) return "firin-pastane";
 
  // Special-purpose categories come first to prevent ingredient words from overriding product type.
  if(v.includes("sıcak çikolata")||v.includes("sıcak kakao")) return "icecek";
@@ -300,7 +310,7 @@ function catFor(n){
  if(has(/\b(şampuan|sabun|deodorant|diş macunu|diş fırçası|duş jeli|parfüm|tıraş|hijyenik ped|el kremi|kolonya|colgate|emici külot|ağız bakım|vücut spreyi|saç kremi)\b/)) return "kisisel-bakim";
  if(has(/\b(tava|tencere|tabak|bardak|pil|oyuncak|kırtasiye|matara|lamba|süpürge|bıçak|bıçağı|makas|mikrodalga|saklama kabı|termos|mutfak gereci|çatal|kaşık|tabak seti)\b/)) return "ev-yasam";
  if(has(/\b(dana|kuzu|kıyma|kuşbaşı|tavuk|piliç|hindi|balık|sucuk|salam|sosis|pastırma|jambon|füme|köfte|burger|kebap|çipura|karides|pirzola|kanat|kokoreç|döner|rosto|somon|levrek|uskumru|ton balığı)\b/)) return "et-balik-sarkuteri";
- if(has(/\b(superfresh|dondurma|dondurulmuş|donuk|cool dream|pizza|ekmek|lavaş|pide|bazlama|simit|poğaça|çorba|hazır yemek|börek|milföy|lahmacun|mantı|kroket|patates kızartması|waffle hamuru)\b/)) return "firin-hazir";
+ if(has(/\b(superfresh|dondurma|dondurulmuş|donuk|cool dream|pizza|ekmek|lavaş|pide|bazlama|simit|poğaça|çorba|hazır yemek|börek|milföy|lahmacun|mantı|kroket|patates kızartması|waffle hamuru)\b/)) return "firin-pastane";
  if(has(/(sıcak çikolata|sıcak kakao|kakao içeceği)/)) return "icecek";
  if(v.includes("yupo")) return "atistirmalik";
  // Fresh produce only: processed tomato, puree, dried fruit and flavoured confectionery are excluded.
