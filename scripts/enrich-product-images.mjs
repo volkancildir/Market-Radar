@@ -83,6 +83,6 @@ for (const offer of detailOffers) {
 
 report.missingAfter = offers.filter(x => !normalizeProductImage(x.imageUrl, x.sourceUrl)).length;
 report.updatedOffers = changed.size;
-await writeFile(FILE, JSON.stringify(offers, null, 2) + "\\n");
-await writeFile("data/image-enrichment-report.json", JSON.stringify(report, null, 2) + "\\n");
+await writeFile(FILE, JSON.stringify(offers, null, 2) + "\n");
+await writeFile("data/image-enrichment-report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));
