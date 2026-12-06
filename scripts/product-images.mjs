@@ -50,11 +50,11 @@ function imageTags(html) {
   }
   // Some retailer product pages expose the pack shot as a linked image rather than an <img src>.
   // Keep the surrounding product text as evidence so unrelated page images are never selected.
-  for (const match of html.matchAll(/<a\\b[^>]*href=["']([^"']+\\.(?:jpe?g|png|webp)(?:\\?[^"']*)?)["'][^>]*>[\\s\\S]*?<\\/a>/gi)) {
+  for (const match of html.matchAll(/<a\b[^>]*href=["']([^"']+\.(?:jpe?g|png|webp)(?:\?[^"']*)?)["'][^>]*>[\s\S]*?<\/a>/gi)) {
     const start = Math.max(0, match.index - 500);
     const end = Math.min(html.length, match.index + match[0].length + 500);
-    const evidence = html.slice(start, end).replace(/<script\\b[\\s\\S]*?<\\/script>/gi, " ")
-      .replace(/<style\\b[\\s\\S]*?<\\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ");
+    const evidence = html.slice(start, end).replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     rows.push({ raw: match[1], evidence, strong: true });
   }
   const metaValues = {};
