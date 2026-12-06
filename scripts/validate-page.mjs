@@ -90,13 +90,21 @@ for (const [name, expected] of cases) {
   assert.equal(catFor(name), expected, "Wrong category for: " + name);
 }
 
-const brandSource = extractFunction("function brandForDisplay(o){", "\nconst iconFor");
+const brandSource = extractFunction("function brandForDisplay(o){", "\nfunction hasVerifiedMarketImage");
 const brandForDisplay = vm.runInNewContext(brandSource + "\nbrandForDisplay", {});
 assert.equal(brandForDisplay({ productName: "ETİ PİZZA KRAKER" }), "Eti");
 assert.equal(brandForDisplay({ productName: "TK ANADOLU ELMA SİRKESİ" }), "TK Anadolu");
 assert.equal(brandForDisplay({ productName: "CIF LIMONLU TEMIZLEYICI" }), "Cif");
 assert.ok(html.includes("Marka: <b>"), "Product cards must show brand");
 assert.ok(html.includes("Market: <b>"), "Product cards must show retailer");
+assert.ok(!html.includes("iconFor") && !html.includes("p-icon"), "Product cards must never substitute emoji or generic icons for product photos");
+const imageSource = extractFunction("function hasVerifiedMarketImage(o){", "\nfunction renderProducts");
+const hasVerifiedMarketImage = vm.runInNewContext(imageSource + "\nhasVerifiedMarketImage", {URL});
+assert.equal(hasVerifiedMarketImage({market:"Migros",imageUrl:"https://images.migrosone.com/products/milk.jpg"}), true);
+assert.equal(hasVerifiedMarketImage({market:"Migros",imageUrl:"https://random.example/chocolate.jpg"}), false);
+assert.equal(hasVerifiedMarketImage({market:"BİM",imageUrl:"https://cdn1.bim.com.tr/uploads/milk.webp"}), true);
+assert.equal(hasVerifiedMarketImage({market:"BİM",imageUrl:"https://images.migrosone.com/products/milk.jpg"}), false);
+assert.equal(hasVerifiedMarketImage({market:"Tarım Kredi",imageUrl:""}), false);
 
 
 const matchSource = extractFunction("function searchNorm(value){", "\nfunction renderProducts");
