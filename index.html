@@ -255,8 +255,8 @@ function catFor(n){
  const word=(words)=>new RegExp("(^|[^a-z0-9çğıöşü])(?:"+words+")(?=$|[^a-z0-9çğıöşü])","i").test(v);
  const inc=(...terms)=>terms.some(x=>v.includes(x));
  if(inc("gurmepack")) return "gurmepack-yemek";
- if(inc("çiçek","buket","saksı bitkisi","orkide","gül demeti")) return "cicek";
- if(inc("kitap","defter","kalem","kırtasiye","kirtasiye","oyuncak","boyama kitabı","yapboz")) return "kitap-kirtasiye-oyuncak";
+ if(word("kesme çiçek|çiçek buketi|saksı çiçeği|saksı bitkisi|gül demeti|orkide|buket")) return "cicek";
+ if(word("kitap|defter|kırtasiye|kirtasiye|oyuncak|boyama kitabı|yapboz|kurşun kalem|tükenmez kalem|kalem seti")) return "kitap-kirtasiye-oyuncak";
  if(inc("telefon","akıllı saat","akilli saat","şarj cihazı","sarj cihazi","powerbank","kulaklık","kulaklik","televizyon","tablet bilgisayar","laptop","bilgisayar","elektronik","bluetooth hoparlör","bluetooth hoparlor")) return "elektronik";
 
  // Migros ana kategori ağacına göre ürünün gerçek formu, aroma/ham madde kelimesinden önce gelir.
