@@ -261,7 +261,7 @@ function catFor(n){
 
  // Migros ana kategori ağacına göre ürünün gerçek formu, aroma/ham madde kelimesinden önce gelir.
  // BİM aktüel kataloğunda görülen ürünler için ürün-formu düzeltmeleri:
- if(inc("iff's","iff’s")) return "dondurulmus";
+ if(inc("ıff's","ıff’s","iff's","iff’s")) return "dondurulmus";
  if(inc("meyveli içecek","meyveli icecek","meyve aromalı içecek","meyve aromali icecek")) return "icecek";
  if(inc("biber dolgulu yeşil zeytin","biber dolgulu zeytin","kırmızı biber dolgulu")) return "sut-kahvalti";
  if(inc("közlenmiş biber","kozlenmis biber","közlenmiş patlıcan","kozlenmis patlican","közlenmiş patlıcan salatası","közlenmiş sebze")) return "temel-gida";
