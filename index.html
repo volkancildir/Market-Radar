@@ -254,6 +254,11 @@ function catFor(n){
  };
  const word=(words)=>new RegExp("(^|[^a-z0-9çğıöşü])(?:"+words+")(?=$|[^a-z0-9çğıöşü])","i").test(v);
  const inc=(...terms)=>terms.some(x=>v.includes(x));
+ if(inc("gurmepack")) return "gurmepack-yemek";
+ if(inc("çiçek","buket","saksı bitkisi","orkide","gül demeti")) return "cicek";
+ if(inc("kitap","defter","kalem","kırtasiye","kirtasiye","oyuncak","boyama kitabı","yapboz")) return "kitap-kirtasiye-oyuncak";
+ if(inc("telefon","akıllı saat","akilli saat","şarj cihazı","sarj cihazi","powerbank","kulaklık","kulaklik","televizyon","tablet bilgisayar","laptop","bilgisayar","elektronik","bluetooth hoparlör","bluetooth hoparlor")) return "elektronik";
+
  // Migros ana kategori ağacına göre ürünün gerçek formu, aroma/ham madde kelimesinden önce gelir.
  // BİM aktüel kataloğunda görülen ürünler için ürün-formu düzeltmeleri:
  if(inc("iff's","iff’s")) return "dondurulmus";
