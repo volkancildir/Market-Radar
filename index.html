@@ -85,6 +85,28 @@ body{background:var(--bg)}.top{padding-bottom:54px}.hero h1{max-width:700px}.sea
  .p-visual img{width:100%;height:100%;object-fit:contain}
  .market{min-height:60px}
 }
+
+/* FINAL MOBILE LAYOUT FIX: category rail beside product results on touch phones/tablets */
+@media (max-width:760px), (pointer:coarse) and (max-width:1100px){
+ .catalog-layout{display:grid!important;grid-template-columns:minmax(112px,28%) minmax(0,1fr)!important;gap:9px!important;align-items:start!important}
+ .category-panel{width:auto!important;min-width:0!important;position:static!important;padding:9px!important;margin:0!important}
+ .category-panel h2{font-size:13px!important}
+ .category-panel p{font-size:9px!important}
+ .category-list{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;overflow:visible!important;gap:6px!important;padding:6px 0!important}
+ .category-button{width:100%!important;min-width:0!important;flex:0 0 auto!important;white-space:normal!important;text-align:left!important;justify-content:space-between!important;border-radius:9px!important;min-height:39px!important;padding:7px 6px!important;font-size:10px!important;overflow-wrap:anywhere!important}
+ .category-button small{display:block!important;margin-left:3px!important;font-size:9px!important}
+ .catalog-results{width:100%!important;min-width:0!important}
+ .catalog-head{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important}
+ .catalog-head .sort{width:100%!important;max-width:none!important}
+ .products{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ .product{padding:10px!important;min-width:0!important}
+ .p-visual{height:190px!important;max-height:210px!important;aspect-ratio:3/4!important}
+ .p-visual img{width:100%!important;height:100%!important;object-fit:contain!important}
+ .product h3{font-size:12px!important;min-height:0!important}
+ .product .pack,.product .classification,.product .brand-line,.product .market-name{font-size:10px!important}
+ .product .price{font-size:19px!important}
+ .product .add{font-size:10px!important;padding:8px 9px!important}
+}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="nav"><div class="brand"><div class="mark">M</div>MarketRadar</div><div class="navright"><select id="district" class="location" aria-label="Kayıtlı ilçe"></select><button class="location-settings" id="locationSettings" type="button">⚙ Konum</button></div></div>
 <div class="hero"><div><div class="eyebrow">Akıllı alışveriş, daha az harcama</div><h1>Sepetini market market karşılaştır.</h1><p>Ürün fiyatlarını seçtiğin marketlerin resmî kaynaklarından takip et. Fiyatı doğrulanmayan ürünü tahmin etmeyiz.</p><div class="search"><input id="search" placeholder="Ürün, marka veya kategori ara…"><button id="searchBtn">Ara</button></div></div>
