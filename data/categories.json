@@ -5,7 +5,7 @@
   "categories": [
     {
       "id": "meyve-sebze",
-      "name": "Meyve & Sebze",
+      "name": "Meyve, Sebze",
       "subcategories": [
         {
           "id": "meyve",
@@ -69,7 +69,7 @@
     },
     {
       "id": "et-balik-sarkuteri",
-      "name": "Et, Tavuk & Balık",
+      "name": "Et, Tavuk, Balık",
       "subcategories": [
         {
           "id": "kirmizi-et",
@@ -120,7 +120,7 @@
     },
     {
       "id": "sut-kahvalti",
-      "name": "Süt Ürünleri & Kahvaltılık",
+      "name": "Süt, Kahvaltılık",
       "subcategories": [
         {
           "id": "sut",
@@ -182,7 +182,7 @@
     },
     {
       "id": "temel-gida",
-      "name": "Temel Gıda & Bakliyat",
+      "name": "Temel Gıda",
       "subcategories": [
         {
           "id": "tahil",
@@ -246,7 +246,7 @@
     },
     {
       "id": "atistirmalik",
-      "name": "Atıştırmalık & Şekerleme",
+      "name": "Atıştırmalık",
       "subcategories": [
         {
           "id": "cikolata",
@@ -345,8 +345,8 @@
       ]
     },
     {
-      "id": "firin-hazir",
-      "name": "Fırın, Hazır Yemek & Dondurulmuş",
+      "id": "firin-pastane",
+      "name": "Fırın, Pastane",
       "subcategories": [
         {
           "id": "ekmek",
@@ -357,33 +357,50 @@
             "Pide & bazlama",
             "Simit & poğaça"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "hazir-yemek",
+      "name": "Hazır Yemek, Meze",
+      "types": [
+        "Hazır çorba",
+        "Hazır makarna",
+        "Konserve yemek",
+        "Paketli öğün"
+      ]
+    },
+    {
+      "id": "dondurulmus",
+      "name": "Dondurulmuş Gıda",
+      "types": [
+        "Dondurulmuş sebze",
+        "Dondurulmuş patates",
+        "Dondurulmuş pizza",
+        "Dondurulmuş hamur işi",
+        "Dondurma"
+      ]
+    },
+    {
+      "id": "dondurma",
+      "name": "Dondurma",
+      "subcategories": [
         {
-          "id": "hazir-yemek",
-          "name": "Hazır Yemek",
+          "id": "dondurma-cesitleri",
+          "name": "Dondurma",
           "types": [
-            "Hazır çorba",
-            "Hazır makarna",
-            "Konserve yemek",
-            "Paketli öğün"
-          ]
-        },
-        {
-          "id": "dondurulmus",
-          "name": "Dondurulmuş",
-          "types": [
-            "Dondurulmuş sebze",
-            "Dondurulmuş patates",
-            "Dondurulmuş pizza",
-            "Dondurulmuş hamur işi",
-            "Dondurma"
+            "Külah dondurma",
+            "Çubuk dondurma",
+            "Kutu dondurma",
+            "Maraş dondurması",
+            "Sorbe"
           ]
         }
       ]
     },
     {
       "id": "temizlik",
-      "name": "Ev Temizliği",
+      "name": "Deterjan, Temizlik",
       "subcategories": [
         {
           "id": "bulasik",
@@ -414,7 +431,13 @@
             "Yağ çözücü",
             "Dezenfektan"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "kagit-islak-mendil",
+      "name": "Kağıt, Islak Mendil",
+      "subcategories": [
         {
           "id": "kagit",
           "name": "Kağıt & Atık",
@@ -430,7 +453,7 @@
     },
     {
       "id": "kisisel-bakim",
-      "name": "Kişisel Bakım & Kozmetik",
+      "name": "Kişisel Bakım, Kozmetik, Sağlık",
       "subcategories": [
         {
           "id": "agiz",
@@ -489,7 +512,7 @@
     },
     {
       "id": "bebek",
-      "name": "Bebek & Çocuk",
+      "name": "Bebek",
       "subcategories": [
         {
           "id": "bebek-beslenme",
@@ -516,7 +539,7 @@
     },
     {
       "id": "ev-yasam",
-      "name": "Ev, Yaşam & Hobi",
+      "name": "Ev, Yaşam",
       "subcategories": [
         {
           "id": "mutfak",
