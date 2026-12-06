@@ -180,20 +180,74 @@ async function fetchGetir(service) {
 
 async function fetchSearchMarket(market) {
   const rows = [], errors = [];
-  let calls = 0, queries = 0;
+  let calls = 0, queries = 0, pagesRead = 0;
   for (const query of SEARCH_TERMS) {
     try {
-      const path = market === "A101" ? "a101/v1/search" : market === "CarrefourSA" ? "carrefoursa/v1/search" : "sok/v1/search";
-      const body = market === "A101" ? { query, channel: "kapida", page: 1 }
-        : market === "CarrefourSA" ? { query, page: 1, page_size: 100 }
-        : { query, channel: "market", page: 0, page_size: 100 };
-      const payload = await apiPost(path, body);
-      calls++; queries++;
-      rows.push(...extractApiRows(payload));
+      const path = market === "A101" ? "a101/v1/search" : "carrefoursa/v1/search";
+      const pageSize = market === "A101" ? 60 : 100;
+      const firstPage = market === "A101" ? 1 : 1;
+      const first = await apiPost(path, market === "A101"
+        ? { query, channel: "kapida", page: firstPage }
+        : { query, page: firstPage, page_size: pageSize });
+      calls++; queries++; pagesRead++;
+      rows.push(...extractApiRows(first));
+      const data = first?.data ?? {};
+      const total = Number(data.total_results ?? data.total ?? data.pagination?.total ?? 0);
+      const pages = Math.max(pageCount(first), total > 0 ? Math.ceil(total / pageSize) : 1);
+      for (let page = firstPage + 1; page <= pages; page++) {
+        const next = await apiPost(path, market === "A101"
+          ? { query, channel: "kapida", page }
+          : { query, page, page_size: pageSize });
+        calls++; pagesRead++;
+        rows.push(...extractApiRows(next));
+        await sleep(120);
+      }
       await sleep(150);
     } catch (error) { errors.push({ query, error: String(error.message ?? error) }); }
   }
-  return { rows, calls, queries, errors };
+  return { rows, calls, queries, pagesRead, errors };
+}
+
+function flattenSokCategories(value, output = []) {
+  if (!Array.isArray(value)) return output;
+  for (const category of value) {
+    if (!category || typeof category !== "object") continue;
+    const id = category.id ?? category.category_id ?? category.categoryId;
+    if (id != null) output.push({ id: String(id), name: category.name ?? category.title ?? String(id) });
+    flattenSokCategories(category.children ?? category.subcategories ?? category.categories ?? [], output);
+  }
+  return output;
+}
+
+async function fetchSokFullCatalogue() {
+  const tree = await apiPost("sok/v1/categories", { channel: "market" });
+  const data = tree?.data ?? {};
+  const categories = flattenSokCategories(data.categories ?? data.results ?? data.items ?? []);
+  if (!categories.length) throw new Error("ŞOK kategori ağacı boş döndü; tam katalog taraması doğrulanamadı.");
+  const unique = [...new Map(categories.map(x => [x.id, x])).values()];
+  const rows = [], errors = [];
+  let calls = 1, pagesRead = 0;
+  for (const category of unique) {
+    try {
+      const first = await apiPost("sok/v1/category/products", {
+        category_id: category.id, channel: "market", page: 0, page_size: 100
+      });
+      calls++; pagesRead++;
+      rows.push(...extractApiRows(first));
+      const pages = pageCount(first);
+      for (let page = 1; page < pages; page++) {
+        const next = await apiPost("sok/v1/category/products", {
+          category_id: category.id, channel: "market", page, page_size: 100
+        });
+        calls++; pagesRead++;
+        rows.push(...extractApiRows(next));
+        await sleep(120);
+      }
+    } catch (error) {
+      errors.push({ category: category.name, categoryId: category.id, error: String(error.message ?? error) });
+    }
+  }
+  return { rows, calls, categories: unique.length, pagesRead, errors };
 }
 
 function upsertOffers(existingOffers, incomingOffers) {
@@ -267,12 +321,16 @@ async function main() {
         for (const market of ["A101","CarrefourSA","ŞOK"]) {
           const row = { market, status: "started", calls: 0, queriesAttempted: 0, productsFound: 0, errors: [] };
           try {
-            const result = await fetchSearchMarket(market);
-            row.calls = result.calls; row.queriesAttempted = result.queries; row.errors = result.errors;
+            const result = market === "ŞOK" ? await fetchSokFullCatalogue() : await fetchSearchMarket(market);
+            row.calls = result.calls; row.queriesAttempted = result.queries ?? 0;
+            row.categoriesRead = result.categories ?? 0; row.pagesRead = result.pagesRead ?? 0;
+            row.errors = result.errors;
             const normalized = result.rows.flatMap(p => normalizeRetailerProduct(market, p, checkedAt));
             row.productsFound = normalized.length; incoming.push(...normalized);
             row.status = normalized.length ? "products_extracted" : "no_verified_products";
-            row.note = "ReefAPI üzerinden herkese açık ürün aramaları; yalnız ilk sonuç sayfası, kaynak/mağaza kapsamı ayrıca belirtilir.";
+            row.note = market === "ŞOK"
+              ? "ŞOK kategori ağacı ve her kategori için sayfalı ürün listesi tarandı; kaynak/mağaza kapsamı her kayıtta belirtilir."
+              : "A101 Kapıda aramaları tüm bildirilen sonuç sayfalarıyla tarandı; arama tabanlı tarama, sitenin yayımlamadığı ürünleri garanti etmez.";
           } catch (error) { row.status = "source_unavailable"; row.errors.push({ error: String(error.message ?? error) }); }
           report.sources.push(row);
         }
