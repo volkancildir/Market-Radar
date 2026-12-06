@@ -207,10 +207,18 @@ body{height:auto!important;min-height:100vh!important;overflow-x:hidden!importan
  #categoryList{position:relative!important;z-index:50!important;pointer-events:auto!important}
  #categoryList .category-button{position:relative!important;z-index:51!important;pointer-events:auto!important;touch-action:manipulation!important;min-height:42px!important}
  .catalog-layout{align-items:start!important}
- .product{content-visibility:auto;contain-intrinsic-size:1px 390px}
- .p-visual img{content-visibility:auto}
 }
 
+
+/* Low-memory Android performance mode */
+@media(max-width:1100px),(pointer:coarse){
+ .bottom{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .hero-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .product,.category-button{transition:none!important}
+ .product:hover,.product:focus-within{box-shadow:none!important}
+ .p-visual{contain:layout paint}
+ html,body{scroll-behavior:auto!important;overscroll-behavior-y:auto!important}
+}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="nav"><div class="brand"><div class="mark">M</div>MarketRadar</div><div class="navright"><select id="district" class="location" aria-label="Kayıtlı ilçe"></select><button class="location-settings" id="locationSettings" type="button">⚙ Konum</button></div></div>
 <div class="hero"><div><div class="eyebrow">Akıllı alışveriş, daha az harcama</div><h1>Sepetini market market karşılaştır.</h1><p>Ürün fiyatlarını seçtiğin marketlerin resmî kaynaklarından takip et. Fiyatı doğrulanmayan ürünü tahmin etmeyiz.</p><div class="search"><input id="search" placeholder="Ürün, marka veya kategori ara…"><button id="searchBtn">Ara</button></div></div>
@@ -226,7 +234,7 @@ body{height:auto!important;min-height:100vh!important;overflow-x:hidden!importan
 const names=["Migros","CarrefourSA","A101","ŞOK","BİM","Tarım Kredi"];
 let offers=[],registry={},basket=[],category="all",taxonomy=[],districts=[],quickFilter="all",selectedMarkets=[],sourceReport={sources:[]},externalReport={sources:[]};
 let productPage=1;
-const PRODUCTS_PER_PAGE=40;
+const PRODUCTS_PER_PAGE=12;
 const LOCATION_KEY="marketRadar.location.v1";
 let selectedLocation=null;
 function locationLabel(){return selectedLocation?("İstanbul / "+selectedLocation):"Konum seçilmedi";}
@@ -305,7 +313,9 @@ function catFor(n){
  if(has(/\b(un|pirinç|bulgur|makarna|şehriye|nohut|mercimek|fasulye|barbunya|yağ|zeytinyağı|salça|tuz|karabiber|pul biber|toz biber|baharat|sirke|konserve|yulaf|kinoa|chia|keten tohumu|karabuğday|greçka|buğday|tatlandırıcı|stevia|irmik|ketçap|sos|menemen harcı|kahvaltılık sos|domates rendesi|rende domates|domates püresi|domates salçası|rendelenmiş domates|kuru bakliyat|çörek otu|susam|haşhaş|kabartma tozu|vanilin|nişasta|galeta unu|ekmek kırıntısı)\b/)) return "temel-gida";
  return "diger";
 }
-function renderCategoryList(){const box=document.getElementById("categoryList");const items=[{id:"all",name:"Tüm kategoriler"},...taxonomy.map(x=>({id:x.id,name:x.name})),{id:"diger",name:"Diğer / belirsiz"}];box.innerHTML=items.map(x=>{const count=x.id==="all"?offers.length:offers.filter(o=>catFor(o.productName)===x.id).length;return '<button type="button" class="category-button '+(category===x.id?'active':'')+'" data-cat="'+esc(x.id)+'" aria-pressed="'+(category===x.id)+'"><span>'+esc(x.name)+'</span><small>'+count+'</small></button>';}).join("");
+let categoryCounts=null;
+function buildCategoryCounts(){const counts=Object.create(null);for(const o of offers){const id=catFor(o.productName);counts[id]=(counts[id]||0)+1;}categoryCounts=counts;}
+function renderCategoryList(){const box=document.getElementById("categoryList");if(!categoryCounts)buildCategoryCounts();const items=[{id:"all",name:"Tüm kategoriler"},...taxonomy.map(x=>({id:x.id,name:x.name})),{id:"diger",name:"Diğer / belirsiz"}];box.innerHTML=items.map(x=>{const count=x.id==="all"?offers.length:(categoryCounts[x.id]||0);return '<button type="button" class="category-button '+(category===x.id?'active':'')+'" data-cat="'+esc(x.id)+'" aria-pressed="'+(category===x.id)+'"><span>'+esc(x.name)+'</span><small>'+count+'</small></button>';}).join("");
 }
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -473,7 +483,7 @@ document.addEventListener("click",e=>{
  if(!target)return;
  const categoryButton=target.closest("[data-cat]");
  if(categoryButton){e.preventDefault();e.stopImmediatePropagation();const nextCategory=categoryButton.dataset.cat;if(nextCategory!==category){category=nextCategory;productPage=1;renderCategoryList();renderProducts();}return;}
- const page=target.closest("[data-page]"); if(page){e.preventDefault();productPage+=page.dataset.page==="next"?1:-1;renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});return;}
+ const page=target.closest("[data-page]"); if(page){e.preventDefault();productPage+=page.dataset.page==="next"?1:-1;renderProducts();document.getElementById("products").scrollIntoView({behavior:"auto",block:"start"});return;}
  const add=target.closest("[data-add]"); if(add){e.preventDefault();addBasket(add.dataset.add);return;}
  const rem=target.closest("[data-remove]"); if(rem){e.preventDefault();basket.splice(Number(rem.dataset.remove),1);renderBasket();return;}
  const market=target.closest("[data-market-toggle]"); if(market){e.preventDefault();const name=market.dataset.marketToggle;selectedMarkets=selectedMarkets.includes(name)?selectedMarkets.filter(x=>x!==name):[...selectedMarkets,name];if(selectedMarkets.length===names.length)selectedMarkets=[];productPage=1;renderMarkets();renderProducts();return;}
