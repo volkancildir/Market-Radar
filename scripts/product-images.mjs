@@ -104,7 +104,7 @@ export function findProductImage(html, pageUrl, productName, productSku = null) 
     const searchable = asText(item.evidence + " " + safeDecode(new URL(url).pathname));
     const skuMatch = !!sku && sku.length >= 4 && searchable.replace(/\s/g, "").includes(sku);
     const matched = nameTokens.filter(token => searchable.includes(token)).length;
-    const threshold = nameTokens.length <= 1 ? 1 : 2;
+    const threshold = Math.max(2, Math.ceil(nameTokens.length * 0.8));
     const score = (skuMatch ? 100 : 0) + matched * 10 + (item.strong ? 2 : 0);
     if (skuMatch || matched >= threshold) candidates.push({ url, score });
   }
