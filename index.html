@@ -397,7 +397,6 @@ function brandForDisplay(o){
  for(const [re,label] of known) if(re.test(n)) return label;
  return "Marka bilgisi kaynakta yok";
 }
-const iconFor=n=>/süt|ayran/i.test(n)?"🥛":/yumurta/i.test(n)?"🥚":/patates|soğan|domates|havuç|maydanoz/i.test(n)?"🥬":/yağ/i.test(n)?"🫒":/şeker|üzüm|kekik/i.test(n)?"🧂":/kahve/i.test(n)?"☕":/kağıt/i.test(n)?"🧻":/gofret|çikolata|kreması/i.test(n)?"🍫":"🛒";
 function renderMarkets(){
  const box=document.getElementById("markets");
  box.innerHTML=names.map(n=>{
@@ -447,10 +446,15 @@ function equivalentOffer(a,b){
  const norm=x=>searchNorm(x).replace(/\b(migros|carrefour|a101|sok|bim|tarim kredi|tk anadolu)\b/g,"").replace(/\b\d+(?:[.,]\d+)?\s*(g|kg|ml|l)\b/g,"").replace(/\s+/g," ").trim();
  return norm(a.productName)===norm(b.productName);
 }
+function hasVerifiedMarketImage(o){
+ const hosts={Migros:["images.migrosone.com"],"BİM":["cdn1.bim.com.tr"],"Tarım Kredi":["www.tkkoop.com.tr"]};
+ try{const u=new URL(o.imageUrl);return u.protocol==="https:"&&(hosts[o.market]||[]).includes(u.hostname)&&/\.(?:jpe?g|png|webp)$/i.test(u.pathname)&&!/logo|placeholder|banner|hero|category|icon|sprite/i.test(u.pathname);}
+ catch{return false;}
+}
 function renderProducts(){
  let q=document.getElementById("search").value.trim();
  let list=offers.filter(o=>{
-  return searchMatches(q,o)&&(category==="all"||catFor(o.productName)===category)&&(selectedMarkets.length===0||selectedMarkets.length===names.length||selectedMarkets.includes(o.market))&&(quickFilter==="all"||(quickFilter==="indirimli"&&o.priceType==="indirimli")||(quickFilter==="kartli"&&o.priceType==="kartli")||(quickFilter==="kosullu"&&o.priceType==="kosullu")||(quickFilter==="normal"&&o.priceType==="normal")||(quickFilter==="aktuel"&&o.priceType==="aktuel"));
+  return hasVerifiedMarketImage(o)&&searchMatches(q,o)&&(category==="all"||catFor(o.productName)===category)&&(selectedMarkets.length===0||selectedMarkets.length===names.length||selectedMarkets.includes(o.market))&&(quickFilter==="all"||(quickFilter==="indirimli"&&o.priceType==="indirimli")||(quickFilter==="kartli"&&o.priceType==="kartli")||(quickFilter==="kosullu"&&o.priceType==="kosullu")||(quickFilter==="normal"&&o.priceType==="normal")||(quickFilter==="aktuel"&&o.priceType==="aktuel"));
  });
  const sort=document.getElementById("sort").value;
  if(sort==="low")list.sort((a,b)=>a.price-b.price);else if(sort==="high")list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>new Date(b.checkedAt)-new Date(a.checkedAt));
@@ -465,7 +469,7 @@ function renderProducts(){
  document.getElementById("products").innerHTML=list.length?pageItems.map(o=>{
   const brand=brandForDisplay(o);
   const categoryName=taxonomy.find(x=>x.id===catFor(o.productName))?.name||"Diğer / belirsiz";
-  return '<article class="product"><div class="p-visual">'+(o.imageUrl?'<img class="product-photo" src="'+esc(o.imageUrl)+'" alt="'+esc(o.productName)+'" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.style.display=&quot;grid&quot;"><span class="p-icon" style="display:none">'+iconFor(o.productName)+'</span>':'<span class="p-icon">'+iconFor(o.productName)+'</span>')+'</div><div class="p-top"><span class="tag">'+(o.priceType==="indirimli"?"İndirimli":o.priceType==="kartli"?"Kartlı fiyat":o.priceType==="kosullu"?"Koşullu fiyat":o.priceType==="paket"?"Paket fiyatı":o.priceType==="aktuel"?"Aktüel fiyat":o.verification==="third-party-public-catalogue"?"Üçüncü taraf katalog":"Resmî fiyat")+'</span><span class="tag">'+(Date.now()-new Date(o.checkedAt).getTime()>86400000?"Eski fiyat · kontrol gerekli":"Son 24 saatte kontrol")+'</span></div><h3>'+esc(o.productName)+'</h3><div class="pack">'+esc(o.packSize||"Gramaj bilgisi belirtilmemiş")+'</div><div class="classification">Kategori: '+esc(categoryName)+' · otomatik sınıflandırma</div><div class="brand-line">Marka: <b>'+esc(brand)+'</b></div><div class="price-row"><div><div class="price">'+money(o.price)+'</div>'+(o.originalPrice&&o.originalPrice>o.price?'<div class="old">'+money(o.originalPrice)+'</div>':'')+'<div class="market-name">Market: <b>'+esc(o.market)+'</b></div></div><button class="add" data-add="'+esc(o.id)+'">+ Sepete ekle</button></div><div class="source-note">'+esc(o.sourceNote||"Otomatik resmî sayfa kontrolü")+' · '+new Date(o.checkedAt).toLocaleString("tr-TR")+'<br><a href="'+esc(o.sourceUrl)+'" target="_blank" rel="noopener">Kaynak sayfayı aç ↗</a></div></article>';
+  return '<article class="product"><div class="p-visual"><img class="product-photo" src="'+esc(o.imageUrl)+'" alt="'+esc(o.productName)+'" loading="lazy" decoding="async" onerror="this.closest(&quot;.product&quot;).remove()"></div><div class="p-top"><span class="tag">'+(o.priceType==="indirimli"?"İndirimli":o.priceType==="kartli"?"Kartlı fiyat":o.priceType==="kosullu"?"Koşullu fiyat":o.priceType==="paket"?"Paket fiyatı":o.priceType==="aktuel"?"Aktüel fiyat":o.verification==="third-party-public-catalogue"?"Üçüncü taraf katalog":"Resmî fiyat")+'</span><span class="tag">'+(Date.now()-new Date(o.checkedAt).getTime()>86400000?"Eski fiyat · kontrol gerekli":"Son 24 saatte kontrol")+'</span></div><h3>'+esc(o.productName)+'</h3><div class="pack">'+esc(o.packSize||"Gramaj bilgisi belirtilmemiş")+'</div><div class="classification">Kategori: '+esc(categoryName)+' · otomatik sınıflandırma</div><div class="brand-line">Marka: <b>'+esc(brand)+'</b></div><div class="price-row"><div><div class="price">'+money(o.price)+'</div>'+(o.originalPrice&&o.originalPrice>o.price?'<div class="old">'+money(o.originalPrice)+'</div>':'')+'<div class="market-name">Market: <b>'+esc(o.market)+'</b></div></div><button class="add" data-add="'+esc(o.id)+'">+ Sepete ekle</button></div><div class="source-note">'+esc(o.sourceNote||"Otomatik resmî sayfa kontrolü")+' · '+new Date(o.checkedAt).toLocaleString("tr-TR")+'<br><a href="'+esc(o.sourceUrl)+'" target="_blank" rel="noopener">Kaynak sayfayı aç ↗</a></div></article>';
  }).join(""):'<div class="empty">Bu filtrelerde doğrulanmış fiyat kaydı yok. Fiyatı olmayan ürün için tahminî fiyat gösterilmiyor.</div>';
  const pager=document.getElementById("productPager");
  pager.innerHTML=list.length>PRODUCTS_PER_PAGE?'<button type="button" data-page="prev" '+(productPage===1?'disabled':'')+'>← Önceki</button><span>'+productPage+' / '+pageCount+' · '+list.length+' ürün</span><button type="button" data-page="next" '+(productPage===pageCount?'disabled':'')+'>Sonraki →</button>':(list.length?'<span>'+list.length+' ürün gösteriliyor</span>':'');
