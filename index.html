@@ -279,7 +279,6 @@ function catFor(n){
 
 
  // Audited catalogue fixes: classify the actual product form before flavour/ingredient words.
- if(inc("zahterli çörek")) return "temel-gida";
  if(inc("bulaşık makinesi kapsül","bulaşık makinesi tableti","bulaşık kapsülü","bulaşık tableti","makine kapsülü")) return "temizlik";
  if(inc("elma suyu konsantresi","meyve suyu konsantresi","meyve konsantresi","portakal suyu konsantresi")) return "temel-gida";
  if(inc("tahıllı bar","proteinli bar","go ahead","üç katlı lezzet","dankek","pöti","selanik gevreği")) return "atistirmalik";
