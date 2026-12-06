@@ -7,6 +7,8 @@ on:
       - "scripts/retailer-adapters.mjs"
       - "scripts/product-images.mjs"
       - "scripts/product-images.test.mjs"
+      - "scripts/enrich-product-images.mjs"
+      - "scripts/enrich-product-images.test.mjs"
       - "scripts/fetch-external-catalogs.mjs"
       - "scripts/fetch-external-catalogs.test.mjs"
       - "data/source-registry.json"
@@ -33,10 +35,13 @@ jobs:
           node --check scripts/fetch-offers.mjs
           node --check scripts/retailer-adapters.mjs
           node --check scripts/product-images.mjs
-          node --test scripts/retailer-adapters.test.mjs scripts/fetch-external-catalogs.test.mjs scripts/product-images.test.mjs
+          node --check scripts/enrich-product-images.mjs
+          node --test scripts/retailer-adapters.test.mjs scripts/fetch-external-catalogs.test.mjs scripts/product-images.test.mjs scripts/enrich-product-images.test.mjs
           node --check scripts/fetch-external-catalogs.mjs
       - name: Read public official retailer pages
         run: node scripts/fetch-offers.mjs
+      - name: Recover missing product photos from official product pages
+        run: node scripts/enrich-product-images.mjs
       - name: Read Getir and GetirBüyük public catalogues
         env:
           REEFAPI_KEY: ${{ secrets.REEFAPI_KEY }}
@@ -45,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fetch-report.json data/external-fetch-report.json data/offers.json
+          git add data/fetch-report.json data/external-fetch-report.json data/image-enrichment-report.json data/offers.json
           git diff --cached --quiet || git commit -m "Update official retailer source fetch report"
           git pull --rebase -X theirs origin main
           git push
