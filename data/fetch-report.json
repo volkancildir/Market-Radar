@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T09:03:57.216Z",
+  "checkedAt": "2026-12-06T17:50:25.892Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-06T09:03:57.230Z",
+      "lastAttemptAt": "2026-12-06T17:50:25.902Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Yayla Ekstra Zenginleştirilmiş Baldo Pirinç 1 Kg",
-          "price": 189.95
+          "name": "Anadolu Lezzetleri Kayseri Yeşil Mercimek 1 Kg",
+          "price": 99.95
         },
         {
-          "name": "Yayla Ekstra Zenginleştirilmiş Baldo Pirinç 2 Kg",
-          "price": 359.95
+          "name": "Cityfarm Organik Yeşil Mercimek 1 Kg",
+          "price": 263.95
         },
         {
-          "name": "Yayla Zenginleştirilmiş Baldo Pirinç 1 Kg",
-          "price": 164.95
+          "name": "Duru Yerli Yeşil Mercimek 1 Kg",
+          "price": 144.95
         },
         {
-          "name": "Yayla Zenginleştirilmiş Osmancık Pirinç 2 Kg",
-          "price": 159.95
+          "name": "Yayla Yeşil Mercimek 1 Kg",
+          "price": 126.95
         },
         {
-          "name": "Gönen Damak Baldo Pirinç 2.5 Kg",
-          "price": 299.95
+          "name": "Yayla Sarı Mercimek 1 Kg",
+          "price": 120.95
         }
       ]
     },
@@ -75,7 +75,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-06T09:04:18.241Z",
+      "lastAttemptAt": "2026-12-06T17:50:46.217Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -112,7 +112,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-06T09:04:19.013Z",
+      "lastAttemptAt": "2026-12-06T17:50:46.950Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -153,7 +153,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-06T09:04:19.760Z",
+      "lastAttemptAt": "2026-12-06T17:50:47.760Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -190,7 +190,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-06T09:04:20.633Z",
+      "lastAttemptAt": "2026-12-06T17:50:48.614Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -237,7 +237,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-06T09:04:22.189Z",
+      "lastAttemptAt": "2026-12-06T17:50:51.445Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
