@@ -254,6 +254,14 @@ function catFor(n){
  };
  const word=(words)=>new RegExp("(^|[^a-z0-9çğıöşü])(?:"+words+")(?=$|[^a-z0-9çğıöşü])","i").test(v);
  const inc=(...terms)=>terms.some(x=>v.includes(x));
+ // Migros ana kategori ağacına göre ürünün gerçek formu, aroma/ham madde kelimesinden önce gelir.
+ // BİM aktüel kataloğunda görülen ürünler için ürün-formu düzeltmeleri:
+ if(inc("iff's","iff’s")) return "dondurulmus";
+ if(inc("meyveli içecek","meyveli icecek","meyve aromalı içecek","meyve aromali icecek")) return "icecek";
+ if(inc("biber dolgulu yeşil zeytin","biber dolgulu zeytin","kırmızı biber dolgulu")) return "sut-kahvalti";
+ if(inc("közlenmiş biber","kozlenmis biber","közlenmiş patlıcan","kozlenmis patlican","közlenmiş patlıcan salatası","közlenmiş sebze")) return "temel-gida";
+ if(inc("domates salçası","domates salcasi","biber salçası","biber salcasi","acı biber salçası","tatlı biber salçası","domates rendesi","rende domates","domates püresi","konserve domates","turşu","tursu")) return "temel-gida";
+
  // Migros Sanal Market ana kategori ağacıyla uyumlu ürün-formu öncelikleri.
  // Aroma/ingredient kelimeleri tek başına taze ürün kategorisi oluşturamaz.
  if(inc("meyveli içecek","meyve aromalı içecek","soğuk içecek","vişneli içecek","kayısılı içecek","içecek vişne","içecek kayısı","gazlı içecek","enerji içeceği","sporcu içeceği","meyve suyu","nektar","limonata","şalgam")) return "icecek";
