@@ -201,8 +201,9 @@ export function extractBimAktuelProducts(html, pageUrl) {
     let image = null;
     try {
       const parsed = new URL(imageRaw, pageUrl);
-      if (parsed.protocol === "https:" && /(?:^|\.)bim\.com\.tr$/i.test(parsed.hostname) &&
-          !/(?:logo|sprite|placeholder|no[-_ ]?image|banner|hero|icon)/i.test(parsed.pathname)) image = parsed.href;
+      if (parsed.protocol === "https:" &&
+          !/(?:logo|sprite|placeholder|no[-_ ]?image|default[-_ ]?image|banner|hero|campaign|category|favicon|icon|loading)/i.test(decodeURIComponent(parsed.pathname)) &&
+          !/\\.(?:svg|gif)(?:$|\\?)/i.test(parsed.pathname)) image = parsed.href;
     } catch {}
     const href = block.match(/<a[^>]+href="([^"]*\/aktuel-urunler\/[^"]+)"[^>]*>/i)?.[1] ?? "";
     let url = pageUrl;
