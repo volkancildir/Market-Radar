@@ -64,6 +64,24 @@ function imageTags(html) {
     const key = attrs.property ?? attrs.name;
     if (key && attrs.content) metaValues[key] = attrs.content;
   }
+  // Product detail pages often expose the exact pack shot in JSON-LD even when
+  // the HTML image has no useful alt text. Keep the Product name as evidence.
+  const visitProductJson = node => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) { for (const child of node) visitProductJson(child); return; }
+    const types = Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]];
+    if (types.includes("Product") && node.name && node.image) {
+      rows.push({
+        raw: node.image,
+        evidence: [node.name, node.sku, node.gtin, node.gtin13, node.productID].filter(Boolean).join(" "),
+        strong: true
+      });
+    }
+    for (const value of Object.values(node)) if (value && typeof value === "object") visitProductJson(value);
+  };
+  for (const script of html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+    try { visitProductJson(JSON.parse(script[1].trim())); } catch {}
+  }
   for (const key of ["og:image", "twitter:image"]) {
     if (metaValues[key]) rows.push({
       raw: metaValues[key],
