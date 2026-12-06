@@ -42,16 +42,11 @@ jobs:
         run: node scripts/fetch-offers.mjs
       - name: Recover missing product photos from official product pages
         run: node scripts/enrich-product-images.mjs
-      - name: Read A101, ŞOK and CarrefourSA catalogues
-        env:
-          REEFAPI_KEY: ${{ secrets.REEFAPI_KEY }}
-          MAVIAPI_KEY: ${{ secrets.MAVIAPI_KEY }}
-        run: node scripts/fetch-external-catalogs.mjs
       - name: Commit source fetch report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fetch-report.json data/external-fetch-report.json data/image-enrichment-report.json data/offers.json
+          git add data/fetch-report.json data/image-enrichment-report.json data/offers.json
           git diff --cached --quiet || git commit -m "Update official retailer source fetch report"
           git pull --rebase -X theirs origin main
           git push
