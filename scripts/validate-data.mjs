@@ -40,12 +40,12 @@ for (const [name, expected] of [
  ["Eti Gong Pops Peynirli Acılı Mısır Patlaği 80 G","atistirmalik"],
  ["Biscolata Stix Sütlü 40 G","atistirmalik"],
  ["Pol's Freeze Fresh Tropikal Muz 20 G","atistirmalik"],
- ["Uno Grissuno Yulaflı Karabuğdaylı 150 G","firin-hazir"],
- ["Aly Taco Shells 135 G","firin-hazir"],
- ["Pesotti Kedidili 200 G","firin-hazir"],
- ["Migros Profiterollü Pasta 580 G","firin-hazir"],
- ["Coquette San Sebastian Cheesecake Kavanozda 180 G","firin-hazir"],
- ["Unİstanbul 3 Yapraklı Yufka 500 G","firin-hazir"],
+ ["Uno Grissuno Yulaflı Karabuğdaylı 150 G","firin-pastane"],
+ ["Aly Taco Shells 135 G","firin-pastane"],
+ ["Pesotti Kedidili 200 G","firin-pastane"],
+ ["Migros Profiterollü Pasta 580 G","firin-pastane"],
+ ["Coquette San Sebastian Cheesecake Kavanozda 180 G","firin-pastane"],
+ ["Unİstanbul 3 Yapraklı Yufka 500 G","firin-pastane"],
  ["Çerezza Dev Yer Fıstıklı Mısır Çerezi Parti Boy 145 G","atistirmalik"],
  ["Lay's Klasik Süper Boy 125 G","atistirmalik"],
  ["Pringles Sour Cream and Onion 140 G","atistirmalik"],
@@ -53,9 +53,9 @@ for (const [name, expected] of [
  ["Kellogg's Corn Flakes Mısır Gevreği 400 G","temel-gida"],
  ["Eti Lifalif Kuru Meyveli ve Fındıklı Müsli 350 g","temel-gida"],
  ["Bağdat Zerdeçal Tuzluklu Cam 55 G","temel-gida"],
- ["Fıstıklı Baklava Kg","firin-hazir"],
- ["Sade Açma Adet","firin-hazir"],
- ["Coquette Mozaik Pasta 600 G","firin-hazir"],
+ ["Fıstıklı Baklava Kg","firin-pastane"],
+ ["Sade Açma Adet","firin-pastane"],
+ ["Coquette Mozaik Pasta 600 G","firin-pastane"],
  ["Nesfit Kırmızı Meyveli Tam Tahıllı Bar 23,5 G","atistirmalik"],
  ["Weetabix Proteinli Tam Tahıllı Bar 440 G","atistirmalik"],
  ["Ülker Dankek Pöti Meyveli 35 G","atistirmalik"],
@@ -64,8 +64,8 @@ for (const [name, expected] of [
 
 
 
- ["Untad Çavdar Ekmeği 500 G","firin-hazir"],
- ["Unabella Tortilla Sade 15 Cm 330 G","firin-hazir"],
+ ["Untad Çavdar Ekmeği 500 G","firin-pastane"],
+ ["Unabella Tortilla Sade 15 Cm 330 G","firin-pastane"],
 
  ["ROOC Meyve Sebze Bıçağı","ev-yasam"],
  ["Elma","meyve-sebze"],
@@ -73,7 +73,7 @@ for (const [name, expected] of [
  ["Burcu Rende Domates 685 G","temel-gida"],
  ["Tat Domates Rendesi 685 G","temel-gida"],
  ["TARİŞ KURU İNCİR 250 G","atistirmalik"],
- ["Dr.Oetker Cool Dream Çilek Aromalı 64 G","firin-hazir"],
+ ["Dr.Oetker Cool Dream Çilek Aromalı 64 G","firin-pastane"],
  ["Ülker Yupo Metre Çilek Aromalı 50 G","atistirmalik"],
  ["Ülker Yupo Eğlenjeli Çilek 80 G","atistirmalik"],
  ["Hero Goodies Çilek Elma Pouch 100 G","bebek"],
@@ -86,7 +86,7 @@ for (const [name, expected] of [
  ["Tahmis Sütlü Toz Menengiç Kahvesi Paket 100 G","icecek"],
  ["Duru Pilavlık Bulgur 1 Kg","temel-gida"],
  ["Pınar Piliç Kroket 430 G","et-balik-sarkuteri"],
- ["SuperFresh Bezelye 450 G","firin-hazir"],
+ ["SuperFresh Bezelye 450 G","dondurulmus"],
  ["ELİT SIVI KREM AMONYAK","temizlik"],
  ["COLGATE ÇÜRÜKLERE KARŞI KORUMA","kisisel-bakim"]
 ]) assert.equal(classify(name), expected, "Yanlış kategori: " + name);
@@ -113,4 +113,4 @@ for(const o of automated){const k=[o.market,o.sourceSku||o.productName.toLocaleL
 console.log("Kontrol başarılı:",offers.length,"fiyat gözlemi;",automated.length,"otomatik doğrulanmış kayıt;",taxonomy.categories.length,"ana kategori;",registry.retailers.length,"market;",locations.districts.filter(x=>x.provinceId===34).length,"İstanbul ilçesi.");
 
 // Extended catalogue-audit regression tests.
-for (const [name, expected] of [["Gurmepack Tavuklu Yemek","gurmepack-yemek"],["Çiçek Buketi","cicek"],["Spiralli Defter 80 Yaprak","kitap-kirtasiye-oyuncak"],["Bluetooth Kulaklık","elektronik"],["Dimes Meyveli İçecek Vişne","icecek"],["Dimes Meyveli İçecek Kayısı","icecek"],["Lavi Meyveli İçecek Vişne","icecek"],["Meysu Meyveli İçecek Vişne","icecek"],["Iff’s Vişne 350 g","dondurulmus"],["Iff’s Böğürtlen 350 g","dondurulmus"],["İnci Biber Dolgulu Yeşil Zeytin","sut-kahvalti"],["Yurdum Közlenmiş Biber","temel-gida"],["Yurdum Közlenmiş Patlıcan","temel-gida"],["Kent Boringer Portakal Aromalı Granül 300 G","icecek"],["Doğadan Form Mango Şeftali Aromalı Avokado Yaprağı 18'li 27 G","icecek"],["Veronelli Lazanya 500 G","temel-gida"],["Pastavilla Junior Sebzeli Uzay Serisi 350G","temel-gida"],["Arbella Plus Glutensiz Burgu 400 G","temel-gida"],["Hazek Zahterli Çörek 400 G","temel-gida"],["Dr.oetker Dekor Renkli Harfler 20 G","firin-hazir"],["Uno Denge Tam Buğdaylı & Çiya Tohumlu 400 G","firin-hazir"],["Untad Kanepe Sandviç 6'lı 200 G","firin-hazir"],["Elma","meyve-sebze"],["Burcu Rende Domates 685 G","temel-gida"],["Tariş Kuru İncir 250 G","atistirmalik"],["Hero Goodies Çilek Elma Pouch 100 G","bebek"],["Cif Krem Temizleyici 750 ml","temizlik"],["ROOC Meyve Sebze Bıçağı","ev-yasam"],["Çaykur Bardak Poşet Çay 25'li","icecek"],["Migros %3 Yağlı Uht Süt 1 L","sut-kahvalti"]]) assert.equal(classify(name), expected, "Yanlış kategori: " + name);
+for (const [name, expected] of [["Gurmepack Tavuklu Yemek","gurmepack-yemek"],["Çiçek Buketi","cicek"],["Spiralli Defter 80 Yaprak","kitap-kirtasiye-oyuncak"],["Bluetooth Kulaklık","elektronik"],["Dimes Meyveli İçecek Vişne","icecek"],["Dimes Meyveli İçecek Kayısı","icecek"],["Lavi Meyveli İçecek Vişne","icecek"],["Meysu Meyveli İçecek Vişne","icecek"],["Iff’s Vişne 350 g","dondurulmus"],["Iff’s Böğürtlen 350 g","dondurulmus"],["İnci Biber Dolgulu Yeşil Zeytin","sut-kahvalti"],["Yurdum Közlenmiş Biber","temel-gida"],["Yurdum Közlenmiş Patlıcan","temel-gida"],["Kent Boringer Portakal Aromalı Granül 300 G","icecek"],["Doğadan Form Mango Şeftali Aromalı Avokado Yaprağı 18'li 27 G","icecek"],["Veronelli Lazanya 500 G","temel-gida"],["Pastavilla Junior Sebzeli Uzay Serisi 350G","temel-gida"],["Arbella Plus Glutensiz Burgu 400 G","temel-gida"],["Hazek Zahterli Çörek 400 G","temel-gida"],["Dr.oetker Dekor Renkli Harfler 20 G","firin-pastane"],["Uno Denge Tam Buğdaylı & Çiya Tohumlu 400 G","firin-pastane"],["Untad Kanepe Sandviç 6'lı 200 G","firin-pastane"],["Elma","meyve-sebze"],["Burcu Rende Domates 685 G","temel-gida"],["Tariş Kuru İncir 250 G","atistirmalik"],["Hero Goodies Çilek Elma Pouch 100 G","bebek"],["Cif Krem Temizleyici 750 ml","temizlik"],["ROOC Meyve Sebze Bıçağı","ev-yasam"],["Çaykur Bardak Poşet Çay 25'li","icecek"],["Migros %3 Yağlı Uht Süt 1 L","sut-kahvalti"]]) assert.equal(classify(name), expected, "Yanlış kategori: " + name);
