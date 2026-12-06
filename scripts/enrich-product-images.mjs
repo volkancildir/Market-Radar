@@ -14,7 +14,11 @@ function sameBimProduct(offer, product) {
   if (!a || !b) return false;
   if (a === b) return true;
   const brand = norm(offer.brand);
-  return !!brand && brand === norm(product.brand) && (a.includes(b) || b.includes(a));
+  if (!brand || brand !== norm(product.brand)) return false;
+  const tokens = value => norm(value).split(" ").filter(token => token.length > 1 && !/^\\d+$/.test(token) && token !== brand);
+  const left = tokens(a), right = tokens(b);
+  const common = left.filter(token => right.includes(token)).length;
+  return common >= 2 && common / Math.max(left.length, right.length, 1) >= 0.8;
 }
 async function fetchHtml(url) {
   const response = await fetch(url, {
@@ -48,7 +52,7 @@ for (const url of bimPages) {
     const { html } = await fetchHtml(url);
     report.bimPages++;
     const cards = extractBimAktuelProducts(html, url).filter(x => x.image);
-    for (const offer of bimOffers.filter(x => x.sourceUrl === url)) {
+    for (const offer of bimOffers.filter(x => !x.imageUrl)) {
       const match = cards.find(card => sameBimProduct(offer, card));
       const image = match && normalizeProductImage(match.image, url);
       if (!image) continue;
