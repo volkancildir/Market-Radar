@@ -35,7 +35,13 @@ const changed = new Set();
 // BİM's older Aktüel records point to the exact official catalogue page. Re-read each
 // unique page once, then attach only a product card with the same name and brand.
 const bimOffers = missing.filter(x => x.market === "BİM" && /bim\.com\.tr/i.test(x.sourceUrl || ""));
-const bimPages = [...new Set(bimOffers.map(x => x.sourceUrl).filter(Boolean))];
+// Older BİM rows only retained the homepage URL, so the previous pass re-fetched
+// the homepage instead of the actual Aktüel catalogue. Always read the official
+// catalogue page and match its product cards by product name and brand.
+const bimPages = [...new Set([
+  "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
+  ...bimOffers.map(x => x.sourceUrl).filter(url => url && !/^https:\/\/www\.bim\.com\.tr\/$/i.test(url))
+])];
 for (const url of bimPages) {
   await sleep(900);
   try {
@@ -47,6 +53,8 @@ for (const url of bimPages) {
       const image = match && normalizeProductImage(match.image, url);
       if (!image) continue;
       offer.imageUrl = image;
+      if (match.url && match.url !== url) offer.sourceUrl = match.url;
+      if (!offer.sourceSku && match.sku) offer.sourceSku = match.sku;
       offer.imageSource = "BİM resmî ürün kataloğu";
       offer.imageAttribution = "BİM resmî ürün kartı";
       offer.imageVerifiedAt = report.checkedAt;
