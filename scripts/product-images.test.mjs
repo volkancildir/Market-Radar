@@ -38,3 +38,10 @@ test("finds a product pack shot linked by its image URL when the anchor sits bes
   assert.equal(findProductImage(html, "https://www.tkkoop.com.tr/urun/tk-anadolu-uzum-sirkesi-750-ml", "TK ANADOLU ÜZÜM SİRKESİ 750 ML"),
     "https://www.tkkoop.com.tr/assets/images/urun/base22/114962.jpg");
 });
+
+
+test("finds the exact pack shot from Product JSON-LD when image tags lack alt text", () => {
+  const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"TK Anadolu Üzüm Sirkesi 750 ML","image":["https://cdn.example.test/products/114962.jpg"]}</script>';
+  assert.equal(findProductImage(html, "https://www.tkkoop.com.tr/urun/tk-anadolu-uzum-sirkesi-750-ml", "TK ANADOLU ÜZÜM SİRKESİ 750 ML"),
+    "https://cdn.example.test/products/114962.jpg");
+});
