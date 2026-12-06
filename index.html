@@ -254,8 +254,16 @@ function catFor(n){
  };
  const word=(words)=>new RegExp("(^|[^a-z0-9çğıöşü])(?:"+words+")(?=$|[^a-z0-9çğıöşü])","i").test(v);
  const inc=(...terms)=>terms.some(x=>v.includes(x));
+ // Kesin ürün-formu öncelikleri: marka, koku veya içerik kelimesi ana kategoriyi bozamaz.
+ // Bebek ürünleri, içindeki meyve/süt kelimelerine göre değil kullanım amacına göre sınıflanır.
+ if(inc("hero goodies","hero baby","hipp") && inc("pouch","püre","püresi","bebek","ek gıda","ek besin","bisküvi","meyve bar","tahıl patlağı")) return "bebek";
+ // Temizlik ürünleri: limon, elma, çiçek vb. koku/aroma sözcükleri gıda kategorisi oluşturmaz.
+ if(inc("cif","yüzey temizleyici","yuzey temizleyici","krem temizleyici","bulaşık deterjanı","bulasik deterjani","çamaşır deterjanı","camasir deterjani","bulaşık makinesi tableti","bulaşık makinesi kapsül","çamaşır suyu","camasir suyu","yağ çözücü","yag cozucu","cam temizleyici","banyo temizleyici","kireç çözücü","kirec cozucu","genel temizlik","temizlik spreyi","dezenfektan")) return "temizlik";
+ // İşlenmiş sebze/meyve, taze meyve-sebze değildir.
+ if(inc("salça","salcasi","salçası","domates rendesi","rende domates","domates püresi","domates puresi","doğranmış domates","dogranmis domates","konserve domates","konserve biber","közlenmiş biber","kozlenmis biber","közlenmiş patlıcan","kozlenmis patlican","turşu","tursu","sirke","sirkesi","meyve suyu konsantresi","elma suyu konsantresi","nar ekşisi","nar eksisi","makarna sosu","pizza sosu")) return "temel-gida";
+ // İçecekler, meyve/aroma adları sebze-meyve sınıfına düşmeden tanınır.
+ if(inc("meyveli içecek","meyveli icecek","meyve suyu","nektar","limonata","şalgam","salgam","gazlı içecek","gazli icecek","maden suyu","içme suyu","enerji içeceği","enerji icecegi","soğuk çay","soguk cay","soğuk kahve","soguk kahve","kahve","kahvesi","çaykur","lipton","dimes","cappy","coca-cola","coca cola","pepsi","fanta","sprite","gazoz")) return "icecek";
  // Ürün türü istisnaları: içerik/aroma kelimesi ana kategoriyi değiştiremez.
- if(inc("powerbank shot","powerb shot")) return "icecek";
  if(inc("pizza unu","baklavalık un","baklavalik un","böreklik un","boreklik un","ekmek unu","galeta unu","mısır unu","misir unu","pirinç unu","pirinc unu")) return "temel-gida";
  if(inc("tavuk suyu","kemik suyu","tavuk bulyon","tavuk çeşnili","tavuk cesnili","et suyu","ilikli kemik")) return "temel-gida";
  if(inc("ekmek üstü sos","ekmekustu sos","menemen harcı","menemen harci","kahvaltılık sos")) return "temel-gida";
