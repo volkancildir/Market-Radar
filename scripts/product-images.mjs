@@ -79,7 +79,7 @@ function imageTags(html) {
     }
     for (const value of Object.values(node)) if (value && typeof value === "object") visitProductJson(value);
   };
-  for (const script of html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+  for (const script of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try { visitProductJson(JSON.parse(script[1].trim())); } catch {}
   }
   for (const key of ["og:image", "twitter:image"]) {
