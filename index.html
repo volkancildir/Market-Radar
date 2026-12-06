@@ -333,6 +333,13 @@ function catFor(n){
  if(has(/\b(superfresh|dondurma|dondurulmuş|donuk|cool dream|pizza|ekmek|lavaş|pide|bazlama|simit|poğaça|çorba|hazır yemek|börek|milföy|lahmacun|mantı|kroket|patates kızartması|waffle hamuru)\b/)) return "firin-pastane";
  if(has(/(sıcak çikolata|sıcak kakao|kakao içeceği)/)) return "icecek";
  if(v.includes("yupo")) return "atistirmalik";
+ // Öncelik sırası: bebek ürünü ve içecek, meyve/sebze kelimelerinden önce değerlendirilir.
+ if(!has(/\b(hipp|hero baby|hero goodies|gerber|aptamil|bebelac|sma optipro|milupa)\b/) &&
+    (has(/\b(gazoz|kola|tonik|maden suyu|içme suyu|meyve suyu|nektar|limonata|şalgam|enerji içeceği|sporcu içeceği|soğuk çay|soğuk kahve|içecek|kahve|kahvesi|espresso|americano|latte|mocha|cappuccino|çay|çayı|matcha|ıhlamur|adaçayı|papatya|hibisküs|kuşburnu|salep|şerbet)\b/) ||
+     has(/\b(nescafe|nescafé|jacobs|lipton|çaykur|doğuş|tchibo|coca.?cola|pepsi|fanta|sprite|uludağ|beypazarı|erikli|sırma|hayat su|red bull|monster|dimes|cappy|fruko|schweppes|starbucks|cafe crown)\b/))) return "icecek";
+ if(inc("sofra tuzu","kaya tuzu","himalaya tuzu","iyotlu tuz","salamura tuzu","zerdaçal","zerdeçal","kimyon","karabiber","pul biber","toz biber","isot","köri","sumak","kekik","baharat karışımı","sebzeli çeşni","sebzeli cesni")) return "temel-gida";
+ if(inc("pizza kraker","balık kraker","balik kraker","tuzlu patates çerezi","patates çerez","çıtır soğan","citir sogan","kurabiye","cookie","gummy","licorice","şeftali aromalı şeker","seftali aromali seker","mandalina tatlısı","mandalina tatlisi","meyveli hurma","şeftalili hurma","elmalı hurma","yer fıstıklı hurma")) return "atistirmalik";
+ if(inc("hamburger ekmeği","hamburger ekmegi","sandviç ekmeği","sandvic ekmegi","tost ekmeği","tost ekmegi")) return "firin-pastane";
  // Fresh produce only: processed tomato, puree, dried fruit and flavoured confectionery are excluded.
  const processed=has(/\b(rende|rendesi|rendelenmiş|püre|püresi|salça|konserve|sos|kurutulmuş|kuru|kurusu|aromalı|aroma|şekerleme|şeker|lokum|meyveli lokma|bar|patlağı|cips|çerez|çerezi|çekirdek|ezmesi|sirkesi|suyu|tatlı|marmelat|pestil|draje|sakız|kraker|parti boy|çeşni|öğütülmüş|granül|tuz|isot|kavrulmuş|dolgulu|kurabiye|bisküvi|biskuvi|kek|gofret|wafer|toz|çorba|harç)\b/);
  if(!processed && has(/\b(patates|soğan|domates|havuç|maydanoz|elma|armut|muz|portakal|mandalina|limon|üzüm|çilek|salatalık|biber|patlıcan|kabak|marul|roka|dereotu|nane|avokado|kavun|karpuz|incir|kayısı|mantar|sarımsak|lahana|brokoli|ıspanak|şeftali|nektarin|kiraz|vişne|greyfurt|turp|kereviz|pırasa|karnabahar|taze soğan|taze fasulye|bezelye|enginar|kuşkonmaz|hindiba|yaban mersini|ahududu|böğürtlen|ananas|mango|kivi|nar|ayva|hurma)\b/)) return "meyve-sebze";
