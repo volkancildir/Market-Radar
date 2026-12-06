@@ -32,3 +32,9 @@ test("does not choose a different product image just because it is the first ima
   assert.equal(findProductImage(html, "https://shop.example.test/urun/sut", "Tam Yağlı Süt 1 L"),
     "https://shop.example.test/images/milk.jpg");
 });
+
+test("finds a product pack shot linked by its image URL when the anchor sits beside the product title", () => {
+  const html = '<h1>TK ANADOLU ÜZÜM SİRKESİ 750 ML</h1><a href="/assets/images/urun/base22/114962.jpg"><img src="/assets/images/urun/base22/114962-thumb.jpg" alt=""></a>';
+  assert.equal(findProductImage(html, "https://www.tkkoop.com.tr/urun/tk-anadolu-uzum-sirkesi-750-ml", "TK ANADOLU ÜZÜM SİRKESİ 750 ML"),
+    "https://www.tkkoop.com.tr/assets/images/urun/base22/114962.jpg");
+});
