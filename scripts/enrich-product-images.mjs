@@ -6,7 +6,7 @@ const FILE = "data/offers.json";
 const UA = "MarketRadarImageEnricher/1.0 (+https://volkancildir.github.io/Market-Radar/)";
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 function norm(value) {
-  return String(value ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+  return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/[^a-z0-9]+/g, " ").trim();
 }
 function sameBimProduct(offer, product) {
@@ -34,7 +34,7 @@ const changed = new Set();
 
 // BİM's older Aktüel records point to the exact official catalogue page. Re-read each
 // unique page once, then attach only a product card with the same name and brand.
-const bimOffers = missing.filter(x => x.market === "BİM" && /bim\\.com\\.tr/i.test(x.sourceUrl || ""));
+const bimOffers = missing.filter(x => x.market === "BİM" && /bim\.com\.tr/i.test(x.sourceUrl || ""));
 const bimPages = [...new Set(bimOffers.map(x => x.sourceUrl).filter(Boolean))];
 for (const url of bimPages) {
   await sleep(900);
@@ -61,7 +61,7 @@ for (const url of bimPages) {
 // For Tarım Kredi and other records that have a product-specific official URL,
 // inspect the actual detail page. Never borrow a homepage banner or another card's image.
 const detailOffers = missing.filter(x => !x.imageUrl && x.sourceUrl &&
-  /tkkoop\\.com\\.tr\\/urun\\//i.test(x.sourceUrl));
+  /tkkoop\.com\.tr\/urun\//i.test(x.sourceUrl));
 for (const offer of detailOffers) {
   await sleep(900);
   try {
