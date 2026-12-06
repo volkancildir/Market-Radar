@@ -4,6 +4,7 @@ import { normalizeProductImage } from "./product-images.mjs";
 
 const API_BASE = "https://api.reefapi.com";
 const API_KEY = process.env.REEFAPI_KEY ?? "";
+const MAVIAPI_KEY = process.env.MAVIAPI_KEY ?? "";
 const FETCH_MODE = "full";
 const FULL_SYNC_HOURS = Math.max(6, Number(process.env.REEFAPI_FULL_SYNC_HOURS || 24));
 const SERVICES = [];
@@ -178,6 +179,44 @@ async function fetchGetir(service) {
   return { rows, calls, categories: categories.length, errors };
 }
 
+async function maviGet(path) {
+  const response = await fetch(`https://api.maviapi.com/v1/sites/a101${path}`, {
+    headers: { authorization: `Bearer ${MAVIAPI_KEY}`, accept: "application/json" },
+    signal: AbortSignal.timeout(90000)
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || payload.error) throw new Error(String(payload?.message ?? payload?.error?.message ?? `HTTP ${response.status}`).slice(0, 500));
+  return payload;
+}
+
+async function fetchA101MaviCatalogue() {
+  const categoryPayload = await maviGet("/categories");
+  const root = categoryPayload.data ?? categoryPayload;
+  const initial = Array.isArray(root.categories) ? root.categories : [];
+  if (!initial.length) throw new Error("MaviAPI A101 kategori listesi boş döndü.");
+  const queue = [...initial], seen = new Set(), rows = [], errors = [];
+  let calls = 1, categoriesRead = 0, reportedProducts = 0, incompleteCategories = 0;
+  while (queue.length) {
+    const category = queue.shift();
+    const id = String(category.id ?? category.slug ?? "").trim();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    try {
+      const payload = await maviGet(`/categories/${encodeURIComponent(id)}/products`);
+      calls++; categoriesRead++;
+      const data = payload.data ?? payload;
+      const products = Array.isArray(data.products) ? data.products : extractApiRows(payload);
+      const total = Number(data.total ?? data.category?.total ?? products.length);
+      if (Number.isFinite(total)) reportedProducts += total;
+      if (products.length < total) incompleteCategories++;
+      rows.push(...products);
+      for (const child of data.subcategories ?? []) if (child?.id && !seen.has(String(child.id))) queue.push(child);
+      await sleep(100);
+    } catch (error) { errors.push({ category: category.name ?? id, categoryId: id, error: String(error.message ?? error) }); }
+  }
+  const uniqueRows = [...new Map(rows.map(p => [String(p.id ?? p.product_id ?? p.url ?? p.name), p])).values()];
+  return { rows: uniqueRows, calls, categories: categoriesRead, pagesRead: categoriesRead, errors, reportedProducts, returnedProducts: uniqueRows.length, incompleteCategories, categoriesDiscovered: seen.size };
+}
 async function fetchSearchMarket(market) {
   const rows = [], errors = [];
   let calls = 0, queries = 0, pagesRead = 0;
@@ -288,11 +327,11 @@ async function main() {
   const report = { checkedAt, strategy: FETCH_MODE === "incremental" ? "alternating-getir-deals-refresh" : "daily-third-party-public-catalogue-refresh", provider: "ReefAPI", officialProvider: false, sources: [] };
   report.fullCatalogueCheckedAt = previousReport.fullCatalogueCheckedAt ?? null;
 
-  if (!API_KEY) {
+  if (!API_KEY && !MAVIAPI_KEY) {
     report.checkedAt = previousReport.checkedAt ?? null;
     report.strategy = previousReport.strategy ?? report.strategy;
     report.sources = [
-      { market: "A101", status: "missing_api_key", note: "REEFAPI_KEY gerekli." },
+      { market: "A101", status: "missing_api_key", note: "MAVIAPI_KEY gerekli." },
       { market: "CarrefourSA", status: "missing_api_key", note: "REEFAPI_KEY gerekli." },
       { market: "ŞOK", status: "missing_api_key", note: "REEFAPI_KEY gerekli." },
       ...SERVICES.map(x => ({ market: x.market, status: "missing_api_key", note: "REEFAPI_KEY gerekli." }))
@@ -320,12 +359,33 @@ async function main() {
       } else {
         for (const market of ["A101","CarrefourSA","ŞOK"]) {
           const row = { market, status: "started", calls: 0, queriesAttempted: 0, productsFound: 0, errors: [] };
+          if (market === "A101" && !MAVIAPI_KEY) {
+            row.status = "missing_api_key"; row.note = "Tam kategori kataloğu için MAVIAPI_KEY gerekli.";
+            report.sources.push(row); continue;
+          }
+          if (market !== "A101" && !API_KEY) {
+            row.status = "missing_api_key"; row.note = "Bu sağlayıcı için REEFAPI_KEY gerekli.";
+            report.sources.push(row); continue;
+          }
           try {
-            const result = market === "ŞOK" ? await fetchSokFullCatalogue() : await fetchSearchMarket(market);
+            const result = market === "A101" ? await fetchA101MaviCatalogue()
+              : market === "ŞOK" ? await fetchSokFullCatalogue()
+              : await fetchSearchMarket(market);
             row.calls = result.calls; row.queriesAttempted = result.queries ?? 0;
             row.categoriesRead = result.categories ?? 0; row.pagesRead = result.pagesRead ?? 0;
             row.errors = result.errors;
-            const normalized = result.rows.flatMap(p => normalizeRetailerProduct(market, p, checkedAt));
+            if (market === "A101") {
+              row.categoriesDiscovered = result.categoriesDiscovered ?? 0;
+              row.sourceReportedProducts = result.reportedProducts ?? 0;
+              row.productsReturnedByProvider = result.returnedProducts ?? 0;
+              row.incompleteCategories = result.incompleteCategories ?? 0;
+              row.catalogueCoverage = result.reportedProducts > 0 ? Math.round(result.returnedProducts / result.reportedProducts * 10000) / 100 : null;
+            }
+            const normalized = result.rows.flatMap(p => normalizeRetailerProduct(market, p, checkedAt)).map(offer => market === "A101" ? {
+              ...offer, sourceProvider: "MaviAPI", sourceMethod: "maviapi-a101-category-catalogue",
+              sourceNote: "MaviAPI üzerinden A101 Kapıda kategori kataloğundan alınan üçüncü taraf veri; A101 resmî API'si değildir. Fotoğraf A101 ürün kaydındaki görsel URL'sinden alınır.",
+              verification: "third-party-public-catalogue", automatedRefresh: "maviapi-a101-category-catalogue"
+            } : offer);
             row.productsFound = normalized.length; incoming.push(...normalized);
             row.status = normalized.length ? "products_extracted" : "no_verified_products";
             row.note = market === "ŞOK"
