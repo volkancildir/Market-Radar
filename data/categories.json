@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "language": "tr-TR",
-  "classificationPolicy": "Retailer-provided taxonomy takes precedence. Rule-based classification must be labelled as estimated. Unknown products remain uncategorized; never silently assign a guessed category.",
+  "classificationPolicy": "Migros Sanal Market'in resmî ana kategori adları ortak kategori ağacının temelidir. Diğer marketlerin ürünleri ürünün gerçek türüne göre bu ağaca eşlenir. Ürün formu aroma veya içerik kelimesinden önce gelir. Belirsiz ürünler Diğer / belirsiz olarak kalır; tahminî kategori atanmaz.",
   "categories": [
     {
       "id": "meyve-sebze",
@@ -617,6 +617,57 @@
             "Diğer pet ürünleri"
           ]
         }
+      ]
+    },
+    {
+      "id": "gurmepack-yemek",
+      "name": "Gurmepack Yemek",
+      "types": [
+        "Gurmepack hazır yemek",
+        "Gurmepack öğün"
+      ]
+    },
+    {
+      "id": "kitap-kirtasiye-oyuncak",
+      "name": "Kitap, Kırtasiye, Oyuncak",
+      "subcategories": [
+        {
+          "id": "kitap-kirtasiye",
+          "name": "Kitap & Kırtasiye",
+          "types": [
+            "Kitap",
+            "Defter",
+            "Kalem",
+            "Ofis gereci"
+          ]
+        },
+        {
+          "id": "oyuncak",
+          "name": "Oyuncak",
+          "types": [
+            "Oyuncak",
+            "Eğitici oyuncak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cicek",
+      "name": "Çiçek",
+      "types": [
+        "Kesme çiçek",
+        "Buket",
+        "Saksı bitkisi"
+      ]
+    },
+    {
+      "id": "elektronik",
+      "name": "Elektronik",
+      "types": [
+        "Telefon",
+        "Bilgisayar",
+        "Elektronik aksesuar",
+        "Küçük ev elektroniği"
       ]
     }
   ]
