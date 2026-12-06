@@ -76,7 +76,15 @@ const cases = [
 ["ROOC MEYVE SEBZE BIÇAĞI","ev-yasam"],
 ["Çaykur Bardak Poşet Çay 25'li","icecek"],
 ["Burcu Rende Domates 685 G","temel-gida"],
-["Tariş Kuru İncir 250 G","atistirmalik"]
+["Tariş Kuru İncir 250 G","atistirmalik"],
+  ["Cif Limonlu Krem Temizleyici 750 Ml","temizlik"],
+  ["Cif Meyve Sebze Yüzey Temizleyici","temizlik"],
+  ["Domates Salçası 700 G","temel-gida"],
+  ["Tamek Tatlı Biber Salçası 540 G","temel-gida"],
+  ["Elma Sirkesi 750 Ml","temel-gida"],
+  ["Cappy Meyveli İçecek Vişne 1 L","icecek"],
+  ["Dimes Meyveli İçecek Kayısı 1 L","icecek"],
+  ["Powerbank 10000 mAh","elektronik"]
 ];
 for (const [name, expected] of cases) {
   assert.equal(catFor(name), expected, "Wrong category for: " + name);
