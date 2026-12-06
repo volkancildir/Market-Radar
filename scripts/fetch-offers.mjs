@@ -478,7 +478,14 @@ for (const retailer of registry.retailers) {
             incoming.sourceNote = existing.sourceNote;
           }
           if (existing.price !== incoming.price) { incoming.previousPrice = existing.price; incoming.priceChangedAt = checkedAt; }
-          nextOffers[duplicateIndex] = { ...existing, ...incoming };
+          nextOffers[duplicateIndex] = {
+            ...existing, ...incoming,
+            // Preserve a previously verified product image when a retailer omits it on a later refresh.
+            imageUrl: incoming.imageUrl || existing.imageUrl || null,
+            imageSource: incoming.imageUrl ? incoming.imageSource : existing.imageSource,
+            imageAttribution: incoming.imageUrl ? incoming.imageAttribution : existing.imageAttribution,
+            imageVerifiedAt: incoming.imageUrl ? incoming.imageVerifiedAt : existing.imageVerifiedAt
+          };
         } else { nextOffers.push(incoming); row.newRecords++; }
         row.productsFound++;
       }
