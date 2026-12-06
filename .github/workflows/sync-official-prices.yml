@@ -42,9 +42,10 @@ jobs:
         run: node scripts/fetch-offers.mjs
       - name: Recover missing product photos from official product pages
         run: node scripts/enrich-product-images.mjs
-      - name: Read Getir and GetirBüyük public catalogues
+      - name: Read A101, ŞOK and CarrefourSA catalogues
         env:
           REEFAPI_KEY: ${{ secrets.REEFAPI_KEY }}
+          MAVIAPI_KEY: ${{ secrets.MAVIAPI_KEY }}
         run: node scripts/fetch-external-catalogs.mjs
       - name: Commit source fetch report
         run: |
