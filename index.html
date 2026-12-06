@@ -254,8 +254,16 @@ function catFor(n){
  };
  const word=(words)=>new RegExp("(^|[^a-z0-9çğıöşü])(?:"+words+")(?=$|[^a-z0-9çğıöşü])","i").test(v);
  const inc=(...terms)=>terms.some(x=>v.includes(x));
+ // Ürün türü istisnaları: içerik/aroma kelimesi ana kategoriyi değiştiremez.
+ if(inc("powerbank shot","powerb shot")) return "icecek";
+ if(inc("pizza unu","baklavalık un","baklavalik un","böreklik un","boreklik un","ekmek unu","galeta unu","mısır unu","misir unu","pirinç unu","pirinc unu")) return "temel-gida";
+ if(inc("tavuk suyu","kemik suyu","tavuk bulyon","tavuk çeşnili","tavuk cesnili","et suyu","ilikli kemik")) return "temel-gida";
+ if(inc("ekmek üstü sos","ekmekustu sos","menemen harcı","menemen harci","kahvaltılık sos")) return "temel-gida";
+ if(inc("mikrodalga mısır","mikrodalga misir","patlamış mısır","patlamis misir","patlamalık mısır","patlamalik misir","mısır çerezi","misir cerezi","kabak çekirdeği","kabak cekirdegi","soğan granül","sogan granül","soğan granül","limon tuzu","isot biber","toz kırmızı biber","öğütülmüş sarımsak","ogutulmus sarimsak")) return "temel-gida";
+ if(inc("üzüm pestili","uzum pestili","incir tatlısı","incir tatlisi","kabak tatlısı","kabak tatlisi","marmelat","nar ekşisi","nar eksisi","elma sirkesi","üzüm sirkesi","uzum sirkesi","limon suyu","sandoloz sakızlı")) return "temel-gida";
+ if(inc("çizi çıtır","cizi citir","peynirli kraker","soğanlı kraker","soganli kraker","parti boy","meyveli lokma","meyve aromalı şeker","meyve aromali seker","şeftali aromalı şeker","seftali aromali seker","draje sakız","draje sakiz","lokum","pestil","meyve barı","meyve bari")) return "atistirmalik";
  if(inc("gurmepack")) return "gurmepack-yemek";
- if(word("kesme çiçek|çiçek buketi|saksı çiçeği|saksı bitkisi|gül demeti|orkide|buket")) return "cicek";
+ if(word("kesme çiçek|çiçek buketi|saksı çiçeği|saksı bitkisi|gül demeti|buket") || (inc("orkide") && (inc("solo plant","saksı","bitki","canlı çiçek")))) return "cicek";
  if(word("kitap|defter|kırtasiye|kirtasiye|oyuncak|boyama kitabı|yapboz|kurşun kalem|tükenmez kalem|kalem seti")) return "kitap-kirtasiye-oyuncak";
  if(inc("telefon","akıllı saat","akilli saat","şarj cihazı","sarj cihazi","powerbank","kulaklık","kulaklik","televizyon","tablet bilgisayar","laptop","bilgisayar","elektronik","bluetooth hoparlör","bluetooth hoparlor")) return "elektronik";
 
@@ -326,7 +334,7 @@ function catFor(n){
  if(has(/(sıcak çikolata|sıcak kakao|kakao içeceği)/)) return "icecek";
  if(v.includes("yupo")) return "atistirmalik";
  // Fresh produce only: processed tomato, puree, dried fruit and flavoured confectionery are excluded.
- const processed=has(/\b(rende|rendesi|rendelenmiş|püre|püresi|salça|konserve|sos|kurutulmuş|kuru|kurusu|aromalı|şekerleme|lokum|meyveli lokma|bar|patlağı|cips|toz|çorba|harç)\b/);
+ const processed=has(/\b(rende|rendesi|rendelenmiş|püre|püresi|salça|konserve|sos|kurutulmuş|kuru|kurusu|aromalı|aroma|şekerleme|şeker|lokum|meyveli lokma|bar|patlağı|cips|çerez|çerezi|çekirdek|ezmesi|sirkesi|suyu|tatlı|marmelat|pestil|draje|sakız|kraker|parti boy|çeşni|öğütülmüş|granül|tuz|isot|kavrulmuş|dolgulu|kurabiye|bisküvi|biskuvi|kek|gofret|wafer|toz|çorba|harç)\b/);
  if(!processed && has(/\b(patates|soğan|domates|havuç|maydanoz|elma|armut|muz|portakal|mandalina|limon|üzüm|çilek|salatalık|biber|patlıcan|kabak|marul|roka|dereotu|nane|avokado|kavun|karpuz|incir|kayısı|mantar|sarımsak|lahana|brokoli|ıspanak|şeftali|nektarin|kiraz|vişne|greyfurt|turp|kereviz|pırasa|karnabahar|taze soğan|taze fasulye|bezelye|enginar|kuşkonmaz|hindiba|yaban mersini|ahududu|böğürtlen|ananas|mango|kivi|nar|ayva|hurma)\b/)) return "meyve-sebze";
  if(has(/\b(kahve|kahvesi|kahveli|espresso|americano|latte|mocha|cappuccino|çay|çayı|çaylı|matcha|ıhlamur|adaçayı|papatya|hibisküs|kuşburnu|salep|maden suyu|soda|içme suyu|meyve suyu|nektar|limonata|şalgam|gazoz|kola|enerji içeceği|soğuk çay|soğuk kahve|bitki çayı|tonik|şerbet|içecek|sıcak çikolata|kakao içeceği)\b/) ||
     has(/\b(nescafe|nescafé|jacobs|lipton|çaykur|doğuş|tchibo|coca.?cola|pepsi|fanta|sprite|uludağ|beypazarı|erikli|sırma|hayat su|red bull|monster|dimes|cappy|fruko|schweppes|starbucks|cafe crown)\b/)) return "icecek";
