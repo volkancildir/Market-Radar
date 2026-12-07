@@ -258,20 +258,23 @@ function catFor(n){
  // Ürün türü öncelikleri: içerik, aroma, marka veya ambalaj kelimesi kategoriyi bozamaz.
  // İçecek ve süt ürünleri meyve/aroma sözcüklerinden önce tanınır.
  if(inc("milkshake","enerji içeceği","enerji icecegi","energy drink","gorilla energy","red bull","monster energy","meyveli içecek","meyveli icecek","meyve suyu","nektar","limonata","şalgam","maden suyu","içme suyu","gazoz","kola","soğuk çay","soğuk kahve")) return "icecek";
- if(inc("kefir","quark","ayran","yoğurt","yogurt","süt","sut","peynir","labne","kaymak","tereyağı","tereyagi","margarin","milk","milkshake")) return "sut-kahvalti";
+ if(has(/\\b(kefir|quark|ayran|yoğurt|yogurt|süt|sut|peynir|labne|kaymak|tereyağı|tereyagi|margarin)\\b/)) return "sut-kahvalti";
  // Tavada pişirme adı, tava/ev gereci değildir; yiyecek türü korunur.
  if(inc("tava yoğurt","tava yogurt","tava tereyağı","tava peyniri","ankara tava","tavuk ızgara tava","tavuk izgara tava","piliç ızgara tava","pilic izgara tava")) {
    if(inc("tavuk","piliç","pilic")) return "et-balik-sarkuteri";
    if(inc("ankara tava")) return "hazir-yemek";
    return "sut-kahvalti";
  }
- if(inc("ton balığı","ton baligi","konserve ton","dilim mantar","bütün mantar konservesi","butun mantar konservesi","mantar konservesi","konserve mısır","konserve misir","konserve garnitür","konserve garnitur")) return "temel-gida";
+ if(inc("ton balığı","ton baligi","konserve ton")) return "et-balik-sarkuteri";
+ if(inc("dilim mantar","bütün mantar konservesi","butun mantar konservesi","mantar konservesi","konserve mısır","konserve misir","konserve garnitür","konserve garnitur")) return "temel-gida";
  if(inc("tada vegan","tada ankara tava","lods içilebilir","lods icilebilir","hazır yemek","hazir yemek","yemek kiti","hazır öğün","hazir ogun")) return "hazir-yemek";
- if(inc("oneo","oneo slims","sakız","sakiz","gum ","gummy","bisküvi","biskuvi","kraker","cookie","kurabiye","meyve bar","protein bar","granola bar","patlayan mısır","patlayan misir","mısır cipsi","misir cipsi","patates cipsi","marshmallow","yumuşak şeker","yumusak seker","şekerleme","sekerleme","çikolata","cikolata","gofret","wafer")) return "atistirmalik";
+ if(inc("oneo","oneo slims","biscolata","sakız","sakiz","gum ","gummy","bisküvi","biskuvi","kraker","cookie","kurabiye","meyve bar","protein bar","granola bar","patlayan mısır","patlayan misir","mısır cipsi","misir cipsi","patates cipsi","marshmallow","yumuşak şeker","yumusak seker","şekerleme","sekerleme","çikolata","cikolata","gofret","wafer")) return "atistirmalik";
  if(inc("mango passion","dr.oetker","dr. oetker") && inc("dessert","tatlı","tatli","passion","cool dream","puding")) return "firin-pastane";
  if(inc("orkide","çiçek buketi","cicek buketi","oyuncak","defter","kalem","kitap","kırtasiye","kirtasiye")) return "kitap-kirtasiye-oyuncak";
- if(inc("powerbank","şarj cihazı","sarj cihazi","kulaklık","kulaklik","bluetooth","elektronik aksesuar","mikrodalga fırın","mikrodalga firin","tencere","saklama kabı","saklama kabi","servis kasesi","sunum tabağı","sunum tabagi","servis kaşığı","servis kasigi","peçetelik","pecetelik","pipetli bardak","masa lambası","masa lambasi","kesme tahtası","kesme tahtasi","bıçak","bicak","makas","filtre kağıdı","filtre kagidi","pişirme kağıdı","pisirme kagidi")) return "ev-yasam";
- if(inc("superfresh ton balığı","superfresh ton baligi","dondurulmuş ton balığı","donuk ton balığı")) return "et-balik-sarkuteri";
+ if(inc("şarj cihazı","sarj cihazi","kulaklık","kulaklik","bluetooth","elektronik aksesuar","mikrodalga fırın","mikrodalga firin","tencere","saklama kabı","saklama kabi","servis kasesi","sunum tabağı","sunum tabagi","servis kaşığı","servis kasigi","peçetelik","pecetelik","pipetli bardak","masa lambası","masa lambasi","kesme tahtası","kesme tahtasi","bıçak","bicak","makas","filtre kağıdı","filtre kagidi","pişirme kağıdı","pisirme kagidi")) return "ev-yasam";
+ if(inc("elite organic powerbank shot")) return "icecek";
+ if(inc("dondurma sosu")) return "temel-gida";
+ if(inc("dondurma külahı","dondurma kulahi","dondurma karışımı","dondurma karisimi")) return "firin-pastane";
  if(inc("dondurulmuş","dondurulmus","donuk","frozen","ıff's","iff's")) return "dondurulmus";
 
  // Kesin ürün-formu öncelikleri: marka, koku veya içerik kelimesi ana kategoriyi bozamaz.
