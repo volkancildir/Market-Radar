@@ -291,6 +291,33 @@ body{height:auto!important;min-height:100vh!important;overflow-x:hidden!importan
  margin:0 auto!important;
 }
 
+
+/* Final image centering: center the actual image box, not a stretched image canvas */
+.product .p-visual{
+ position:relative!important;
+ display:block!important;
+ overflow:hidden!important;
+}
+.product .p-visual>.product-photo{
+ position:absolute!important;
+ top:50%!important;
+ left:50%!important;
+ right:auto!important;
+ bottom:auto!important;
+ display:block!important;
+ width:auto!important;
+ height:auto!important;
+ min-width:0!important;
+ min-height:0!important;
+ max-width:calc(100% - 12px)!important;
+ max-height:calc(100% - 12px)!important;
+ object-fit:contain!important;
+ object-position:50% 50%!important;
+ padding:0!important;
+ margin:0!important;
+ transform:translate(-50%,-50%)!important;
+}
+
 </style></head><body>
 <header class="top"><div class="wrap"><div class="nav"><div class="brand"><div class="mark">M</div>MarketRadar</div><div class="navright"><select id="district" class="location" aria-label="Kayıtlı ilçe"></select><button class="location-settings" id="locationSettings" type="button">⚙ Konum</button></div></div>
 <div class="hero"><div><div class="eyebrow">Akıllı alışveriş, daha az harcama</div><h1>Sepetini market market karşılaştır.</h1><p>Ürün fiyatlarını seçtiğin marketlerin resmî kaynaklarından takip et. Fiyatı doğrulanmayan ürünü tahmin etmeyiz.</p><div class="search"><input id="search" placeholder="Ürün, marka veya kategori ara…"><button id="searchBtn">Ara</button></div></div>
