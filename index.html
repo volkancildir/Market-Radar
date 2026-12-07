@@ -356,7 +356,7 @@ function catFor(n){
 
  // Ürün türü öncelikleri: içerik, aroma, marka veya ambalaj kelimesi kategoriyi bozamaz.
  // İçecek ve süt ürünleri meyve/aroma sözcüklerinden önce tanınır.
- if(inc("milkshake","enerji içeceği","enerji icecegi","energy drink","gorilla energy","red bull","monster energy","meyveli içecek","meyveli icecek","meyve suyu","nektar","limonata","şalgam","maden suyu","içme suyu","gazoz","soğuk çay","soğuk kahve","nescafe","n escafe","3ü1 arada","3'ü1 arada","kapsül kahve","kapsul kahve","espresso kapsül","espresso kapsul")) return "icecek";
+ if(inc("milkshake","enerji içeceği","enerji icecegi","energy drink","gorilla energy","red bull","monster energy","meyveli içecek","meyveli icecek","meyve suyu","nektar","limonata","şalgam","maden suyu","içme suyu","gazoz","soğuk çay","soğuk kahve","nescafe","n escafe","3ü1 arada","3'ü1 arada","kapsül kahve","kapsul kahve","espresso kapsül","espresso kapsul","sıcak çikolata","sicak cikolata")) return "icecek";
  if(has(/\\b(kefir|quark|ayran|yoğurt|yogurt|süt|sut|peynir|labne|kaymak|tereyağı|tereyagi|margarin)\\b/)) return "sut-kahvalti";
  // Tavada pişirme adı, tava/ev gereci değildir; yiyecek türü korunur.
  if(inc("tava yoğurt","tava yogurt","tava tereyağı","tava peyniri","ankara tava","tavuk ızgara tava","tavuk izgara tava","piliç ızgara tava","pilic izgara tava")) {
