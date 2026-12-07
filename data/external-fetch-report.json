@@ -7,7 +7,7 @@
     {
       "market": "A101",
       "status": "missing_api_key",
-      "note": "REEFAPI_KEY gerekli."
+      "note": "MAVIAPI_KEY gerekli."
     },
     {
       "market": "CarrefourSA",
@@ -16,16 +16,6 @@
     },
     {
       "market": "ŞOK",
-      "status": "missing_api_key",
-      "note": "REEFAPI_KEY gerekli."
-    },
-    {
-      "market": "Getir",
-      "status": "missing_api_key",
-      "note": "REEFAPI_KEY gerekli."
-    },
-    {
-      "market": "GetirBüyük",
       "status": "missing_api_key",
       "note": "REEFAPI_KEY gerekli."
     }

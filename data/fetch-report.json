@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T17:50:25.892Z",
+  "checkedAt": "2026-12-07T00:43:41.954Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-06T17:50:25.902Z",
+      "lastAttemptAt": "2026-12-07T00:43:41.968Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Anadolu Lezzetleri Kayseri Yeşil Mercimek 1 Kg",
-          "price": 99.95
+          "name": "Doyum Organik Köftelik Bulgur 1 Kg",
+          "price": 158.95
         },
         {
-          "name": "Cityfarm Organik Yeşil Mercimek 1 Kg",
-          "price": 263.95
+          "name": "Reis Çiğ Köftelik Bulgur 1 Kg",
+          "price": 94.95
         },
         {
-          "name": "Duru Yerli Yeşil Mercimek 1 Kg",
-          "price": 144.95
+          "name": "Yayla Köftelik Bulgur 1 Kg",
+          "price": 65.95
         },
         {
-          "name": "Yayla Yeşil Mercimek 1 Kg",
-          "price": 126.95
+          "name": "Duru Köftelik Bulgur 1 Kg",
+          "price": 75.95
         },
         {
-          "name": "Yayla Sarı Mercimek 1 Kg",
-          "price": 120.95
+          "name": "Duru Kepekli Köftelik Bulgur 1 Kg",
+          "price": 75.95
         }
       ]
     },
@@ -75,7 +75,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-06T17:50:46.217Z",
+      "lastAttemptAt": "2026-12-07T00:44:04.387Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -112,7 +112,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-06T17:50:46.950Z",
+      "lastAttemptAt": "2026-12-07T00:44:05.198Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -153,7 +153,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-06T17:50:47.760Z",
+      "lastAttemptAt": "2026-12-07T00:44:05.994Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -190,7 +190,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-06T17:50:48.614Z",
+      "lastAttemptAt": "2026-12-07T00:44:06.887Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -237,7 +237,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-06T17:50:51.445Z",
+      "lastAttemptAt": "2026-12-07T00:44:08.841Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
