@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T00:43:41.954Z",
+  "checkedAt": "2026-12-07T05:17:07.724Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-07T00:43:41.968Z",
+      "lastAttemptAt": "2026-12-07T05:17:07.735Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Doyum Organik Köftelik Bulgur 1 Kg",
-          "price": 158.95
+          "name": "Çaykur Kamelya Çay 1 Kg",
+          "price": 439.95
         },
         {
-          "name": "Reis Çiğ Köftelik Bulgur 1 Kg",
-          "price": 94.95
+          "name": "Çaykur Filiz Çay 500 G",
+          "price": 230
         },
         {
-          "name": "Yayla Köftelik Bulgur 1 Kg",
-          "price": 65.95
+          "name": "Çaykur Çay Çiçeği 200 G",
+          "price": 109.95
         },
         {
-          "name": "Duru Köftelik Bulgur 1 Kg",
-          "price": 75.95
+          "name": "Çaykur Çay Çiçeği 500 G",
+          "price": 234.95
         },
         {
-          "name": "Duru Kepekli Köftelik Bulgur 1 Kg",
-          "price": 75.95
+          "name": "Çaykur Altınbaş Çay 500 G",
+          "price": 314.95
         }
       ]
     },
@@ -65,10 +65,10 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 1,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -76,18 +76,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-07T00:44:04.387Z",
-      "errors": [
-        {
-          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
+      "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "a101",
@@ -102,10 +93,10 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -113,23 +104,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-07T00:44:05.198Z",
-      "errors": [
-        {
-          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
+      "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "sok",
@@ -143,10 +120,10 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -154,23 +131,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-07T00:44:05.994Z",
-      "errors": [
-        {
-          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
+      "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "bim",
@@ -190,7 +153,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-07T00:44:06.887Z",
+      "lastAttemptAt": "2026-12-07T05:17:29.229Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -237,7 +200,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 97,
-      "lastAttemptAt": "2026-12-07T00:44:08.841Z",
+      "lastAttemptAt": "2026-12-07T05:17:30.941Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
