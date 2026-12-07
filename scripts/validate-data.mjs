@@ -114,3 +114,26 @@ console.log("Kontrol başarılı:",offers.length,"fiyat gözlemi;",automated.len
 
 // Extended catalogue-audit regression tests.
 for (const [name, expected] of [["Gurmepack Tavuklu Yemek","gurmepack-yemek"],["Çiçek Buketi","cicek"],["Spiralli Defter 80 Yaprak","kitap-kirtasiye-oyuncak"],["Bluetooth Kulaklık","elektronik"],["Dimes Meyveli İçecek Vişne","icecek"],["Dimes Meyveli İçecek Kayısı","icecek"],["Lavi Meyveli İçecek Vişne","icecek"],["Meysu Meyveli İçecek Vişne","icecek"],["Iff’s Vişne 350 g","dondurulmus"],["Iff’s Böğürtlen 350 g","dondurulmus"],["İnci Biber Dolgulu Yeşil Zeytin","sut-kahvalti"],["Yurdum Közlenmiş Biber","temel-gida"],["Yurdum Közlenmiş Patlıcan","temel-gida"],["Kent Boringer Portakal Aromalı Granül 300 G","icecek"],["Doğadan Form Mango Şeftali Aromalı Avokado Yaprağı 18'li 27 G","icecek"],["Veronelli Lazanya 500 G","temel-gida"],["Pastavilla Junior Sebzeli Uzay Serisi 350G","temel-gida"],["Arbella Plus Glutensiz Burgu 400 G","temel-gida"],["Hazek Zahterli Çörek 400 G","firin-pastane"],["Dr.oetker Dekor Renkli Harfler 20 G","firin-pastane"],["Uno Denge Tam Buğdaylı & Çiya Tohumlu 400 G","firin-pastane"],["Untad Kanepe Sandviç 6'lı 200 G","firin-pastane"],["Elma","meyve-sebze"],["Burcu Rende Domates 685 G","temel-gida"],["Tariş Kuru İncir 250 G","atistirmalik"],["Hero Goodies Çilek Elma Pouch 100 G","bebek"],["Cif Krem Temizleyici 750 ml","temizlik"],["ROOC Meyve Sebze Bıçağı","ev-yasam"],["Çaykur Bardak Poşet Çay 25'li","icecek"],["Migros %3 Yağlı Uht Süt 1 L","sut-kahvalti"]]) assert.equal(classify(name), expected, "Yanlış kategori: " + name);
+
+ 
+// Category leak regressions found during a full audit of the stored catalogue.
+for (const [name, expected] of [
+ ["Tada Ankara Tava 220 G","hazir-yemek"],
+ ["Sütaş Tava Yoğurt 1 Kg","sut-kahvalti"],
+ ["Hasmandıra Tava Tereyağı 350 G","sut-kahvalti"],
+ ["Bolez Köylüm Piliç Izgara Tava Kg","et-balik-sarkuteri"],
+ ["Sek Çilekli Milkshake Bardak 285 Ml","icecek"],
+ ["Danone Süprix Marvel Oyuncak Hediyeli Çilek Aromalı Yoğurt 90 G","sut-kahvalti"],
+ ["Ülker Oneo Slims Karpuz 14 G","atistirmalik"],
+ ["Biscolata Mood Bardak 125 G","atistirmalik"],
+ ["Gorilla Energy Drink Nar Ahududu 500 Ml","icecek"],
+ ["Superfresh Ayçiçekyağlı Ton Balığı 2x140 G","et-balik-sarkuteri"],
+ ["Superfresh Mısır 200 G","temel-gida"],
+ ["Superfresh Garnitür 3 x 200 G","temel-gida"],
+ ["Burcu Dilim Mantar Cam Kavanoz 310 G","temel-gida"],
+ ["Tada Vegan Zeytinyağlı Ispanak 200 G","hazir-yemek"],
+ ["Benante Mango Dik Kenarlı Servis Kasesi","ev-yasam"],
+ ["Fo Orman Meyveli Dondurma Sosu 350 G","temel-gida"],
+ ["Koska Dondurma Külahı 10'lu 36 G","firin-pastane"],
+ ["Elite Organic Powerbank Shot 60 Ml","icecek"]
+]) assert.equal(classify(name), expected, "Kategori sızıntısı: " + name);
