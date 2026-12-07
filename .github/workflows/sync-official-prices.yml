@@ -24,7 +24,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,8 +39,12 @@ jobs:
           node --test scripts/retailer-adapters.test.mjs scripts/fetch-external-catalogs.test.mjs scripts/product-images.test.mjs scripts/enrich-product-images.test.mjs
           node --check scripts/fetch-external-catalogs.mjs
       - name: Read public official retailer pages
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: node scripts/fetch-offers.mjs
       - name: Recover missing product photos from official product pages
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: node scripts/enrich-product-images.mjs
       - name: Commit source fetch report
         run: |
