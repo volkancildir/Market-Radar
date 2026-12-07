@@ -219,6 +219,59 @@ body{height:auto!important;min-height:100vh!important;overflow-x:hidden!importan
  .p-visual{contain:layout paint}
  html,body{scroll-behavior:auto!important;overscroll-behavior-y:auto!important}
 }
+
+/* Product cards: screenshot-inspired editorial layout */
+.product{position:relative;overflow:hidden;padding:10px!important;border:1px solid #e3eae4!important;border-radius:15px!important;background:#fff;box-shadow:0 3px 13px rgba(16,61,50,.055)}
+.product .p-visual{position:relative;height:220px;min-height:220px;max-height:250px;aspect-ratio:3/4;margin:-1px -1px 9px;border-radius:11px;background:linear-gradient(145deg,#f7faf7,#eef4ef);overflow:hidden}
+.product .p-visual img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:8px}
+.product .p-top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:5px;flex-wrap:wrap}
+.product .p-top .tag{font-size:9px;padding:5px 7px;box-shadow:0 1px 5px #132d2014}
+.product .p-top .tag:last-child{background:#f2f4f1;color:#536158}
+.product .p-top .tag.warn{background:#fff0df;color:#925d15}
+.product-heading{min-width:0;padding:0 2px}
+.product .product-code{font-size:9px;color:#8a968e;letter-spacing:.2px;margin-bottom:3px}
+.product h3{font-size:13px;line-height:1.3;min-height:36px;margin:3px 0 4px;font-weight:800}
+.product .pack{font-size:10px;color:#6e7b73}
+.product-metrics{display:grid;grid-template-columns:1.15fr 1fr .9fr;gap:5px;margin-top:10px;padding:9px 7px;background:#f5f8f5;border:1px solid #e9efea;border-radius:10px}
+.product-metrics .metric{min-width:0;display:flex;flex-direction:column;gap:4px}
+.product-metrics .metric+.metric{border-left:1px solid #e0e8e1;padding-left:6px}
+.product-metrics .metric span{font-size:8px;color:#87938b;line-height:1.2}
+.product-metrics .metric b{font-size:11px;color:#26372e;line-height:1.2;overflow-wrap:anywhere}
+.product-metrics .metric-price .price{font-size:17px;color:var(--green);letter-spacing:-.5px}
+.product-metrics .old{font-size:9px}
+.product-details{padding:7px 2px 0;display:grid;gap:3px}
+.product .brand-line,.product .classification{font-size:9px;color:#748078;margin:0}
+.product .brand-line b{color:#27372e}
+.product .price-row{margin-top:8px;padding-top:7px;border-top:1px solid #edf1ed;align-items:center;gap:5px}
+.product .price-row .market-name{font-size:9px;color:#8a958e;margin:0}
+.product .add{font-size:10px;padding:8px 9px;min-height:34px;border-radius:9px;white-space:nowrap}
+.product .source-note{font-size:9px;line-height:1.35;margin-top:7px;padding-top:7px}
+@media(max-width:760px){
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .product{padding:7px!important;border-radius:12px!important}
+ .product .p-visual{height:clamp(125px,34vw,175px);min-height:125px;max-height:175px}
+ .product .p-visual img{padding:5px}
+ .product .p-top{top:5px;left:5px;right:5px}
+ .product .p-top .tag{font-size:7px;padding:4px 5px}
+ .product h3{font-size:10px;min-height:34px;line-height:1.25}
+ .product .product-code{font-size:8px}
+ .product .pack,.product .brand-line,.product .classification{font-size:8px}
+ .product-metrics{grid-template-columns:1.1fr 1fr .85fr;gap:3px;padding:7px 5px;margin-top:7px}
+ .product-metrics .metric span{font-size:7px}
+ .product-metrics .metric b{font-size:9px}
+ .product-metrics .metric-price .price{font-size:13px}
+ .product-metrics .metric+.metric{padding-left:4px}
+ .product .price-row{margin-top:6px;padding-top:6px}
+ .product .price-row .market-name{font-size:8px}
+ .product .add{font-size:8px;padding:7px 5px;min-height:30px}
+ .product .source-note{font-size:8px}
+}
+@media(max-width:360px){
+ .product .p-visual{height:120px;min-height:120px}
+ .product-metrics .metric-price .price{font-size:12px}
+ .product .add{font-size:7px}
+}
+
 </style></head><body>
 <header class="top"><div class="wrap"><div class="nav"><div class="brand"><div class="mark">M</div>MarketRadar</div><div class="navright"><select id="district" class="location" aria-label="Kayıtlı ilçe"></select><button class="location-settings" id="locationSettings" type="button">⚙ Konum</button></div></div>
 <div class="hero"><div><div class="eyebrow">Akıllı alışveriş, daha az harcama</div><h1>Sepetini market market karşılaştır.</h1><p>Ürün fiyatlarını seçtiğin marketlerin resmî kaynaklarından takip et. Fiyatı doğrulanmayan ürünü tahmin etmeyiz.</p><div class="search"><input id="search" placeholder="Ürün, marka veya kategori ara…"><button id="searchBtn">Ara</button></div></div>
@@ -474,6 +527,19 @@ function hasVerifiedMarketImage(o){
  try{const u=new URL(o.imageUrl);return u.protocol==="https:"&&(hosts[o.market]||[]).includes(u.hostname)&&/\.(?:jpe?g|png|webp)$/i.test(u.pathname)&&!/logo|placeholder|banner|hero|category|icon|sprite/i.test(u.pathname);}
  catch{return false;}
 }
+function unitPriceLabel(packSize,price){
+ const value=String(packSize||"").toLocaleLowerCase("tr").replace(",",".");
+ const match=value.match(/(\d+(?:\.\d+)?)\s*(kg|kilogram|g|gr|gram|l|lt|litre|ml|mililitre|adet|li|lı)\b/);
+ if(!match)return "Belirtilmemiş";
+ const amount=Number(match[1]),unit=match[2];
+ if(!Number.isFinite(amount)||amount<=0)return "Belirtilmemiş";
+ let base=1,label="";
+ if(["kg","kilogram","l","lt","litre"].includes(unit)){base=amount;label=unit==="kg"||unit==="kilogram"?"kg":"L";}
+ else if(["g","gr","gram"].includes(unit)){base=amount/1000;label="kg";}
+ else if(["ml","mililitre"].includes(unit)){base=amount/1000;label="L";}
+ else {base=amount;label="adet";}
+ return money(price/base)+"/"+label;
+}
 function renderProducts(){
  let q=document.getElementById("search").value.trim();
  let list=offers.filter(o=>{
@@ -492,7 +558,10 @@ function renderProducts(){
  document.getElementById("products").innerHTML=list.length?pageItems.map(o=>{
   const brand=brandForDisplay(o);
   const categoryName=taxonomy.find(x=>x.id===catFor(o.productName))?.name||"Diğer / belirsiz";
-  return '<article class="product"><div class="p-visual"><img class="product-photo" src="'+esc(o.imageUrl)+'" alt="'+esc(o.productName)+'" loading="lazy" decoding="async" onerror="this.closest(&quot;.product&quot;).remove()"></div><div class="p-top"><span class="tag">'+(o.priceType==="indirimli"?"İndirimli":o.priceType==="kartli"?"Kartlı fiyat":o.priceType==="kosullu"?"Koşullu fiyat":o.priceType==="paket"?"Paket fiyatı":o.priceType==="aktuel"?"Aktüel fiyat":o.verification==="third-party-public-catalogue"?"Üçüncü taraf katalog":"Resmî fiyat")+'</span><span class="tag">'+(Date.now()-new Date(o.checkedAt).getTime()>86400000?"Eski fiyat · kontrol gerekli":"Son 24 saatte kontrol")+'</span></div><h3>'+esc(o.productName)+'</h3><div class="pack">'+esc(o.packSize||"Gramaj bilgisi belirtilmemiş")+'</div><div class="classification">Kategori: '+esc(categoryName)+' · otomatik sınıflandırma</div><div class="brand-line">Marka: <b>'+esc(brand)+'</b></div><div class="price-row"><div><div class="price">'+money(o.price)+'</div>'+(o.originalPrice&&o.originalPrice>o.price?'<div class="old">'+money(o.originalPrice)+'</div>':'')+'<div class="market-name">Market: <b>'+esc(o.market)+'</b></div></div><button class="add" data-add="'+esc(o.id)+'">+ Sepete ekle</button></div><div class="source-note">'+esc(o.sourceNote||"Otomatik resmî sayfa kontrolü")+' · '+new Date(o.checkedAt).toLocaleString("tr-TR")+'<br><a href="'+esc(o.sourceUrl)+'" target="_blank" rel="noopener">Kaynak sayfayı aç ↗</a></div></article>';
+  const freshness=Date.now()-new Date(o.checkedAt).getTime()>86400000?"Kontrol gerekli":"Güncel kontrol";
+  const unit=unitPriceLabel(o.packSize,o.price);
+  const priceLabel=o.priceType==="indirimli"?"İndirimli":o.priceType==="kartli"?"Kartlı fiyat":o.priceType==="kosullu"?"Koşullu fiyat":o.priceType==="paket"?"Paket fiyatı":o.priceType==="aktuel"?"Aktüel fiyat":"Resmî fiyat";
+  return '<article class="product"><div class="p-visual"><img class="product-photo" src="'+esc(o.imageUrl)+'" alt="'+esc(o.productName)+'" loading="lazy" decoding="async" onerror="this.closest(&quot;.product&quot;).remove()"><div class="p-top"><span class="tag">'+priceLabel+'</span><span class="tag '+(freshness==="Kontrol gerekli"?"warn":"")+'">'+freshness+'</span></div></div><div class="product-heading"><div class="product-code">'+esc(o.sourceSku?"Ürün kodu: "+o.sourceSku:o.market+" · ürün")+'</div><h3>'+esc(o.productName)+'</h3><div class="pack">'+esc(o.packSize||"Gramaj bilgisi kaynakta belirtilmemiş")+'</div></div><div class="product-metrics"><div class="metric metric-price"><span>Satış fiyatı</span><b class="price">'+money(o.price)+'</b>'+(o.originalPrice&&o.originalPrice>o.price?'<small class="old">'+money(o.originalPrice)+'</small>':'')+'</div><div class="metric"><span>Birim fiyatı</span><b>'+esc(unit)+'</b></div><div class="metric"><span>Market</span><b>'+esc(o.market)+'</b></div></div><div class="product-details"><div class="brand-line">Marka: <b>'+esc(brand)+'</b></div><div class="classification">Kategori: '+esc(categoryName)+'</div></div><div class="price-row"><span class="market-name">Kaynak fiyatı</span><button class="add" data-add="'+esc(o.id)+'">+ Sepete ekle</button></div><div class="source-note">'+esc(o.sourceNote||"Otomatik resmî sayfa kontrolü")+' · '+new Date(o.checkedAt).toLocaleString("tr-TR")+'<br><a href="'+esc(o.sourceUrl)+'" target="_blank" rel="noopener">Kaynak sayfayı aç ↗</a></div></article>';
  }).join(""):'<div class="empty">Bu filtrelerde doğrulanmış fiyat kaydı yok. Fiyatı olmayan ürün için tahminî fiyat gösterilmiyor.</div>';
  const pager=document.getElementById("productPager");
  pager.innerHTML=list.length>PRODUCTS_PER_PAGE?'<button type="button" data-page="prev" '+(productPage===1?'disabled':'')+'>← Önceki</button><span>'+productPage+' / '+pageCount+' · '+list.length+' ürün</span><button type="button" data-page="next" '+(productPage===pageCount?'disabled':'')+'>Sonraki →</button>':(list.length?'<span>'+list.length+' ürün gösteriliyor</span>':'');
