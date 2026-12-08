@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-08T01:59:26.887Z",
-  "strategy": "official-sitemap-category-product-pages",
+  "checkedAt": "2026-12-08T05:44:15.546Z",
+  "strategy": "incremental-15-minute-price-refresh",
   "limits": {
-    "maxProductPagesPerRetailer": 12000,
+    "maxProductPagesPerRetailer": 40,
     "maxSitemaps": 200,
     "concurrency": 2,
     "requestDelayMs": 700,
@@ -21,43 +21,40 @@
       ],
       "status": "products_extracted",
       "httpStatus": 200,
-      "sitemapUrlsFound": 12000,
-      "pagesAttempted": 12000,
-      "pagesRead": 12000,
-      "productsFound": 11924,
-      "added": 50,
+      "sitemapUrlsFound": 0,
+      "pagesAttempted": 41,
+      "pagesRead": 41,
+      "productsFound": 40,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 50,
-      "updatedRecords": 11874,
-      "lastAttemptAt": "2026-12-08T01:59:43.287Z",
+      "newRecords": 0,
+      "updatedRecords": 40,
+      "lastAttemptAt": "2026-12-08T05:44:15.575Z",
       "errors": [],
       "discoveryWarnings": [],
-      "catalogPagesDiscovered": 56,
-      "catalogPagesRead": 75,
-      "productPagesDiscovered": 12000,
       "categoryProductLinksFound": 0,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Touch Me Kids Paslanmaz Çelik Yemek Termosu 450 Ml",
-          "price": 999.95
+          "name": "Cipso Tırtıklı Peynir Soğan Aromalı Patates Cips 160 G",
+          "price": 86.95
         },
         {
-          "name": "Paşabahçe Timeless Golden Touch Kase 225 Cc",
-          "price": 499.95
+          "name": "Cipso Tırtıklı Ketçap Aromalı Patates Cipsi 125 G",
+          "price": 63.9
         },
         {
-          "name": "Paşabahçe Conical Meşrubat Bardağı 570 Ml",
-          "price": 109.95
+          "name": "Cipso Tarladan Klasik Düz İnce Patates Cipsi 125 G",
+          "price": 49.9
         },
         {
-          "name": "Paşabahçe Iconic Su Bardağı 270 Ml 3'lü",
-          "price": 279.95
+          "name": "Topzcorn Karamel & Tereyağlı Glütensiz Popcorn 100 G",
+          "price": 74.9
         },
         {
-          "name": "Cambu Gold Baskılı Renkli Cam Kupa 400 Ml",
-          "price": 129.95
+          "name": "Migros Sade Patates Cipsi 150 G",
+          "price": 47.5
         }
       ]
     },
@@ -68,10 +65,10 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 1,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -79,34 +76,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-08T03:39:18.739Z",
-      "errors": [
-        {
-          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.carrefoursa.com/robots.txt",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.carrefoursa.com/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.carrefoursa.com/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "catalogPagesDiscovered": 0,
-      "catalogPagesRead": 0,
-      "productPagesDiscovered": 0,
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "a101",
@@ -121,10 +93,10 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -132,35 +104,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-08T03:39:19.541Z",
-      "errors": [
-        {
-          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.a101.com.tr/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "catalogPagesDiscovered": 0,
-      "catalogPagesRead": 0,
-      "productPagesDiscovered": 0,
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "sok",
@@ -174,10 +120,10 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -185,39 +131,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-08T03:39:20.458Z",
-      "errors": [
-        {
-          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.sokmarket.com.tr/robots.txt",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "catalogPagesDiscovered": 0,
-      "catalogPagesRead": 0,
-      "productPagesDiscovered": 0,
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "bim",
@@ -227,31 +143,42 @@
         "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
         "https://www.bim.com.tr/"
       ],
-      "status": "source_unavailable",
-      "httpStatus": null,
+      "status": "products_extracted",
+      "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
-      "pagesRead": 0,
-      "productsFound": 0,
+      "pagesAttempted": 2,
+      "pagesRead": 2,
+      "productsFound": 134,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
-      "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-08T03:39:22.371Z",
-      "errors": [
+      "updatedRecords": 134,
+      "lastAttemptAt": "2026-12-08T05:44:36.262Z",
+      "errors": [],
+      "discoveryWarnings": [],
+      "categoryProductLinksFound": 0,
+      "stopReason": null,
+      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
+      "sampleProducts": [
         {
-          "url": "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
-          "error": "anchorText is not defined"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.bim.com.tr/sitemap.xml",
-          "error": "HTTP 404"
+          "name": "Çikolata Kaplı Fındıklı Gofret",
+          "price": 49
         },
         {
-          "url": "https://www.bim.com.tr/sitemap_index.xml",
-          "error": "HTTP 404"
+          "name": "Karışık Yumuşak Şeker",
+          "price": 79
+        },
+        {
+          "name": "Meyve Sulu Yumuşak Şekerleme",
+          "price": 159
+        },
+        {
+          "name": "Çilek Aromalı Marshmallow",
+          "price": 69
+        },
+        {
+          "name": "Şekersiz Sakız Çeşitleri",
+          "price": 25
         }
       ]
     },
@@ -263,40 +190,58 @@
         "https://www.tkkoop.com.tr/haftalik-kampanyalar/kat-kat-firsat",
         "https://www.tkkoop.com.tr/"
       ],
-      "status": "pages_read_no_verified_prices",
+      "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 23,
-      "pagesRead": 23,
-      "productsFound": 0,
-      "added": 0,
+      "pagesAttempted": 42,
+      "pagesRead": 42,
+      "productsFound": 92,
+      "added": 82,
       "blocked": 0,
-      "newRecords": 0,
-      "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-08T03:39:25.533Z",
+      "newRecords": 82,
+      "updatedRecords": 10,
+      "lastAttemptAt": "2026-12-08T05:44:37.862Z",
       "errors": [],
       "discoveryWarnings": [],
-      "catalogPagesDiscovered": 20,
-      "catalogPagesRead": 21,
-      "productPagesDiscovered": 0,
       "categoryProductLinksFound": 0,
       "stopReason": null,
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
+      "sampleProducts": [
+        {
+          "name": "YAYLA HİTOS YER FISTIĞI EZMELİ...",
+          "price": 34.9
+        },
+        {
+          "name": "KUZEYDEN BERRY MİX MADEN SUYU...",
+          "price": 62
+        },
+        {
+          "name": "BE COOL MANGO&H.CEVİZİ&ÇARKIFE...",
+          "price": 39.9
+        },
+        {
+          "name": "PEYMAN BAHÇEDEN ORTAYA KARIŞIK...",
+          "price": 119.5
+        },
+        {
+          "name": "YAYLA NOTTO SRİRACHA ÇEŞNİLİ P...",
+          "price": 58.9
+        }
+      ]
     }
   ],
   "summary": {
-    "totalStoredObservations": 13414,
+    "totalStoredObservations": 13496,
     "byMarket": {
       "Migros": 12649,
       "CarrefourSA": 0,
       "A101": 0,
       "ŞOK": 0,
       "BİM": 678,
-      "Tarım Kredi": 87
+      "Tarım Kredi": 169
     },
-    "refreshedThisRun": 11924,
-    "newThisRun": 50,
-    "updatedThisRun": 11874
+    "refreshedThisRun": 266,
+    "newThisRun": 82,
+    "updatedThisRun": 184
   }
 }
