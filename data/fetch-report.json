@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T05:44:15.546Z",
+  "checkedAt": "2026-12-08T17:13:41.756Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-08T05:44:15.575Z",
+      "lastAttemptAt": "2026-12-08T17:13:41.785Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Cipso Tırtıklı Peynir Soğan Aromalı Patates Cips 160 G",
-          "price": 86.95
+          "name": "Ülker Çizi Çıtır Peynir & Biftek 50 G",
+          "price": 30
         },
         {
-          "name": "Cipso Tırtıklı Ketçap Aromalı Patates Cipsi 125 G",
-          "price": 63.9
+          "name": "Ülker Çizi Çıtır Tulum Peyniri & Köz Biber 50 G",
+          "price": 30
         },
         {
-          "name": "Cipso Tarladan Klasik Düz İnce Patates Cipsi 125 G",
-          "price": 49.9
+          "name": "Torku Miniki Turtacık Portakal Jöleli Bisküvi 94 G",
+          "price": 22.5
         },
         {
-          "name": "Topzcorn Karamel & Tereyağlı Glütensiz Popcorn 100 G",
-          "price": 74.9
+          "name": "Masimo Zeytin Yağı (%4) & Ayçiçek Yağı (%4) Grissini 120 G",
+          "price": 129.95
         },
         {
-          "name": "Migros Sade Patates Cipsi 150 G",
-          "price": 47.5
+          "name": "Eti Gong Pops Peynir Acı 50 G",
+          "price": 45
         }
       ]
     },
@@ -65,20 +65,29 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 1,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-08T03:39:18.739Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-08T17:14:05.292Z",
+      "errors": [
+        {
+          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "a101",
@@ -93,20 +102,34 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 2,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-08T03:39:19.541Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-08T17:14:06.084Z",
+      "errors": [
+        {
+          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "sok",
@@ -120,20 +143,34 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 2,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-08T03:39:20.458Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-08T17:14:07.047Z",
+      "errors": [
+        {
+          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "bim",
@@ -153,7 +190,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-08T05:44:36.262Z",
+      "lastAttemptAt": "2026-12-08T17:14:08.013Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -196,11 +233,11 @@
       "pagesAttempted": 42,
       "pagesRead": 42,
       "productsFound": 92,
-      "added": 82,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 82,
-      "updatedRecords": 10,
-      "lastAttemptAt": "2026-12-08T05:44:37.862Z",
+      "newRecords": 0,
+      "updatedRecords": 92,
+      "lastAttemptAt": "2026-12-08T17:14:09.948Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -241,7 +278,7 @@
       "Tarım Kredi": 169
     },
     "refreshedThisRun": 266,
-    "newThisRun": 82,
-    "updatedThisRun": 184
+    "newThisRun": 0,
+    "updatedThisRun": 266
   }
 }
