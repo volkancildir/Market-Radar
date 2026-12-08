@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-08T17:13:41.756Z",
-  "strategy": "incremental-15-minute-price-refresh",
+  "checkedAt": "2026-12-08T18:25:13.255Z",
+  "strategy": "official-sitemap-category-product-pages",
   "limits": {
-    "maxProductPagesPerRetailer": 40,
+    "maxProductPagesPerRetailer": 12000,
     "maxSitemaps": 200,
     "concurrency": 2,
     "requestDelayMs": 700,
@@ -21,40 +21,43 @@
       ],
       "status": "products_extracted",
       "httpStatus": 200,
-      "sitemapUrlsFound": 0,
-      "pagesAttempted": 41,
-      "pagesRead": 41,
-      "productsFound": 40,
-      "added": 0,
+      "sitemapUrlsFound": 12000,
+      "pagesAttempted": 12000,
+      "pagesRead": 12000,
+      "productsFound": 11924,
+      "added": 143,
       "blocked": 0,
-      "newRecords": 0,
-      "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-08T17:13:41.785Z",
+      "newRecords": 143,
+      "updatedRecords": 11781,
+      "lastAttemptAt": "2026-12-08T18:25:32.106Z",
       "errors": [],
       "discoveryWarnings": [],
+      "catalogPagesDiscovered": 56,
+      "catalogPagesRead": 75,
+      "productPagesDiscovered": 12000,
       "categoryProductLinksFound": 0,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Ülker Çizi Çıtır Peynir & Biftek 50 G",
-          "price": 30
+          "name": "One Up Omega 3 1000 Mg 30 Kapsül",
+          "price": 229.95
         },
         {
-          "name": "Ülker Çizi Çıtır Tulum Peyniri & Köz Biber 50 G",
-          "price": 30
+          "name": "Voop Collagen Beauty 5500Mg Nar Aromalı 15 Shot x 40 ml",
+          "price": 978.95
         },
         {
-          "name": "Torku Miniki Turtacık Portakal Jöleli Bisküvi 94 G",
-          "price": 22.5
+          "name": "Dove Stick Original 50 Ml",
+          "price": 364.95
         },
         {
-          "name": "Masimo Zeytin Yağı (%4) & Ayçiçek Yağı (%4) Grissini 120 G",
-          "price": 129.95
+          "name": "NIVEA MEN Erkek Stick Deodorant Black&White Invisible Fresh 50 Ml, 72 Saat Anti-perspirant",
+          "price": 349.95
         },
         {
-          "name": "Eti Gong Pops Peynir Acı 50 G",
-          "price": 45
+          "name": "NIVEA Soft Nemlendirici El, Yüz ve Vücut Bakım Kremi 75 Ml",
+          "price": 64.95
         }
       ]
     },
@@ -75,7 +78,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-08T17:14:05.292Z",
+      "lastAttemptAt": "2026-12-08T20:06:51.811Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -83,7 +86,23 @@
           "error": "HTTP 403"
         }
       ],
-      "discoveryWarnings": [],
+      "discoveryWarnings": [
+        {
+          "url": "https://www.carrefoursa.com/robots.txt",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.carrefoursa.com/sitemap.xml",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.carrefoursa.com/sitemap_index.xml",
+          "error": "HTTP 403"
+        }
+      ],
+      "catalogPagesDiscovered": 0,
+      "catalogPagesRead": 0,
+      "productPagesDiscovered": 0,
       "categoryProductLinksFound": 0,
       "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
       "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
@@ -112,7 +131,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-08T17:14:06.084Z",
+      "lastAttemptAt": "2026-12-08T20:06:53.189Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -125,7 +144,19 @@
           "error": "HTTP 403"
         }
       ],
-      "discoveryWarnings": [],
+      "discoveryWarnings": [
+        {
+          "url": "https://www.a101.com.tr/sitemap.xml",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/sitemap_index.xml",
+          "error": "HTTP 403"
+        }
+      ],
+      "catalogPagesDiscovered": 0,
+      "catalogPagesRead": 0,
+      "productPagesDiscovered": 0,
       "categoryProductLinksFound": 0,
       "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
       "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
@@ -153,7 +184,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-08T17:14:07.047Z",
+      "lastAttemptAt": "2026-12-08T20:06:54.318Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -166,7 +197,23 @@
           "error": "HTTP 403"
         }
       ],
-      "discoveryWarnings": [],
+      "discoveryWarnings": [
+        {
+          "url": "https://www.sokmarket.com.tr/robots.txt",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.sokmarket.com.tr/sitemap.xml",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.sokmarket.com.tr/sitemap_index.xml",
+          "error": "HTTP 403"
+        }
+      ],
+      "catalogPagesDiscovered": 0,
+      "catalogPagesRead": 0,
+      "productPagesDiscovered": 0,
       "categoryProductLinksFound": 0,
       "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
       "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
@@ -180,42 +227,31 @@
         "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
         "https://www.bim.com.tr/"
       ],
-      "status": "products_extracted",
-      "httpStatus": 200,
+      "status": "source_unavailable",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
-      "pagesRead": 2,
-      "productsFound": 134,
+      "pagesAttempted": 0,
+      "pagesRead": 0,
+      "productsFound": 0,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
-      "updatedRecords": 134,
-      "lastAttemptAt": "2026-12-08T17:14:08.013Z",
-      "errors": [],
-      "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "stopReason": null,
-      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
-      "sampleProducts": [
+      "updatedRecords": 0,
+      "lastAttemptAt": "2026-12-08T20:06:56.796Z",
+      "errors": [
         {
-          "name": "Çikolata Kaplı Fındıklı Gofret",
-          "price": 49
+          "url": "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
+          "error": "anchorText is not defined"
+        }
+      ],
+      "discoveryWarnings": [
+        {
+          "url": "https://www.bim.com.tr/sitemap.xml",
+          "error": "HTTP 404"
         },
         {
-          "name": "Karışık Yumuşak Şeker",
-          "price": 79
-        },
-        {
-          "name": "Meyve Sulu Yumuşak Şekerleme",
-          "price": 159
-        },
-        {
-          "name": "Çilek Aromalı Marshmallow",
-          "price": 69
-        },
-        {
-          "name": "Şekersiz Sakız Çeşitleri",
-          "price": 25
+          "url": "https://www.bim.com.tr/sitemap_index.xml",
+          "error": "HTTP 404"
         }
       ]
     },
@@ -230,17 +266,20 @@
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 42,
-      "pagesRead": 42,
+      "pagesAttempted": 105,
+      "pagesRead": 105,
       "productsFound": 92,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 92,
-      "lastAttemptAt": "2026-12-08T17:14:09.948Z",
+      "lastAttemptAt": "2026-12-08T20:07:00.410Z",
       "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
+      "catalogPagesDiscovered": 20,
+      "catalogPagesRead": 21,
+      "productPagesDiscovered": 82,
+      "categoryProductLinksFound": 82,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
@@ -268,17 +307,17 @@
     }
   ],
   "summary": {
-    "totalStoredObservations": 13496,
+    "totalStoredObservations": 13639,
     "byMarket": {
-      "Migros": 12649,
+      "Migros": 12792,
       "CarrefourSA": 0,
       "A101": 0,
       "ŞOK": 0,
       "BİM": 678,
       "Tarım Kredi": 169
     },
-    "refreshedThisRun": 266,
-    "newThisRun": 0,
-    "updatedThisRun": 266
+    "refreshedThisRun": 12016,
+    "newThisRun": 143,
+    "updatedThisRun": 11873
   }
 }
