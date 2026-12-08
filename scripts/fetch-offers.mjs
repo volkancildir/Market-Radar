@@ -263,6 +263,7 @@ function extractCatalogPageLinks(html, pageUrl) {
   const found = new Set(extractRetailerCategoryLinks(html, pageUrl, retailerId));
   for (const m of html.matchAll(/<a\b([^>]*)href=["']([^"'#]+)["']([^>]*)>/gi)) {
     const attrs = m[1] + " " + m[3];
+    const anchorText = cleanText(m[0]);
     const href = absoluteUrl(m[2], pageUrl);
     if (!href || new URL(href).origin !== origin) continue;
     const u = new URL(href), path = u.pathname;
