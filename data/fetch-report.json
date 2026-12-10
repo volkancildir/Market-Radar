@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-10T03:00:27.801Z",
-  "strategy": "official-sitemap-category-product-pages",
+  "checkedAt": "2026-12-10T05:53:26.905Z",
+  "strategy": "incremental-15-minute-price-refresh",
   "limits": {
-    "maxProductPagesPerRetailer": 12000,
+    "maxProductPagesPerRetailer": 40,
     "maxSitemaps": 200,
     "concurrency": 2,
     "requestDelayMs": 700,
@@ -21,43 +21,40 @@
       ],
       "status": "products_extracted",
       "httpStatus": 200,
-      "sitemapUrlsFound": 12000,
-      "pagesAttempted": 12000,
-      "pagesRead": 12000,
-      "productsFound": 11924,
-      "added": 130,
+      "sitemapUrlsFound": 0,
+      "pagesAttempted": 41,
+      "pagesRead": 41,
+      "productsFound": 40,
+      "added": 0,
       "blocked": 0,
-      "newRecords": 130,
-      "updatedRecords": 11794,
-      "lastAttemptAt": "2026-12-10T03:00:43.971Z",
+      "newRecords": 0,
+      "updatedRecords": 40,
+      "lastAttemptAt": "2026-12-10T05:53:26.934Z",
       "errors": [],
       "discoveryWarnings": [],
-      "catalogPagesDiscovered": 56,
-      "catalogPagesRead": 75,
-      "productPagesDiscovered": 12000,
       "categoryProductLinksFound": 0,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Duru Lux Perfumes Orkide Özleri Duş Jeli 450 Ml",
-          "price": 239.95
+          "name": "Ülker Yupo Jelly Şeftali Halkası 70 G",
+          "price": 44.95
         },
         {
-          "name": "Dove Köpük Duş Jeli Argan Yağı 10 Kat Daha Yoğun Köpüğe Sahip Kremsi Formül 200 Ml",
-          "price": 449.95
+          "name": "Ülker Yupo Jelly Metre Yaban Mersini 50 G",
+          "price": 24.45
         },
         {
-          "name": "Koleston Intense Saç Boyası 9/0 Açık Sarı",
-          "price": 229.95
+          "name": "Rocco Rengarenk Ekşi 35 G",
+          "price": 25.95
         },
         {
-          "name": "Koleston Intense Saç Boyası 10/81 Ultra Açık Küllü Sarısı",
-          "price": 229.95
+          "name": "Haribo Altın Ayıcık Tas 175 G",
+          "price": 91.95
         },
         {
-          "name": "L’Oréal Paris Excellence Creme Nude Renkler Saç Boyası – 10U Nude Açık Sarı",
-          "price": 499.95
+          "name": "Jelibon Sour Patch Kids Karışık Meyve Şeker 160 G",
+          "price": 118.45
         }
       ]
     },
@@ -68,10 +65,10 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 1,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -79,34 +76,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-10T04:37:32.190Z",
-      "errors": [
-        {
-          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.carrefoursa.com/robots.txt",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.carrefoursa.com/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.carrefoursa.com/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "catalogPagesDiscovered": 0,
-      "catalogPagesRead": 0,
-      "productPagesDiscovered": 0,
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "a101",
@@ -121,10 +93,10 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -132,35 +104,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-10T04:37:33.106Z",
-      "errors": [
-        {
-          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.a101.com.tr/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "catalogPagesDiscovered": 0,
-      "catalogPagesRead": 0,
-      "productPagesDiscovered": 0,
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "sok",
@@ -174,10 +120,10 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -185,39 +131,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-10T04:37:34.033Z",
-      "errors": [
-        {
-          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.sokmarket.com.tr/robots.txt",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "catalogPagesDiscovered": 0,
-      "catalogPagesRead": 0,
-      "productPagesDiscovered": 0,
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "bim",
@@ -230,332 +146,39 @@
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 155,
-      "pagesRead": 99,
-      "productsFound": 1624,
+      "pagesAttempted": 2,
+      "pagesRead": 2,
+      "productsFound": 178,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
-      "updatedRecords": 1624,
-      "lastAttemptAt": "2026-12-10T04:37:35.908Z",
-      "errors": [
-        {
-          "url": "https://www.bim.com.tr/Categories/100/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/108/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/626/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/627/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/659/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/103/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/655/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/675/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/656/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/657/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/658/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/622/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/628/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/679/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/629/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/676/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/631/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/102/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/104/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/636/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/637/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/647/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/661/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/649/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/651/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/672/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/674/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/648/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/653/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/654/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/673/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/640/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/641/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/642/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/644/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/105/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/630/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/680/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/681/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/683/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/660/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/111/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/124/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/254/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/616/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/617/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/618/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/621/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/684/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/700/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/705/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/697/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/695/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/696/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/691/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/Categories/701/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.bim.com.tr/sitemap.xml",
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.bim.com.tr/sitemap_index.xml",
-          "error": "HTTP 404"
-        }
-      ],
-      "catalogPagesDiscovered": 82,
-      "catalogPagesRead": 153,
-      "productPagesDiscovered": 0,
+      "updatedRecords": 178,
+      "lastAttemptAt": "2026-12-10T05:53:47.751Z",
+      "errors": [],
+      "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Yumuşak Şeker",
-          "price": 49
+          "name": "Bulaşık Makinesi Kapsül",
+          "price": 325
         },
         {
-          "name": "Bitter Çikolata Parçacıklı ve Çikolata Dolgulu Kurabiye",
-          "price": 99
+          "name": "Lavabo Fayans Temizleyici",
+          "price": 95
         },
         {
-          "name": "Tofita",
-          "price": 19.75
+          "name": "Toz Deterjan",
+          "price": 449
         },
         {
-          "name": "Zeytinyağlı Hatay Kahkesi",
-          "price": 99
+          "name": "Deodorant",
+          "price": 169
         },
         {
-          "name": "Kakaolu Fındık Kremalı Rulo Gofret",
-          "price": 275
+          "name": "Şampuan",
+          "price": 69
         }
       ]
     },
@@ -570,20 +193,17 @@
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 105,
-      "pagesRead": 105,
+      "pagesAttempted": 42,
+      "pagesRead": 42,
       "productsFound": 92,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 92,
-      "lastAttemptAt": "2026-12-10T04:39:24.272Z",
+      "lastAttemptAt": "2026-12-10T05:53:49.337Z",
       "errors": [],
       "discoveryWarnings": [],
-      "catalogPagesDiscovered": 20,
-      "catalogPagesRead": 21,
-      "productPagesDiscovered": 82,
-      "categoryProductLinksFound": 82,
+      "categoryProductLinksFound": 0,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
@@ -620,8 +240,8 @@
       "BİM": 1042,
       "Tarım Kredi": 169
     },
-    "refreshedThisRun": 13640,
-    "newThisRun": 130,
-    "updatedThisRun": 13510
+    "refreshedThisRun": 310,
+    "newThisRun": 0,
+    "updatedThisRun": 310
   }
 }
