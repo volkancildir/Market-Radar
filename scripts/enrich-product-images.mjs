@@ -40,14 +40,14 @@ function isTrustedRetailerImage(offer) {
     const path = decodeURIComponent(url.pathname);
     if (offer.market === "BİM") {
       return url.hostname === "cdn1.bim.com.tr" &&
-        /\\.(?:jpe?g|png|webp)$/i.test(path) &&
-        /\\/uploads\\/aktuel-urunler\\//i.test(path) &&
+        /\.(?:jpe?g|png|webp)$/i.test(path) &&
+        /\/uploads\/aktuel-urunler\//i.test(path) &&
         !/(?:logo|placeholder|banner|hero|category|icon|sprite)/i.test(path);
     }
     if (offer.market === "Tarım Kredi") {
       return url.hostname === "www.tkkoop.com.tr" &&
-        /\\/assets\\/images\\/urun\\//i.test(path) &&
-        /\\.(?:jpe?g|png|webp)$/i.test(path);
+        /\/assets\/images\/urun\//i.test(path) &&
+        /\.(?:jpe?g|png|webp)$/i.test(path);
     }
     return true;
   } catch { return false; }
@@ -59,13 +59,13 @@ const changed = new Set();
 // BİM records can carry a category-page URL as if it were a product photo.
 // Treat only the retailer's actual product-packshot CDN images as valid, then
 // recover the exact image from each product's own official detail page.
-const bimOffers = missing.filter(x => x.market === "BİM" && /bim\\.com\\.tr/i.test(x.sourceUrl || ""));
+const bimOffers = missing.filter(x => x.market === "BİM" && /bim\.com\.tr/i.test(x.sourceUrl || ""));
 for (const offer of bimOffers) {
   if (!isTrustedRetailerImage(offer)) offer.imageUrl = null;
 }
 const bimCategoryPages = [...new Set([
   "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
-  ...bimOffers.map(x => x.sourceUrl).filter(url => /\\/Categories\\/\\d+\\/aktuel-urunler\\.aspx/i.test(url || ""))
+  ...bimOffers.map(x => x.sourceUrl).filter(url => /\/Categories\/\d+\/aktuel-urunler\.aspx/i.test(url || ""))
 ])];
 for (const url of bimCategoryPages) {
   await sleep(700);
@@ -95,7 +95,7 @@ for (const url of bimCategoryPages) {
 // Product detail pages expose the exact product pack shot more reliably than
 // the broad catalogue cards. Fetch each unique public product URL only once.
 const bimDetailPages = [...new Set(bimOffers
-  .filter(x => !x.imageUrl && /bim\\.com\\.tr\\/aktuel-urunler\\/.+\\/aktuel\\.aspx/i.test(x.sourceUrl || ""))
+  .filter(x => !x.imageUrl && /bim\.com\.tr\/aktuel-urunler\/.+\/aktuel\.aspx/i.test(x.sourceUrl || ""))
   .map(x => x.sourceUrl))];
 for (const url of bimDetailPages) {
   await sleep(700);
