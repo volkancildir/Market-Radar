@@ -356,7 +356,7 @@ function catFor(n){
 
  // Ürün türü öncelikleri: içerik, aroma, marka veya ambalaj kelimesi kategoriyi bozamaz.
  // İçecek ve süt ürünleri meyve/aroma sözcüklerinden önce tanınır.
- if(inc("milkshake","enerji içeceği","enerji icecegi","energy drink","gorilla energy","red bull","monster energy","meyveli içecek","meyveli icecek","meyve suyu","nektar","limonata","şalgam","maden suyu","içme suyu","gazoz","soğuk çay","soğuk kahve","nescafe","n escafe","3ü1 arada","3'ü1 arada","kapsül kahve","kapsul kahve","espresso kapsül","espresso kapsul","sıcak çikolata","sicak cikolata")) return "icecek";
+ if(inc("milkshake","enerji içeceği","enerji icecegi","energy drink","gorilla energy","red bull","monster energy","meyveli içecek","meyveli icecek","meyve suyu","nektar","limonata","şalgam","maden suyu","içme suyu","gazoz","soğuk çay","soğuk kahve","nescafe","n escafe","3ü1 arada","3'ü1 arada","kapsül kahve","kapsul kahve","espresso kapsül","espresso kapsul","sıcak çikolata","sicak cikolata","çikolatalı kahve","cikolatali kahve","kahve 10'lu","kahve 10 lu")) return "icecek";
  if(inc("hero goodies","hero baby","hipp") && inc("pouch","püre","püresi","bebek","ek gıda","ek besin","bisküvi","meyve bar","tahıl patlağı")) return "bebek";
  if(inc("bebek bisküvisi","bebek biskuvisi","bebe bisküvisi","bebe biskuvisi","bebek krakeri","bebek atıştırmalığı","bebek atistirmaligi","hünnap keçi sütlü","hunnap keci sutlu")) return "bebek";
  if(has(/\\b(kefir|quark|ayran|yoğurt|yogurt|süt|sut|peynir|labne|kaymak|tereyağı|tereyagi|margarin)\\b/)) return "sut-kahvalti";
