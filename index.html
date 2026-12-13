@@ -357,6 +357,7 @@ function catFor(n){
  // Ürün türü öncelikleri: içerik, aroma, marka veya ambalaj kelimesi kategoriyi bozamaz.
  // İçecek ve süt ürünleri meyve/aroma sözcüklerinden önce tanınır.
  if(inc("milkshake","enerji içeceği","enerji icecegi","energy drink","gorilla energy","red bull","monster energy","meyveli içecek","meyveli icecek","meyve suyu","nektar","limonata","şalgam","maden suyu","içme suyu","gazoz","soğuk çay","soğuk kahve","nescafe","n escafe","3ü1 arada","3'ü1 arada","kapsül kahve","kapsul kahve","espresso kapsül","espresso kapsul","sıcak çikolata","sicak cikolata")) return "icecek";
+ if(inc("hero goodies","hero baby","hipp") && inc("pouch","püre","püresi","bebek","ek gıda","ek besin","bisküvi","meyve bar","tahıl patlağı")) return "bebek";
  if(inc("bebek bisküvisi","bebek biskuvisi","bebe bisküvisi","bebe biskuvisi","bebek krakeri","bebek atıştırmalığı","bebek atistirmaligi","hünnap keçi sütlü","hunnap keci sutlu")) return "bebek";
  if(has(/\\b(kefir|quark|ayran|yoğurt|yogurt|süt|sut|peynir|labne|kaymak|tereyağı|tereyagi|margarin)\\b/)) return "sut-kahvalti";
  // Tavada pişirme adı, tava/ev gereci değildir; yiyecek türü korunur.
@@ -379,7 +380,6 @@ function catFor(n){
 
  // Kesin ürün-formu öncelikleri: marka, koku veya içerik kelimesi ana kategoriyi bozamaz.
  // Bebek ürünleri, içindeki meyve/süt kelimelerine göre değil kullanım amacına göre sınıflanır.
- if(inc("hero goodies","hero baby","hipp") && inc("pouch","püre","püresi","bebek","ek gıda","ek besin","bisküvi","meyve bar","tahıl patlağı")) return "bebek";
  // Temizlik ürünleri: limon, elma, çiçek vb. koku/aroma sözcükleri gıda kategorisi oluşturmaz.
  if(inc("cif","yüzey temizleyici","yuzey temizleyici","krem temizleyici","bulaşık deterjanı","bulasik deterjani","çamaşır deterjanı","camasir deterjani","bulaşık makinesi tableti","bulaşık makinesi kapsül","çamaşır suyu","camasir suyu","yağ çözücü","yag cozucu","cam temizleyici","banyo temizleyici","kireç çözücü","kirec cozucu","genel temizlik","temizlik spreyi","dezenfektan")) return "temizlik";
  // İşlenmiş sebze/meyve, taze meyve-sebze değildir.
