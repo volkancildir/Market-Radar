@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T14:47:26.609Z",
+  "checkedAt": "2026-12-13T21:35:18.085Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
     "maxProductPagesPerRetailer": 12000,
@@ -25,11 +25,11 @@
       "pagesAttempted": 12000,
       "pagesRead": 12000,
       "productsFound": 11924,
-      "added": 16,
+      "added": 3,
       "blocked": 0,
-      "newRecords": 16,
-      "updatedRecords": 11908,
-      "lastAttemptAt": "2026-12-13T14:47:44.020Z",
+      "newRecords": 3,
+      "updatedRecords": 11921,
+      "lastAttemptAt": "2026-12-13T21:35:36.233Z",
       "errors": [],
       "discoveryWarnings": [],
       "catalogPagesDiscovered": 56,
@@ -40,24 +40,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Prima Premium Care Külot Bez Ultra Fırsat Paketi 6 No 56'lı",
-          "price": 1699.95
-        },
-        {
-          "name": "Varta Longlife Power AA Kalem Pil 10'lu Paket (Alkalin)",
-          "price": 499.95
-        },
-        {
-          "name": "Rocs Junior Florürsüz Orman Meyve Diş Macunu 60 Ml /74 G",
-          "price": 469.95
-        },
-        {
           "name": "Oral-B Şarjlı Fırça Yedek Başlığı Sensitive Diş Fırçası 4'lü",
           "price": 1549.95
         },
         {
           "name": "Escabel Vazelin Natural 100 Ml",
           "price": 99.95
+        },
+        {
+          "name": "Phalaenopsis Mini Aranjman 18Cm",
+          "price": 1899
+        },
+        {
+          "name": "Mehtap Victoria Derin Tencere 20 Cm",
+          "price": 599.95
+        },
+        {
+          "name": "Gliss Günlük Oil Elixir Yağ İksiri 75 Ml",
+          "price": 469.95
         }
       ]
     },
@@ -78,7 +78,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-13T16:22:58.061Z",
+      "lastAttemptAt": "2026-12-13T23:12:51.779Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -131,7 +131,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-13T16:22:59.095Z",
+      "lastAttemptAt": "2026-12-13T23:12:52.867Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -184,7 +184,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-13T16:23:00.005Z",
+      "lastAttemptAt": "2026-12-13T23:12:53.872Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -230,14 +230,14 @@
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 180,
-      "pagesRead": 123,
-      "productsFound": 2815,
-      "added": 0,
+      "pagesAttempted": 171,
+      "pagesRead": 114,
+      "productsFound": 2521,
+      "added": 131,
       "blocked": 0,
-      "newRecords": 0,
-      "updatedRecords": 2815,
-      "lastAttemptAt": "2026-12-13T16:23:05.797Z",
+      "newRecords": 131,
+      "updatedRecords": 2390,
+      "lastAttemptAt": "2026-12-13T23:12:55.684Z",
       "errors": [
         {
           "url": "https://www.bim.com.tr/Categories/100/arama_sonuc.html",
@@ -535,32 +535,32 @@
           "error": "HTTP 404"
         }
       ],
-      "catalogPagesDiscovered": 91,
-      "catalogPagesRead": 178,
+      "catalogPagesDiscovered": 84,
+      "catalogPagesRead": 169,
       "productPagesDiscovered": 0,
       "categoryProductLinksFound": 0,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "OYUNCAK STANDLI ELEKTRİK SÜPÜRGESİ",
-          "price": 649
+          "name": "Büyük Ağaç Mum",
+          "price": 149
         },
         {
-          "name": "İNNO HİKAYE KİTAPLARI",
-          "price": 49
+          "name": "Temalı Cam Mum",
+          "price": 379
         },
         {
-          "name": "ÇEVİRMELİ HAREKETLİ KİTAPLAR",
-          "price": 139
+          "name": "Isı Sensörlü Mum",
+          "price": 329
         },
         {
-          "name": "SİHİRLİ BOYAMA KİTABI",
-          "price": 179
+          "name": "Kurdela Desenli Cam Mum",
+          "price": 229
         },
         {
-          "name": "HAREKETLİ EĞLENCELİ KİTAPLAR",
-          "price": 139
+          "name": "Ledli Siyah Cam Bardak Mum",
+          "price": 329
         }
       ]
     },
@@ -582,7 +582,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 92,
-      "lastAttemptAt": "2026-12-13T16:25:51.591Z",
+      "lastAttemptAt": "2026-12-13T23:14:55.684Z",
       "errors": [],
       "discoveryWarnings": [],
       "catalogPagesDiscovered": 20,
@@ -616,17 +616,17 @@
     }
   ],
   "summary": {
-    "totalStoredObservations": 14872,
+    "totalStoredObservations": 15006,
     "byMarket": {
-      "Migros": 13502,
+      "Migros": 13505,
       "CarrefourSA": 0,
       "A101": 0,
       "ŞOK": 0,
-      "BİM": 1201,
+      "BİM": 1332,
       "Tarım Kredi": 169
     },
-    "refreshedThisRun": 14831,
-    "newThisRun": 16,
-    "updatedThisRun": 14815
+    "refreshedThisRun": 14537,
+    "newThisRun": 134,
+    "updatedThisRun": 14403
   }
 }
