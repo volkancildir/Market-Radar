@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-13T06:04:02.878Z",
-  "missingBefore": 414,
+  "checkedAt": "2026-12-13T14:18:23.041Z",
+  "missingBefore": 1149,
   "bimPages": 11,
-  "detailPages": 46,
-  "imagesAdded": 0,
+  "detailPages": 776,
+  "imagesAdded": 7,
   "errors": [],
-  "missingAfter": 414,
-  "updatedOffers": 0
+  "missingAfter": 1142,
+  "updatedOffers": 7
 }
