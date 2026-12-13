@@ -504,8 +504,10 @@ for (const retailer of registry.retailers) {
 report.summary = { totalStoredObservations: nextOffers.length, byMarket: Object.fromEntries(registry.retailers.map(r => [r.name, nextOffers.filter(o => o.market === r.name).length])), refreshedThisRun: report.sources.reduce((n, r) => n + r.productsFound, 0), newThisRun: report.sources.reduce((n, r) => n + (r.newRecords || 0), 0), updatedThisRun: report.sources.reduce((n, r) => n + (r.updatedRecords || 0), 0) };
 const uniqueOffers = new Map();
 for (const offer of nextOffers) {
+  const sku = String(offer.sourceSku ?? "").trim().toLocaleLowerCase("tr");
   const specificUrl = /\/(?:urun|product)\//i.test(String(offer.sourceUrl ?? "")) || /(?:_p-|[-_]p-)[a-z0-9]+$/i.test(String(offer.sourceUrl ?? ""));
-  const key = offer.market + "|" + (specificUrl ? offer.sourceUrl : String(offer.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim());
+  const identity = sku ? "sku:" + sku : specificUrl ? "url:" + offer.sourceUrl : "name:" + String(offer.productName).toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
+  const key = offer.market + "|" + identity;
   const previous = uniqueOffers.get(key);
   if (!previous || Date.parse(offer.checkedAt || 0) >= Date.parse(previous.checkedAt || 0)) uniqueOffers.set(key, offer);
 }
