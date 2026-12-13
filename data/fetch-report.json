@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T12:38:10.118Z",
+  "checkedAt": "2026-12-13T14:47:26.609Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
     "maxProductPagesPerRetailer": 12000,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 16,
       "updatedRecords": 11908,
-      "lastAttemptAt": "2026-12-13T12:38:29.117Z",
+      "lastAttemptAt": "2026-12-13T14:47:44.020Z",
       "errors": [],
       "discoveryWarnings": [],
       "catalogPagesDiscovered": 56,
@@ -78,7 +78,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-13T14:15:19.808Z",
+      "lastAttemptAt": "2026-12-13T16:22:58.061Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -131,7 +131,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-13T14:15:20.798Z",
+      "lastAttemptAt": "2026-12-13T16:22:59.095Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -184,7 +184,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-13T14:15:21.742Z",
+      "lastAttemptAt": "2026-12-13T16:23:00.005Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -237,7 +237,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 2815,
-      "lastAttemptAt": "2026-12-13T14:15:23.427Z",
+      "lastAttemptAt": "2026-12-13T16:23:05.797Z",
       "errors": [
         {
           "url": "https://www.bim.com.tr/Categories/100/arama_sonuc.html",
@@ -440,6 +440,11 @@
           "error": "HTTP 404"
         },
         {
+          "url": "https://www.bim.com.tr/categories/100/arama_sonuc.html",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
           "url": "https://www.bim.com.tr/Categories/660/arama_sonuc.html",
           "status": 404,
           "error": "HTTP 404"
@@ -515,11 +520,6 @@
           "error": "HTTP 404"
         },
         {
-          "url": "https://www.bim.com.tr/categories/100/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
           "url": "https://www.bim.com.tr/Categories/701/arama_sonuc.html",
           "status": 404,
           "error": "HTTP 404"
@@ -582,7 +582,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 92,
-      "lastAttemptAt": "2026-12-13T14:17:22.322Z",
+      "lastAttemptAt": "2026-12-13T16:25:51.591Z",
       "errors": [],
       "discoveryWarnings": [],
       "catalogPagesDiscovered": 20,
@@ -616,13 +616,13 @@
     }
   ],
   "summary": {
-    "totalStoredObservations": 14876,
+    "totalStoredObservations": 14872,
     "byMarket": {
       "Migros": 13502,
       "CarrefourSA": 0,
       "A101": 0,
       "ŞOK": 0,
-      "BİM": 1205,
+      "BİM": 1201,
       "Tarım Kredi": 169
     },
     "refreshedThisRun": 14831,
