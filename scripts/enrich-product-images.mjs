@@ -32,22 +32,43 @@ async function fetchHtml(url) {
 }
 
 const offers = JSON.parse(await readFile(FILE, "utf8"));
-const missing = offers.filter(x => !normalizeProductImage(x.imageUrl, x.sourceUrl));
+function isTrustedRetailerImage(offer) {
+  const normalized = normalizeProductImage(offer.imageUrl, offer.sourceUrl);
+  if (!normalized) return false;
+  try {
+    const url = new URL(normalized);
+    const path = decodeURIComponent(url.pathname);
+    if (offer.market === "BİM") {
+      return url.hostname === "cdn1.bim.com.tr" &&
+        /\\.(?:jpe?g|png|webp)$/i.test(path) &&
+        /\\/uploads\\/aktuel-urunler\\//i.test(path) &&
+        !/(?:logo|placeholder|banner|hero|category|icon|sprite)/i.test(path);
+    }
+    if (offer.market === "Tarım Kredi") {
+      return url.hostname === "www.tkkoop.com.tr" &&
+        /\\/assets\\/images\\/urun\\//i.test(path) &&
+        /\\.(?:jpe?g|png|webp)$/i.test(path);
+    }
+    return true;
+  } catch { return false; }
+}
+const missing = offers.filter(x => !isTrustedRetailerImage(x));
 const report = { checkedAt: new Date().toISOString(), missingBefore: missing.length, bimPages: 0, detailPages: 0, imagesAdded: 0, errors: [] };
 const changed = new Set();
 
-// BİM's older Aktüel records point to the exact official catalogue page. Re-read each
-// unique page once, then attach only a product card with the same name and brand.
-const bimOffers = missing.filter(x => x.market === "BİM" && /bim\.com\.tr/i.test(x.sourceUrl || ""));
-// Older BİM rows only retained the homepage URL, so the previous pass re-fetched
-// the homepage instead of the actual Aktüel catalogue. Always read the official
-// catalogue page and match its product cards by product name and brand.
-const bimPages = [...new Set([
+// BİM records can carry a category-page URL as if it were a product photo.
+// Treat only the retailer's actual product-packshot CDN images as valid, then
+// recover the exact image from each product's own official detail page.
+const bimOffers = missing.filter(x => x.market === "BİM" && /bim\\.com\\.tr/i.test(x.sourceUrl || ""));
+for (const offer of bimOffers) {
+  if (!isTrustedRetailerImage(offer)) offer.imageUrl = null;
+}
+const bimCategoryPages = [...new Set([
   "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
-  ...bimOffers.map(x => x.sourceUrl).filter(url => url && !/^https:\/\/www\.bim\.com\.tr\/$/i.test(url))
+  ...bimOffers.map(x => x.sourceUrl).filter(url => /\\/Categories\\/\\d+\\/aktuel-urunler\\.aspx/i.test(url || ""))
 ])];
-for (const url of bimPages) {
-  await sleep(900);
+for (const url of bimCategoryPages) {
+  await sleep(700);
   try {
     const { html } = await fetchHtml(url);
     report.bimPages++;
@@ -55,7 +76,7 @@ for (const url of bimPages) {
     for (const offer of bimOffers.filter(x => !x.imageUrl)) {
       const match = cards.find(card => sameBimProduct(offer, card));
       const image = match && normalizeProductImage(match.image, url);
-      if (!image) continue;
+      if (!image || !isTrustedRetailerImage({ ...offer, imageUrl: image })) continue;
       offer.imageUrl = image;
       if (match.url && match.url !== url) offer.sourceUrl = match.url;
       if (!offer.sourceSku && match.sku) offer.sourceSku = match.sku;
@@ -67,6 +88,35 @@ for (const url of bimPages) {
     }
   } catch (error) {
     report.errors.push({ market: "BİM", url, error: String(error.message ?? error) });
+    if (/HTTP (?:403|429)/.test(String(error.message ?? error))) break;
+  }
+}
+
+// Product detail pages expose the exact product pack shot more reliably than
+// the broad catalogue cards. Fetch each unique public product URL only once.
+const bimDetailPages = [...new Set(bimOffers
+  .filter(x => !x.imageUrl && /bim\\.com\\.tr\\/aktuel-urunler\\/.+\\/aktuel\\.aspx/i.test(x.sourceUrl || ""))
+  .map(x => x.sourceUrl))];
+for (const url of bimDetailPages) {
+  await sleep(700);
+  try {
+    const { html, finalUrl } = await fetchHtml(url);
+    report.detailPages++;
+    const pageOffers = bimOffers.filter(x => !x.imageUrl && x.sourceUrl === url);
+    for (const offer of pageOffers) {
+      const found = findProductImage(html, finalUrl, offer.productName, offer.sourceSku);
+      const image = normalizeProductImage(found, finalUrl);
+      if (!image || !isTrustedRetailerImage({ ...offer, imageUrl: image })) continue;
+      offer.imageUrl = image;
+      offer.imageSource = "BİM resmî ürün detay sayfası";
+      offer.imageAttribution = "BİM resmî ürün sayfası";
+      offer.imageVerifiedAt = report.checkedAt;
+      changed.add(offer.id);
+      report.imagesAdded++;
+    }
+  } catch (error) {
+    report.errors.push({ market: "BİM", url, error: String(error.message ?? error) });
+    if (/HTTP (?:403|429)/.test(String(error.message ?? error))) break;
   }
 }
 
@@ -93,7 +143,7 @@ for (const offer of detailOffers) {
   }
 }
 
-report.missingAfter = offers.filter(x => !normalizeProductImage(x.imageUrl, x.sourceUrl)).length;
+report.missingAfter = offers.filter(x => !isTrustedRetailerImage(x)).length;
 report.updatedOffers = changed.size;
 await writeFile(FILE, JSON.stringify(offers, null, 2) + "\n");
 await writeFile("data/image-enrichment-report.json", JSON.stringify(report, null, 2) + "\n");
