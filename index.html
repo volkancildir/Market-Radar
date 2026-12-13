@@ -634,16 +634,17 @@ function renderBasket(){
  document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{basket.splice(+b.dataset.remove,1);renderBasket()});
 }
 function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",1600)}
+const freshData = path => fetch(path + "?v=" + Date.now(), { cache: "no-store" });
 async function init(){
  try{
   const [a,b,l,r,t,o,e]=await Promise.all([
-   fetch("data/offers.json").then(r=>r.json()),
-   fetch("data/source-registry.json").then(r=>r.json()),
-   fetch("data/locations.json").then(r=>r.json()),
-   fetch("data/fetch-report.json").then(r=>r.json()).catch(()=>({sources:[]})),
-   fetch("data/categories.json").then(r=>r.json()).catch(()=>({categories:[]})),
-   fetch("data/observed-offers.json").then(r=>r.json()).then(x=>x.records||[]).catch(()=>[]),
-   fetch("data/external-fetch-report.json").then(r=>r.json()).catch(()=>({sources:[]}))
+   freshData("data/offers.json").then(r=>r.json()),
+   freshData("data/source-registry.json").then(r=>r.json()),
+   freshData("data/locations.json").then(r=>r.json()),
+   freshData("data/fetch-report.json").then(r=>r.json()).catch(()=>({sources:[]})),
+   freshData("data/categories.json").then(r=>r.json()).catch(()=>({categories:[]})),
+   freshData("data/observed-offers.json").then(r=>r.json()).then(x=>x.records||[]).catch(()=>[]),
+   freshData("data/external-fetch-report.json").then(r=>r.json()).catch(()=>({sources:[]}))
   ]);
   offers=a.concat(o).filter(x=>names.includes(x.market)&&(["official-structured-data","official-page-observed"].includes(x.verification)&&String(x.automatedRefresh||"").startsWith("public-")));registry=b;sourceReport=r;externalReport={sources:(e.sources||[]).filter(x=>names.includes(x.market))};taxonomy=t.categories||[];renderCategoryList();renderMarkets();renderProducts();
   const failed=(r.sources||[]).filter(x=>x.status==="fetch_failed").map(x=>x.name);
