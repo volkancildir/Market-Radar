@@ -357,6 +357,7 @@ function catFor(n){
  // Ürün türü öncelikleri: içerik, aroma, marka veya ambalaj kelimesi kategoriyi bozamaz.
  // İçecek ve süt ürünleri meyve/aroma sözcüklerinden önce tanınır.
  if(inc("milkshake","enerji içeceği","enerji icecegi","energy drink","gorilla energy","red bull","monster energy","meyveli içecek","meyveli icecek","meyve suyu","nektar","limonata","şalgam","maden suyu","içme suyu","gazoz","soğuk çay","soğuk kahve","nescafe","n escafe","3ü1 arada","3'ü1 arada","kapsül kahve","kapsul kahve","espresso kapsül","espresso kapsul","sıcak çikolata","sicak cikolata")) return "icecek";
+ if(inc("bebek bisküvisi","bebek biskuvisi","bebe bisküvisi","bebe biskuvisi","bebek krakeri","bebek atıştırmalığı","bebek atistirmaligi","hünnap keçi sütlü","hunnap keci sutlu")) return "bebek";
  if(has(/\\b(kefir|quark|ayran|yoğurt|yogurt|süt|sut|peynir|labne|kaymak|tereyağı|tereyagi|margarin)\\b/)) return "sut-kahvalti";
  // Tavada pişirme adı, tava/ev gereci değildir; yiyecek türü korunur.
  if(inc("tava yoğurt","tava yogurt","tava tereyağı","tava peyniri","ankara tava","tavuk ızgara tava","tavuk izgara tava","piliç ızgara tava","pilic izgara tava")) {
@@ -367,7 +368,6 @@ function catFor(n){
  if(inc("ton balığı","ton baligi","konserve ton")) return "et-balik-sarkuteri";
  if(inc("dilim mantar","bütün mantar konservesi","butun mantar konservesi","mantar konservesi","konserve mısır","konserve misir","konserve garnitür","konserve garnitur")) return "temel-gida";
  if(inc("tada vegan","tada ankara tava","lods içilebilir","lods icilebilir","hazır yemek","hazir yemek","yemek kiti","hazır öğün","hazir ogun")) return "hazir-yemek";
- if(inc("bebek bisküvisi","bebek biskuvisi","bebe bisküvisi","bebe biskuvisi","bebek krakeri","bebek atıştırmalığı","bebek atistirmaligi","hünnap keçi sütlü","hunnap keci sutlu")) return "bebek";
  if(inc("oneo","oneo slims","biscolata","sakız","sakiz","gum ","gummy","bisküvi","biskuvi","kraker","cookie","kurabiye","meyve bar","protein bar","granola bar","patlayan mısır","patlayan misir","mısır cipsi","misir cipsi","patates cipsi","marshmallow","yumuşak şeker","yumusak seker","şekerleme","sekerleme","çikolata","cikolata","gofret","wafer")) return "atistirmalik";
  if(inc("mango passion","dr.oetker","dr. oetker") && inc("dessert","tatlı","tatli","passion","cool dream","puding")) return "firin-pastane";
  if(inc("orkide","çiçek buketi","cicek buketi","oyuncak","defter","kalem","kitap","kırtasiye","kirtasiye")) return "kitap-kirtasiye-oyuncak";
