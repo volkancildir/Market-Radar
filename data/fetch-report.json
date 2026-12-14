@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T23:50:30.242Z",
+  "checkedAt": "2026-12-14T11:00:14.253Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-13T23:50:30.270Z",
+      "lastAttemptAt": "2026-12-14T11:00:14.281Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Gillette Fusion ProG'lide Yedek Tıraş Bıçağı 4 Adet",
-          "price": 1279.95
+          "name": "Golden Rose Clr Expert Nail Lq No:35 Bordo 10Ml",
+          "price": 79.95
         },
         {
-          "name": "Gillette Fusion ProG'lide Yedek Tıraş Bıçağı 2 Adet",
-          "price": 699.95
+          "name": "Golden Rose Clr Expert Nail Lq No:clear Cila 10Ml",
+          "price": 79.95
         },
         {
-          "name": "Lısterıne Stay Whıte 250 Ml",
-          "price": 229.95
+          "name": "Maybelline New York Super Stay Matte Ink Likit Mat Ruj - 175 Ringleader - Pembe",
+          "price": 1649.95
         },
         {
-          "name": "Lısterıne Stay Whıte 500 Ml",
-          "price": 399.95
+          "name": "Maybelline New York Lash Sensational Sky High Maskara",
+          "price": 509.95
         },
         {
-          "name": "Pantene Argan Yağı Terapisi Serum 100 Ml",
-          "price": 499.95
+          "name": "L'Oréal Paris True Match Nude Fondöten Serum 0.5-2 Very Light",
+          "price": 764.95
         }
       ]
     },
@@ -75,7 +75,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-13T23:50:52.972Z",
+      "lastAttemptAt": "2026-12-14T11:00:36.343Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -112,7 +112,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-13T23:50:53.771Z",
+      "lastAttemptAt": "2026-12-14T11:00:37.159Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -153,7 +153,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-13T23:50:54.648Z",
+      "lastAttemptAt": "2026-12-14T11:00:37.971Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -190,7 +190,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 178,
-      "lastAttemptAt": "2026-12-13T23:50:55.535Z",
+      "lastAttemptAt": "2026-12-14T11:00:38.748Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -237,7 +237,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 92,
-      "lastAttemptAt": "2026-12-13T23:50:57.405Z",
+      "lastAttemptAt": "2026-12-14T11:00:40.713Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
