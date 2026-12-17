@@ -257,25 +257,47 @@ function isCurrentBimDiscountRange(label, now = new Date()) {
   if (now < start && startMonth > endMonth) start = new Date(year - 1, startMonth, startDay);
   return now >= start && now <= end;
 }
+function isCurrentBimAktuelDate(label, now = new Date()) {
+  const months = { ocak: 0, subat: 1, şubat: 1, mart: 2, nisan: 3, mayis: 4, mayıs: 4, haziran: 5, temmuz: 6, agustos: 7, ağustos: 7, eylul: 8, eylül: 8, ekim: 9, kasim: 10, kasım: 10, aralik: 11, aralık: 11 };
+  const match = String(label || "").toLocaleLowerCase("tr").match(/(\\d{1,2})\\s+([a-zçğıöşü]+)/i);
+  if (!match || months[match[2]] == null) return false;
+  const day = Number(match[1]), month = months[match[2]];
+  if (day < 1 || day > 31) return false;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let start = new Date(today.getFullYear(), month, day);
+  if (start.getTime() - today.getTime() > 183 * 86400000) start = new Date(today.getFullYear() - 1, month, day);
+  if (today.getTime() - start.getTime() > 183 * 86400000) start = new Date(today.getFullYear() + 1, month, day);
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 23, 59, 59, 999);
+  return today >= start && now <= end;
+}
 function extractCatalogPageLinks(html, pageUrl) {
   const origin = new URL(pageUrl).origin;
   const retailerId = retailerIdForHost(new URL(pageUrl).hostname);
   const found = new Set(extractRetailerCategoryLinks(html, pageUrl, retailerId));
-  for (const m of html.matchAll(/<a\b([^>]*)href=["']([^"'#]+)["']([^>]*)>/gi)) {
+  for (const m of html.matchAll(/<a\\b([^>]*)href=["']([^"'#]+)["']([^>]*)>([\\s\\S]*?)<\\/a>/gi)) {
     const attrs = m[1] + " " + m[3];
-    const anchorText = cleanText(m[0]);
+    const anchorText = cleanText(m[4]);
     const href = absoluteUrl(m[2], pageUrl);
     if (!href || new URL(href).origin !== origin) continue;
     const u = new URL(href), path = u.pathname;
     const isProduct = isRetailerProductUrl(href, retailerId) || /(?:_p-[a-z0-9]{4,}|-p-[a-z0-9]{4,})/i.test(path);
     if (isProduct) continue;
     const isPagination = /(?:^|[?&])(?:page|p|currentPage|pageNo|sayfa|offset|startIndex)=/i.test(u.search) || /rel=["']?next/i.test(attrs);
-    const isActiveBimDiscount = retailerId === "bim" && /(?:^|[?&])Bim_AktuelTarihKey=\d+/i.test(u.search) && isCurrentBimDiscountRange(anchorText);
-    if (isPagination || isActiveBimDiscount) found.add(u.href);
+    const hasBimDateKey = retailerId === "bim" && /(?:^|[?&])Bim_AktuelTarihKey=\\d+/i.test(u.search);
+    const isCurrentBimAktuel = hasBimDateKey && isCurrentBimAktuelDate(anchorText);
+    const isActiveBimDiscount = retailerId === "bim" && /(?:^|[?&])Bim_AktuelTarihKey=\\d+/i.test(u.search) && isCurrentBimDiscountRange(anchorText);
+    if (isPagination || isCurrentBimAktuel || isActiveBimDiscount) found.add(u.href);
+  }
+  // Some BİM catalogue selectors expose date-key URLs as option values instead of anchors.
+  if (retailerId === "bim") {
+    for (const m of html.matchAll(/<option\\b([^>]*)value=["']([^"']*Bim_AktuelTarihKey=\\d+[^"']*)["'][^>]*>([\\s\\S]*?)<\\/option>/gi)) {
+      const href = absoluteUrl(m[2], pageUrl);
+      if (!href || new URL(href).origin !== origin) continue;
+      if (isCurrentBimAktuelDate(cleanText(m[3])) || isCurrentBimDiscountRange(cleanText(m[3]))) found.add(href);
+    }
   }
   return [...found];
 }
-
 async function request(url, accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8") {
   const response = await fetch(url, { headers: { "user-agent": UA, accept }, signal: AbortSignal.timeout(12000), redirect: "follow" });
   if (!response.ok) throw Object.assign(new Error("HTTP " + response.status), { status: response.status });
