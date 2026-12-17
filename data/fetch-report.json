@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T15:46:31.068Z",
+  "checkedAt": "2026-12-17T20:09:52.635Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-17T15:46:31.096Z",
+      "lastAttemptAt": "2026-12-17T20:09:52.678Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Like Me Kiraz Özlü El Kremi 50 Ml",
-          "price": 49.95
+          "name": "Vaseline Gluta-Hya Losyon Leke Karşıtı 200 Ml",
+          "price": 479.95
         },
         {
-          "name": "NIVEA SPF15 Super10 Serum Etkili Aydınlatıcı ve Nemlendirici Vücut Losyonu 170 Ml",
-          "price": 229.95
+          "name": "Bref WC Tuvalet Temizleyici Jel 700ml Çiçek Ferahlığı",
+          "price": 99
         },
         {
-          "name": "Himalaya Besleyici El Kremi 75 Ml",
-          "price": 129.95
+          "name": "Dove Stick Original 50 Ml",
+          "price": 364.95
         },
         {
-          "name": "NIVEA Q10 SPF50 Yüksek Güneş Koruyucu Kırışıklık Karşıtı Yüz Güneş Kremi 40 Ml",
-          "price": 835.95
+          "name": "NIVEA MEN Erkek Stick Deodorant Black&White Invisible Fresh 50 Ml, 72 Saat Anti-perspirant",
+          "price": 349.95
         },
         {
-          "name": "Like Me Hindistan Cevizi Yağlı El Kremi 50 Ml",
-          "price": 49.95
+          "name": "NIVEA Soft Nemlendirici El, Yüz ve Vücut Bakım Kremi 75 Ml",
+          "price": 64.95
         }
       ]
     },
@@ -153,7 +153,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 182,
-      "lastAttemptAt": "2026-12-17T15:46:53.212Z",
+      "lastAttemptAt": "2026-12-17T20:10:15.934Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -200,7 +200,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 20,
-      "lastAttemptAt": "2026-12-17T15:46:54.824Z",
+      "lastAttemptAt": "2026-12-17T20:10:18.504Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
