@@ -1,41 +1,10 @@
 {
-  "checkedAt": "2026-12-17T14:45:08.673Z",
-  "missingBefore": 1264,
+  "checkedAt": "2026-12-17T23:07:38.270Z",
+  "missingBefore": 1265,
   "bimPages": 11,
-  "detailPages": 888,
+  "detailPages": 895,
   "imagesAdded": 2,
-  "errors": [
-    {
-      "market": "BİM",
-      "url": "https://www.bim.com.tr/aktuel-urunler/hindistan-cevizli-yas-pasta-30-11/aktuel.aspx",
-      "error": "The operation was aborted due to timeout"
-    },
-    {
-      "market": "BİM",
-      "url": "https://www.bim.com.tr/aktuel-urunler/sutlu-cikolata-kaplamali-findikli-kremali-kek-30-11/aktuel.aspx",
-      "error": "The operation was aborted due to timeout"
-    },
-    {
-      "market": "BİM",
-      "url": "https://www.bim.com.tr/aktuel-urunler/cikolata-soslu-hindistan-cevizli-cikolatali-kek-30-11/aktuel.aspx",
-      "error": "The operation was aborted due to timeout"
-    },
-    {
-      "market": "BİM",
-      "url": "https://www.bim.com.tr/aktuel-urunler/cikolata-kapli-sutlu-kek-30-11/aktuel.aspx",
-      "error": "The operation was aborted due to timeout"
-    },
-    {
-      "market": "BİM",
-      "url": "https://www.bim.com.tr/aktuel-urunler/karamelli-gofret-f1-edition-30-11/aktuel.aspx",
-      "error": "The operation was aborted due to timeout"
-    },
-    {
-      "market": "BİM",
-      "url": "https://www.bim.com.tr/aktuel-urunler/icecek-cesitleri-30-11/aktuel.aspx",
-      "error": "HTTP 502"
-    }
-  ],
-  "missingAfter": 1262,
+  "errors": [],
+  "missingAfter": 1263,
   "updatedOffers": 2
 }
