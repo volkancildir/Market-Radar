@@ -1,16 +1,10 @@
 {
-  "checkedAt": "2026-12-18T14:29:37.642Z",
-  "missingBefore": 1375,
+  "checkedAt": "2026-12-18T23:38:13.286Z",
+  "missingBefore": 1399,
   "bimPages": 11,
-  "detailPages": 1004,
-  "imagesAdded": 3,
-  "errors": [
-    {
-      "market": "BİM",
-      "url": "https://www.bim.com.tr/aktuel-urunler/2-li-kakaolu-puding-294-g--5-li-hamur-kabartma-tozu--5-li-sekerli-vanilin-23-11/aktuel.aspx",
-      "error": "The operation was aborted due to timeout"
-    }
-  ],
-  "missingAfter": 1372,
-  "updatedOffers": 3
+  "detailPages": 1030,
+  "imagesAdded": 10,
+  "errors": [],
+  "missingAfter": 1389,
+  "updatedOffers": 10
 }
