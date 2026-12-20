@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T23:59:57.128Z",
+  "checkedAt": "2026-12-20T04:16:11.058Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-19T23:59:57.165Z",
+      "lastAttemptAt": "2026-12-20T04:16:11.098Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Koleston Supreme Sonsuz Işıltılı Küllü Tonlar Saç Boyası 8/1 Açık Küllü Kumral",
-          "price": 499.95
+          "name": "Ülker Everwell C Vitamin Aserola Eferv. Tablet 67.5 G",
+          "price": 159.95
         },
         {
-          "name": "Koleston Supreme Saç Boyası 5/37 Kışkırtıcı Kahve 135 Ml",
-          "price": 499.95
+          "name": "Ülker Everwell Defence Çiğneme Tableti 8 Adet 13.6 G",
+          "price": 95.95
         },
         {
-          "name": "Koleston Supreme Saç Boyası 12/0 Çok Açık Doğal Sarı 135 Ml",
-          "price": 499.95
+          "name": "One Up Üçlü Etki C Vitamini Çinko+D Vitamini 15'li",
+          "price": 199.95
         },
         {
-          "name": "Wella Koleston Naturals Saç Boyası 2/0 Siyah",
-          "price": 229.95
+          "name": "Taft Saç Köpüğü Power Cashmere 150 Ml",
+          "price": 399.95
         },
         {
-          "name": "Koleston Naturals Saç Boyası 4/0 Kahve 110 Ml",
-          "price": 229.95
+          "name": "Gliss Strong Curls Canlandırıcı Saç Spreyi 150 Ml",
+          "price": 369.95
         }
       ]
     },
@@ -153,7 +153,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 182,
-      "lastAttemptAt": "2026-12-20T00:00:18.051Z",
+      "lastAttemptAt": "2026-12-20T04:16:34.041Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -200,7 +200,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 60,
-      "lastAttemptAt": "2026-12-20T00:00:19.660Z",
+      "lastAttemptAt": "2026-12-20T04:16:36.322Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
