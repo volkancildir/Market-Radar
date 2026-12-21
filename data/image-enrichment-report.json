@@ -1,10 +1,26 @@
 {
-  "checkedAt": "2026-12-20T23:22:16.722Z",
-  "missingBefore": 1463,
+  "checkedAt": "2026-12-21T07:26:19.794Z",
+  "missingBefore": 1462,
   "bimPages": 11,
-  "detailPages": 1095,
-  "imagesAdded": 1,
-  "errors": [],
+  "detailPages": 1091,
+  "imagesAdded": 0,
+  "errors": [
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/karisik-yumusak-seker-23-11/aktuel.aspx",
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/meyve-sulu-yumusak-sekerleme-23-11/aktuel.aspx",
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cilek-aromali-marshmallow-23-11/aktuel.aspx",
+      "error": "The operation was aborted due to timeout"
+    }
+  ],
   "missingAfter": 1462,
-  "updatedOffers": 1
+  "updatedOffers": 0
 }
