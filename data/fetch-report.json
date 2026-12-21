@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T17:41:19.321Z",
+  "checkedAt": "2026-12-21T23:44:09.724Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-21T17:41:19.355Z",
+      "lastAttemptAt": "2026-12-21T23:44:09.753Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Edirne Yardımcı Tam Yağlı Taze Kaşar 600 G",
-          "price": 396.9
+          "name": "Elidor Saç Bakım Kremi Ultra Işıltı 350 Ml",
+          "price": 274.95
         },
         {
-          "name": "Queen Schlumbergera Q9",
-          "price": 146.95
+          "name": "Elidor Ultra Işıltı 100 Yoğun Onarıcı Maske 220 Ml",
+          "price": 259.95
         },
         {
-          "name": "Eduscho Espresso Classic Çekirdek Kahve 500 G",
-          "price": 849.95
+          "name": "Elidor Ultra Işıltı 100 Işıltı Serumu 90 Ml",
+          "price": 200
         },
         {
-          "name": "Elite Organic Skinny Shot 60 Ml",
-          "price": 94.5
+          "name": "Elidor Ultra Işıltı 100 Kurtarıcı Sprey 200 Ml",
+          "price": 229.95
         },
         {
-          "name": "Migros Vişne Nektarı 1 L",
-          "price": 62.5
+          "name": "Head & Shoulders Derma X Pro Yatıştırıcı Balsam 145 Ml",
+          "price": 269.95
         }
       ]
     },
@@ -75,7 +75,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-21T17:41:39.965Z",
+      "lastAttemptAt": "2026-12-21T23:44:31.277Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -112,7 +112,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-21T17:41:40.745Z",
+      "lastAttemptAt": "2026-12-21T23:44:32.046Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -153,7 +153,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-21T17:41:41.630Z",
+      "lastAttemptAt": "2026-12-21T23:44:32.813Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -190,7 +190,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 182,
-      "lastAttemptAt": "2026-12-21T17:41:42.514Z",
+      "lastAttemptAt": "2026-12-21T23:44:33.714Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -232,12 +232,12 @@
       "sitemapUrlsFound": 0,
       "pagesAttempted": 42,
       "pagesRead": 42,
-      "productsFound": 40,
+      "productsFound": 20,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
-      "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-21T17:41:44.095Z",
+      "updatedRecords": 20,
+      "lastAttemptAt": "2026-12-21T23:44:35.844Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -277,8 +277,8 @@
       "BİM": 1558,
       "Tarım Kredi": 198
     },
-    "refreshedThisRun": 262,
+    "refreshedThisRun": 242,
     "newThisRun": 0,
-    "updatedThisRun": 262
+    "updatedThisRun": 242
   }
 }
