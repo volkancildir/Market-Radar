@@ -97,29 +97,31 @@ for (const url of bimCategoryPages) {
 const bimDetailPages = [...new Set(bimOffers
   .filter(x => !x.imageUrl && /bim\.com\.tr\/aktuel-urunler\/.+\/aktuel\.aspx/i.test(x.sourceUrl || ""))
   .map(x => x.sourceUrl))];
-for (const url of bimDetailPages) {
-  await sleep(700);
-  try {
-    const { html, finalUrl } = await fetchHtml(url);
-    report.detailPages++;
-    const pageOffers = bimOffers.filter(x => !x.imageUrl && x.sourceUrl === url);
-    for (const offer of pageOffers) {
-      const found = findBimProductDetailImage(html, finalUrl) || findProductImage(html, finalUrl, offer.productName, offer.sourceSku);
-      const image = normalizeProductImage(found, finalUrl);
-      if (!image || !isTrustedRetailerImage({ ...offer, imageUrl: image })) continue;
-      offer.imageUrl = image;
-      offer.imageSource = "BİM resmî ürün detay sayfası";
-      offer.imageAttribution = "BİM resmî ürün sayfası";
-      offer.imageVerifiedAt = report.checkedAt;
-      changed.add(offer.id);
-      report.imagesAdded++;
+// Keep the same two-request concurrency as the official catalogue crawler.
+for (let offset = 0; offset < bimDetailPages.length; offset += 2) {
+  const batch = bimDetailPages.slice(offset, offset + 2);
+  await Promise.all(batch.map(async url => {
+    await sleep(700);
+    try {
+      const { html, finalUrl } = await fetchHtml(url);
+      report.detailPages++;
+      const pageOffers = bimOffers.filter(x => !x.imageUrl && x.sourceUrl === url);
+      for (const offer of pageOffers) {
+        const found = findBimProductDetailImage(html, finalUrl) || findProductImage(html, finalUrl, offer.productName, offer.sourceSku);
+        const image = normalizeProductImage(found, finalUrl);
+        if (!image || !isTrustedRetailerImage({ ...offer, imageUrl: image })) continue;
+        offer.imageUrl = image;
+        offer.imageSource = "BİM resmî ürün detay sayfası";
+        offer.imageAttribution = "BİM resmî ürün sayfası";
+        offer.imageVerifiedAt = report.checkedAt;
+        changed.add(offer.id);
+        report.imagesAdded++;
+      }
+    } catch (error) {
+      report.errors.push({ market: "BİM", url, error: String(error.message ?? error) });
     }
-  } catch (error) {
-    report.errors.push({ market: "BİM", url, error: String(error.message ?? error) });
-    if (/HTTP (?:403|429)/.test(String(error.message ?? error))) break;
-  }
+  }));
 }
-
 // For Tarım Kredi and other records that have a product-specific official URL,
 // inspect the actual detail page. Never borrow a homepage banner or another card's image.
 const detailOffers = missing.filter(x => !x.imageUrl && x.sourceUrl &&
