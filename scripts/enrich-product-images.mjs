@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { extractBimAktuelProducts } from "./retailer-adapters.mjs";
-import { findProductImage, normalizeProductImage } from "./product-images.mjs";
+import { findBimProductDetailImage, findProductImage, normalizeProductImage } from "./product-images.mjs";
 
 const FILE = "data/offers.json";
 const UA = "MarketRadarImageEnricher/1.0 (+https://volkancildir.github.io/Market-Radar/)";
@@ -104,7 +104,7 @@ for (const url of bimDetailPages) {
     report.detailPages++;
     const pageOffers = bimOffers.filter(x => !x.imageUrl && x.sourceUrl === url);
     for (const offer of pageOffers) {
-      const found = findProductImage(html, finalUrl, offer.productName, offer.sourceSku);
+      const found = findBimProductDetailImage(html, finalUrl) || findProductImage(html, finalUrl, offer.productName, offer.sourceSku);
       const image = normalizeProductImage(found, finalUrl);
       if (!image || !isTrustedRetailerImage({ ...offer, imageUrl: image })) continue;
       offer.imageUrl = image;
