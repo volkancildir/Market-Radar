@@ -114,3 +114,21 @@ export function findProductImage(html, pageUrl, productName, productSku = null) 
   candidates.sort((a, b) => b.score - a.score);
   return candidates[0]?.url ?? null;
 }
+
+export function findBimProductDetailImage(html, pageUrl) {
+  let page;
+  try { page = new URL(pageUrl); } catch { return null; }
+  if (!/(?:^|\\.)bim\\.com\\.tr$/i.test(page.hostname) ||
+      !/\\/aktuel-urunler\\/.+\\/aktuel\\.aspx$/i.test(page.pathname)) return null;
+  for (const item of imageTags(html)) {
+    const url = normalizeProductImage(item.raw, pageUrl);
+    if (!url) continue;
+    try {
+      const image = new URL(url);
+      if (image.hostname === "cdn1.bim.com.tr" &&
+          /\\/uploads\\/aktuel-urunler\\/.+\\.(?:jpe?g|png|webp)$/i.test(image.pathname) &&
+          !GENERIC_IMAGE.test(decodeURIComponent(image.pathname))) return image.href;
+    } catch {}
+  }
+  return null;
+}
