@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { findProductImage, normalizeProductImage } from "./product-images.mjs";
+import { findBimProductDetailImage, findProductImage, normalizeProductImage } from "./product-images.mjs";
 
 test("normalizes product image URLs and rejects generic assets", () => {
   assert.equal(normalizeProductImage("//cdn.example.test/products/milk.jpg", "https://shop.example.test/"), "https://cdn.example.test/products/milk.jpg");
@@ -54,4 +54,16 @@ test("rejects a one-token overlap when there is no matching SKU", () => {
 test("rejects an image that matches only a small part of a different product name", () => {
   const html = '<img src="/images/chocolate-milk.jpg" alt="Sütlü Çikolata">';
   assert.equal(findProductImage(html, "https://shop.example.test/urun/kahve", "Sütlü Çikolata Aromalı Kahve 250 G"), null);
+});
+
+test("recovers the official BİM product pack shot from its own detail page", () => {
+  const html = '<div class="product-image"><img src="https://cdn1.bim.com.tr/uploads/aktuel-urunler/1731_buyuk_543X467_7343_sut.jpg"></div><h2>%0,5 Yağlı Süt</h2>';
+  assert.equal(findBimProductDetailImage(html, "https://www.bim.com.tr/aktuel-urunler/-0-5-yagli-sut/aktuel.aspx"),
+    "https://cdn1.bim.com.tr/uploads/aktuel-urunler/1731_buyuk_543X467_7343_sut.jpg");
+});
+
+test("does not use a BİM banner or a non-product page as a product image", () => {
+  const banner = '<img src="https://cdn1.bim.com.tr/uploads/aktuel-urunler/banner.jpg">';
+  assert.equal(findBimProductDetailImage(banner, "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx"), null);
+  assert.equal(findBimProductDetailImage(banner, "https://www.bim.com.tr/aktuel-urunler/ornek/aktuel.aspx"), null);
 });
