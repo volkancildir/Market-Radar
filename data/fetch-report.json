@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T21:14:27.906Z",
+  "checkedAt": "2026-12-22T23:32:50.715Z",
   "strategy": "official-sitemap-category-product-pages",
   "limits": {
     "maxProductPagesPerRetailer": 12000,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 28,
       "updatedRecords": 11897,
-      "lastAttemptAt": "2026-12-22T21:14:47.392Z",
+      "lastAttemptAt": "2026-12-22T23:33:09.707Z",
       "errors": [],
       "discoveryWarnings": [],
       "catalogPagesDiscovered": 55,
@@ -78,7 +78,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-22T22:50:18.091Z",
+      "lastAttemptAt": "2026-12-23T01:13:06.156Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -131,7 +131,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-22T22:50:19.130Z",
+      "lastAttemptAt": "2026-12-23T01:13:07.373Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -184,7 +184,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-22T22:50:20.101Z",
+      "lastAttemptAt": "2026-12-23T01:13:08.215Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -232,12 +232,12 @@
       "sitemapUrlsFound": 0,
       "pagesAttempted": 175,
       "pagesRead": 118,
-      "productsFound": 2922,
+      "productsFound": 2918,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
-      "updatedRecords": 2922,
-      "lastAttemptAt": "2026-12-22T22:50:21.985Z",
+      "updatedRecords": 2918,
+      "lastAttemptAt": "2026-12-23T01:13:10.002Z",
       "errors": [
         {
           "url": "https://www.bim.com.tr/Categories/100/arama_sonuc.html",
@@ -440,6 +440,11 @@
           "error": "HTTP 404"
         },
         {
+          "url": "https://www.bim.com.tr/categories/100/arama_sonuc.html",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
           "url": "https://www.bim.com.tr/Categories/660/arama_sonuc.html",
           "status": 404,
           "error": "HTTP 404"
@@ -515,11 +520,6 @@
           "error": "HTTP 404"
         },
         {
-          "url": "https://www.bim.com.tr/categories/100/arama_sonuc.html",
-          "status": 404,
-          "error": "HTTP 404"
-        },
-        {
           "url": "https://www.bim.com.tr/Categories/701/arama_sonuc.html",
           "status": 404,
           "error": "HTTP 404"
@@ -582,7 +582,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 20,
-      "lastAttemptAt": "2026-12-22T22:52:16.406Z",
+      "lastAttemptAt": "2026-12-23T01:15:15.558Z",
       "errors": [],
       "discoveryWarnings": [],
       "catalogPagesDiscovered": 20,
@@ -625,8 +625,8 @@
       "BİM": 1558,
       "Tarım Kredi": 198
     },
-    "refreshedThisRun": 14867,
+    "refreshedThisRun": 14863,
     "newThisRun": 28,
-    "updatedThisRun": 14839
+    "updatedThisRun": 14835
   }
 }
