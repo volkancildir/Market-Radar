@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T01:39:35.676Z",
+  "checkedAt": "2026-12-23T03:39:07.689Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-23T01:39:35.713Z",
+      "lastAttemptAt": "2026-12-23T03:39:07.728Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Kınık Maden Suyu Tekli 200 Ml",
-          "price": 14
+          "name": "Dove Salatalık & Yeşil Çay Sprey Deodorant 150 Ml",
+          "price": 299.95
         },
         {
-          "name": "Migros Karışık Nektar 1 L",
-          "price": 50
+          "name": "Dove Limon Çiçeği & Vanilya Sprey Deodorant 150 Ml",
+          "price": 299.95
         },
         {
-          "name": "Flotty Baby S Boy Organik Yumurta 10'lu <53G",
-          "price": 179.95
+          "name": "Rexona Musk Sprey Deodorant 150 Ml",
+          "price": 289.95
         },
         {
-          "name": "Privegi Hanımeli Veggie Nuggets 400 G",
-          "price": 164.98
+          "name": "Rexona Ocean Sprey Deodorant 150 Ml",
+          "price": 289.95
         },
         {
-          "name": "Master Nut Kavrulmuş Tuzlu Kabak Çekirdeği 120 G",
-          "price": 36.48
+          "name": "Rexona Passion Sprey Deodorant 150 Ml",
+          "price": 289.95
         }
       ]
     },
@@ -153,7 +153,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 258,
-      "lastAttemptAt": "2026-12-23T01:39:56.287Z",
+      "lastAttemptAt": "2026-12-23T03:39:28.893Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -200,7 +200,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 20,
-      "lastAttemptAt": "2026-12-23T01:39:58.089Z",
+      "lastAttemptAt": "2026-12-23T03:39:30.918Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
