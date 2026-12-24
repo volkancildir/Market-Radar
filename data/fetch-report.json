@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24T16:41:34.469Z",
+  "checkedAt": "2026-12-24T21:32:44.508Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-24T16:41:34.500Z",
+      "lastAttemptAt": "2026-12-24T21:32:44.539Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Vaseline Gluta Hya Lip Gloss Juicy Peach 10 Ml",
-          "price": 499.95
+          "name": "Arko Nem Ekstra Nemlendirici 250 Ml",
+          "price": 199.95
         },
         {
-          "name": "Vaseline Gluta Hya Lip Gloss Royal Plum 10 Ml",
-          "price": 499.95
+          "name": "Arko Nem Soft Touch 250 Ml",
+          "price": 199.95
         },
         {
-          "name": "Keskinoğlu Piliç Kalçalı But Kg",
-          "price": 159.95
+          "name": "Arko Nem Classic Krem Naturel 250 Ml",
+          "price": 199.95
         },
         {
-          "name": "Mercan İnce Kg 1",
-          "price": 349.9
+          "name": "Excelente Redberry 125 G",
+          "price": 230.95
         },
         {
-          "name": "Phalaenopsis Mini Aranjman 18Cm",
-          "price": 1899
+          "name": "Oğlak Kelle Adet",
+          "price": 239.95
         }
       ]
     },
@@ -65,20 +65,29 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 1,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-24T15:27:00.303Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-24T21:33:06.554Z",
+      "errors": [
+        {
+          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "a101",
@@ -93,20 +102,34 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 2,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-24T15:27:01.382Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-24T21:33:07.354Z",
+      "errors": [
+        {
+          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "sok",
@@ -120,20 +143,34 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 2,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-24T15:27:02.394Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-24T21:33:08.141Z",
+      "errors": [
+        {
+          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "bim",
@@ -143,20 +180,44 @@
         "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
         "https://www.bim.com.tr/"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "products_extracted",
+      "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
-      "pagesRead": 0,
-      "productsFound": 0,
+      "pagesAttempted": 2,
+      "pagesRead": 2,
+      "productsFound": 258,
       "added": 0,
-      "blocked": 1,
+      "blocked": 0,
       "newRecords": 0,
-      "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-24T15:27:04.034Z",
+      "updatedRecords": 258,
+      "lastAttemptAt": "2026-12-24T21:33:08.922Z",
       "errors": [],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": null,
+      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
+      "sampleProducts": [
+        {
+          "name": "Büyük Ağaç Mum",
+          "price": 149
+        },
+        {
+          "name": "Temalı Cam Mum",
+          "price": 379
+        },
+        {
+          "name": "Isı Sensörlü Mum",
+          "price": 329
+        },
+        {
+          "name": "Kurdela Desenli Cam Mum",
+          "price": 229
+        },
+        {
+          "name": "Ledli Siyah Cam Bardak Mum",
+          "price": 329
+        }
+      ]
     },
     {
       "id": "tarim-kredi",
@@ -176,7 +237,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 20,
-      "lastAttemptAt": "2026-12-24T16:41:56.121Z",
+      "lastAttemptAt": "2026-12-24T21:33:11.336Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -216,8 +277,8 @@
       "BİM": 1556,
       "Tarım Kredi": 198
     },
-    "refreshedThisRun": 60,
+    "refreshedThisRun": 318,
     "newThisRun": 0,
-    "updatedThisRun": 60
+    "updatedThisRun": 318
   }
 }
