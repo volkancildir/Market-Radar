@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-25T15:52:46.756Z",
+  "checkedAt": "2026-12-25T21:00:44.424Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-25T15:52:46.799Z",
+      "lastAttemptAt": "2026-12-25T21:00:44.452Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Talya Multivitamin Takviye Edici Gıda 60 Tablet",
-          "price": 899.95
+          "name": "Balmy Lavanta Sabunlu Banyo Lifi",
+          "price": 169.95
         },
         {
-          "name": "Talya Vitamin C İçeren Takviye Edici Gıda 60 Tablet",
-          "price": 399.95
+          "name": "Balmy For Men Sabunlu Banyo Lifi",
+          "price": 169.95
         },
         {
-          "name": "Talya Vitamin D3 İçeren Takviye Edici Gıda 10Ml",
-          "price": 208.95
+          "name": "The Beauty Glove Yüz Kesesi",
+          "price": 89.95
         },
         {
-          "name": "Natures Supreme Beauty Collagen 30 Tablet",
-          "price": 299.95
+          "name": "Fellas Optimum Vanilyalı ve Kakaolu Protein Bar 32 G",
+          "price": 59.95
         },
         {
-          "name": "Talya Vitamin B12 İçeren Takviye Edici Gıda 60 Tablet 30 G",
-          "price": 609.95
+          "name": "Nema Yeniköy Pınk",
+          "price": 849
         }
       ]
     },
@@ -153,7 +153,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 258,
-      "lastAttemptAt": "2026-12-25T15:53:08.332Z",
+      "lastAttemptAt": "2026-12-25T21:01:06.612Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -200,7 +200,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 20,
-      "lastAttemptAt": "2026-12-25T15:53:10.596Z",
+      "lastAttemptAt": "2026-12-25T21:01:09.027Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
