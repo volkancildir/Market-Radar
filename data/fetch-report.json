@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T15:01:09.058Z",
+  "checkedAt": "2026-12-26T18:49:32.474Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-26T15:01:09.102Z",
+      "lastAttemptAt": "2026-12-26T18:49:32.520Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Value Favourite Bouquet Body Mist 150 Ml",
-          "price": 84.95
+          "name": "Dove Saç Maskesi Yoğun Onarıcı 265 Ml",
+          "price": 389.95
         },
         {
-          "name": "Garnier Hyaluronik Aloe Yatıştıran Temizleyici 250ml",
-          "price": 399.95
-        },
-        {
-          "name": "Lumiere Joy Elixir Vücut & Saç Spreyi 200 Ml",
-          "price": 499.95
-        },
-        {
-          "name": "Lumiere Red Rouge Vücut & Saç Spreyi 200 Ml",
-          "price": 499.95
-        },
-        {
-          "name": "Elidor Biberiye Dökülme Karşıtı Tonik 90 Ml",
+          "name": "Elidor Saç Dökülmelerine Karşı Tonik 90 Ml",
           "price": 349.95
+        },
+        {
+          "name": "Emotion Deodorant Ocean Fresh 150 Ml",
+          "price": 249.95
+        },
+        {
+          "name": "Voop Collagen Beauty 5500Mg Nar Aromalı 15 Shot x 40 ml",
+          "price": 978.95
+        },
+        {
+          "name": "Tire Süt Kooperatifi Organik Pastörize Süt 1 L",
+          "price": 145
         }
       ]
     },
@@ -65,10 +65,10 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 1,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -76,34 +76,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-26T15:01:29.891Z",
-      "errors": [
-        {
-          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.carrefoursa.com/robots.txt",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.carrefoursa.com/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.carrefoursa.com/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "catalogPagesDiscovered": 0,
-      "catalogPagesRead": 0,
-      "productPagesDiscovered": 0,
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "a101",
@@ -118,10 +93,10 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -129,35 +104,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-26T15:01:30.656Z",
-      "errors": [
-        {
-          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.a101.com.tr/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "catalogPagesDiscovered": 0,
-      "catalogPagesRead": 0,
-      "productPagesDiscovered": 0,
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "sok",
@@ -171,10 +120,10 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -182,39 +131,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-26T15:01:31.523Z",
-      "errors": [
-        {
-          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
-      "discoveryWarnings": [
-        {
-          "url": "https://www.sokmarket.com.tr/robots.txt",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/sitemap.xml",
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/sitemap_index.xml",
-          "error": "HTTP 403"
-        }
-      ],
-      "catalogPagesDiscovered": 0,
-      "catalogPagesRead": 0,
-      "productPagesDiscovered": 0,
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "errors": [],
+      "discoveryWarnings": [],
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "bim",
@@ -224,44 +143,20 @@
         "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
         "https://www.bim.com.tr/"
       ],
-      "status": "products_extracted",
-      "httpStatus": 200,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 181,
-      "pagesRead": 127,
-      "productsFound": 3309,
+      "pagesAttempted": 0,
+      "pagesRead": 0,
+      "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
-      "updatedRecords": 258,
+      "updatedRecords": 0,
       "lastAttemptAt": "2026-12-26T15:01:32.347Z",
       "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
-      "sampleProducts": [
-        {
-          "name": "Gurme Susamlı Hamburger Ekmeği",
-          "price": 8450.5
-        },
-        {
-          "name": "Barbunya Pilaki",
-          "price": 4500
-        },
-        {
-          "name": "Rus Salatası",
-          "price": 3650.5
-        },
-        {
-          "name": "Cin Mısır",
-          "price": 2950.5
-        },
-        {
-          "name": "Kakaolu Puding",
-          "price": 5950.5
-        }
-      ]
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "tarim-kredi",
@@ -281,7 +176,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 20,
-      "lastAttemptAt": "2026-12-26T15:01:34.324Z",
+      "lastAttemptAt": "2026-12-26T18:49:53.370Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -321,8 +216,8 @@
       "BİM": 1682,
       "Tarım Kredi": 198
     },
-    "refreshedThisRun": 15254,
-    "newThisRun": 33,
-    "updatedThisRun": 15221
+    "refreshedThisRun": 60,
+    "newThisRun": 0,
+    "updatedThisRun": 60
   }
 }
