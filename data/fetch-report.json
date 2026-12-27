@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-27T15:15:08.490Z",
+  "checkedAt": "2026-12-27T19:41:24.724Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
-    "maxProductPagesPerRetailer": 12000,
+    "maxProductPagesPerRetailer": 40,
     "maxSitemaps": 200,
     "concurrency": 2,
     "requestDelayMs": 700,
@@ -21,43 +21,40 @@
       ],
       "status": "products_extracted",
       "httpStatus": 200,
-      "sitemapUrlsFound": 12000,
-      "pagesAttempted": 12000,
-      "pagesRead": 12000,
-      "productsFound": 11925,
+      "sitemapUrlsFound": 0,
+      "pagesAttempted": 41,
+      "pagesRead": 41,
+      "productsFound": 40,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-27T15:15:08.525Z",
+      "lastAttemptAt": "2026-12-27T19:41:24.769Z",
       "errors": [],
       "discoveryWarnings": [],
-      "catalogPagesDiscovered": 55,
-      "catalogPagesRead": 74,
-      "productPagesDiscovered": 12000,
       "categoryProductLinksFound": 0,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Koleston Intense Saç Boyası 7/0 Kumral",
+          "name": "Palette Kalıcı Doğal Renkler 6-0 Koyu Kumral Saç Boyası 110 Ml",
+          "price": 159.95
+        },
+        {
+          "name": "Palette Kalıcı Doğal Renkler 7-0 Kumral Saç Boyası 110 Ml",
+          "price": 159.95
+        },
+        {
+          "name": "Palette Kalıcı Doğal Renkler 10-0 Açık Sarı Saç Boyası 110 Ml",
           "price": 229.95
         },
         {
-          "name": "Koleston Intense Saç Boyası 8/0 Sarı",
-          "price": 229.95
+          "name": "Palette Deluxe 5-88 Şarap Kızılı Saç Boyası 115 Ml",
+          "price": 549.95
         },
         {
-          "name": "Sea Color Yoğun Saç Açıcı 90 Ml",
-          "price": 229.95
-        },
-        {
-          "name": "Excellence Creme 5.3 Koyu Karamel Saç Boyası 192 Ml",
-          "price": 499.95
-        },
-        {
-          "name": "Excellence Creme 6.3 Açık Karamel Saç Boyası 192 Ml",
-          "price": 499.95
+          "name": "Palette Deluxe 3-65 Çikolata Kahve Saç Boyası 115 Ml",
+          "price": 549.95
         }
       ]
     },
@@ -68,10 +65,10 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 1,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -79,18 +76,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-27T15:15:31.116Z",
-      "errors": [
-        {
-          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
+      "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "a101",
@@ -105,10 +93,10 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -116,23 +104,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-27T15:15:31.909Z",
-      "errors": [
-        {
-          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
+      "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "sok",
@@ -146,10 +120,10 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "blocked_or_limited",
-      "httpStatus": 403,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 2,
+      "pagesAttempted": 0,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
@@ -157,23 +131,9 @@
       "newRecords": 0,
       "updatedRecords": 0,
       "lastAttemptAt": "2026-12-27T15:15:32.826Z",
-      "errors": [
-        {
-          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
-          "status": 403,
-          "error": "HTTP 403"
-        },
-        {
-          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
-          "status": 403,
-          "error": "HTTP 403"
-        }
-      ],
+      "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
-      "sampleProducts": []
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "bim",
@@ -183,44 +143,20 @@
         "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
         "https://www.bim.com.tr/"
       ],
-      "status": "products_extracted",
-      "httpStatus": 200,
+      "status": "skipped_recent_403",
+      "httpStatus": null,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 179,
-      "pagesRead": 127,
-      "productsFound": 3288,
+      "pagesAttempted": 0,
+      "pagesRead": 0,
+      "productsFound": 0,
       "added": 0,
       "blocked": 1,
       "newRecords": 0,
-      "updatedRecords": 258,
+      "updatedRecords": 0,
       "lastAttemptAt": "2026-12-27T15:15:33.596Z",
       "errors": [],
       "discoveryWarnings": [],
-      "categoryProductLinksFound": 0,
-      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
-      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
-      "sampleProducts": [
-        {
-          "name": "Gurme Susamlı Hamburger Ekmeği",
-          "price": 8450.5
-        },
-        {
-          "name": "Barbunya Pilaki",
-          "price": 4500
-        },
-        {
-          "name": "Rus Salatası",
-          "price": 3650.5
-        },
-        {
-          "name": "Cin Mısır",
-          "price": 2950.5
-        },
-        {
-          "name": "Kakaolu Puding",
-          "price": 5950.5
-        }
-      ]
+      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
     },
     {
       "id": "tarim-kredi",
@@ -233,20 +169,17 @@
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 33,
-      "pagesRead": 33,
+      "pagesAttempted": 42,
+      "pagesRead": 42,
       "productsFound": 20,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 20,
-      "lastAttemptAt": "2026-12-27T15:15:35.715Z",
+      "lastAttemptAt": "2026-12-27T19:41:46.321Z",
       "errors": [],
       "discoveryWarnings": [],
-      "catalogPagesDiscovered": 20,
-      "catalogPagesRead": 21,
-      "productPagesDiscovered": 10,
-      "categoryProductLinksFound": 10,
+      "categoryProductLinksFound": 0,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
@@ -283,8 +216,8 @@
       "BİM": 1682,
       "Tarım Kredi": 198
     },
-    "refreshedThisRun": 15233,
+    "refreshedThisRun": 60,
     "newThisRun": 0,
-    "updatedThisRun": 15233
+    "updatedThisRun": 60
   }
 }
