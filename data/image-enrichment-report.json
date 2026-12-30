@@ -1,10 +1,1666 @@
 {
-  "checkedAt": "2026-12-30T08:09:06.459Z",
+  "checkedAt": "2026-12-30T21:11:15.883Z",
   "missingBefore": 1601,
-  "bimPages": 11,
-  "detailPages": 1232,
-  "imagesAdded": 584,
-  "errors": [],
-  "missingAfter": 1017,
-  "updatedOffers": 584
+  "bimPages": 0,
+  "detailPages": 905,
+  "imagesAdded": 495,
+  "errors": [
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/-0-5-yagli-sut-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dana-kangal-sucuk-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/az-yagli-yogurt-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/acik-bufe-hindi-salam-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tam-yagli-suzme-peynir-4-12-4/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tam-yagli-tava-peyniri-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bademli-icecek-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yarim-yagli-tost-peyniri-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tam-yagli-ricotta-peyniri-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tam-yagli-izmir-tulum-peyniri-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/mini-gul-boregi-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/aronya--karadutlu-kefir-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/baldo-pirinc-21-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/aile-paketi-ketcap-900-g--mayonez-780-g-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/domates-salcasi-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/siyah-zeytin-351-410-adet-kg-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yesil-zeytin-cesitleri-201-260-adet-kg-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/2-li-set-tahin-450-g--pekmez-580-g-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sos-cesitleri-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bulgur-cesitleri-21-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/2-li-kakaolu-puding-294-g--5-li-hamur-kabartma-tozu--5-li-sekerli-vanilin-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/fibre-gevrek-ekmek-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/naturel-sizma-zeytinyagi-21-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/klasik-paket-margarin-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sutlu-findik-kremasi-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sutlu-ve-karamelli-pralin-dolgulu-cikolata-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bitter-cikolatali-gofret-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/burcak-tuzlu-peynirli-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/vanilyali-ve-biskuvi-parcacikli-sutlu-cikolata-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/wafer-master-gofret-cesitleri-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/izmir-bombasi-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/findikli-sutlu-ve-beyaz-cikolata-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sut-ve-kakao-kremali-findikli-gofret-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/hindistan-cevizi-kaplamali-bademli-gofret-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sutlu-dolgulu-orman-meyveli-sut-dilimi-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/surprise-yumurta-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/karpuz-aromali-balonlu-sakiz-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bounty-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tursu-biberiye-335-g-aci-biber-350-g-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/siyah-zeytin-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/aycicek-yagi-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/margarin-kase-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kozlenmis-biber-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bezelye-konservesi-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/salatalik-tursusu-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kozlenmis-patlican-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kornison-tursusu-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/pilic-salam-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yarim-yagli-yogurt-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/klasik-beyaz-peynir-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/krema-kakaolu-findik-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/-0-1-yagli-sut-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/gofret-findik-kremali-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/biskuvi-petibor-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tam-bugday-biskuvi-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/gofret-muzlu-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/asperox-sari-guc-sprey-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dev-kagit-havlu-1-5-rulo-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/asperox-mavi-guc-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sivi-camasir-deterjani-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/camasir-parfumu-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yuzey-temizlik-havlusu-camasir-sulu--beyaz-sabun-100-lu-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/time-boyun-destekli-visco-yastik-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kati-sabun-guzellik-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/desenli-makarna-tabagi-25-5-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/desenli-ayakli-servis-tabagi-31x11-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/desenli-4lu-pasta-tabagi-20-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/desenli-kabartmali-firin-kabi-28x13-5x4-4-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/2li-renkli-desenli-ayakli-bardak-350-cc-yilbasi-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/3lu-renkli-desenli-su-bardagi-425-cc--yilbasi-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/porselen-3lu-gravurlu-cerezlik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/2-li-nakisli-havlu-seti-30x50-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/masa-ortusu-140x220-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/nakisli-rnner-43x140-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/2-li-catal-kasiklik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/amerikan-servissi-pecete-35-45-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/nakisli-mutfak-onlugu-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/nakisli-kurulama-bezi-40x60-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/desenli-pullu-pipetli-bardak-450-ml-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/nakisli-mutfak-eldiveni-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/desenli-metal-dikdortgen-tepsi-35x15-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/figurlu-desenli-kupa-320-ml-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yilbasi-temali-sivi-sabunluk-cesitleri-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kapakli-desenli-seramik-kupa-480-ml-yilbasi-konsept-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kokinali-cift-cidarli-kupa-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cam-kesme-tablasi-20x30-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kadin-erkek-desenli-kutulu-soket-corap-2-li-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/ayakli-kahve-yani-su-bardagi-125-cc-2li-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/maisonette-el-havlusu-30x50-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dagi-dantelli-kadin-kulot-2-li-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/maisonette-yuz-havlusu-50x70-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/alpaka-bay-bayan-soket-corap-tekli-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/ev-ici-orme-patik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kadin-boyunluk-bere-set-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/erkek-bere-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/lux-eldiven-cesitleri-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/simli-bere-kadin-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kece-kova-sapka-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kurulama-bezi-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/10-lu-slim-aski-seti-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/mini-figurlu-masa-lambasi-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dekoratif-ampullu-masa-lambasi-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/akim-korumali-uzatma-kablosu-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/projeksiyon-isigi-kumandali-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/duvar-sarji-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/alkalin-pil-cesitleri-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/filament-ampul-4-w-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/star-led-ampul-2-w-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/somine-efektli-elektrikli-isitici-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kar-tanesi-ledli-agac-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/figurlu-led-isik-zinciri-10-lu-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/serit-100-led-isik-zinciri-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kozalakli-ve-kokinali-led-isik-zinciri-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dekoratif-figurlu-led-isik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/havai-fisek-dekoratif-150-led-isik-seridi-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kristal-kar-taneli-led-isik-zinciri-10-lu-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dekoratif-figurlu-isik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/100-led-isik-zinciri-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tuylu-kure-isik-zinciri-10-lu-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bere-sapkali-led-isik-zinciri-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kokina-tasarimli-seramik-lamba-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dekoratif-perde-led-isik-zinciri-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bilgi-carki-kutu-oyunu-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/konusan-emzikli-inci-bebek-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/parmak-isiran-hipo-oyunu-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/pelus-yildiz-anahtarlik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/uno-star-wars-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/ahsap-scrabble-2si-bir-arada-oyun-seti-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/barbie-piriltili-bebek-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/hw-tasiyici-ve-firlatici-ejderha-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/karma-sulu-dekoratif-urunler-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/hw-5li-ferrari-araba-seti-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/2-li-fotograf-cercevesi-gold-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yuvarlak-dikdortgen-gold-fotograf-cercevesi-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kum-cerceve-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/metal-saksili-yapay-cicek-kokina-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kar-spreyi-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kar-dekorlu-yapay-kokina-dali-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dekoratif-ledli-mum-cesitleri-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/4-lu-led-mum-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yapay-dal-kokina-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/eglenceli-gozlukler-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/biblo-sallanan-cocuklu-at-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kursun-asker-biblo-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/biblo-sallanan-at-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dekoratif-isikli-kurabiye-kiz-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/konsept-isikli-ev-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/teleskopik-ayakli-pelus-ayicik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sans-kedisi-kar-kuresi-10-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dekoratif-deniz-feneri-kucuk-boy-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/20-li-ledli-dekoratif-koni-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dekoratif-isikli-lale-kure-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/isikli-sokak-lambali-ev-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yesil-catili-isikli-ev-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kurmali-muzikli-taki-kutusu-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/isikli-kurdeleli-ev-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/carusel-muzik-kutusu-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/porselen-isikli-led-fener-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dekoratif-metal-donme-dolap-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/isikli-donme-dolap-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/pelus-kar-kuresi-6-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/pelus-kar-kuresi-8-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/buyuk-boy-kar-kuresi-10-cm-ekose-kilifli-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/ayakli-kar-kuresi-4-5-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/muzikli-isikli-kar-kuresi-8-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dekoratif-sevimli-fil-muzik-kutusu-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/isikli-seker-evi-orta-boy-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/isikli-fiyonklu-evler-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/isikli-karma-seramik-evler-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/nostaljik-isikli-kartpostal-ev-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yarim-yagli-eritme-peyniri-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/-3-yagli-yogurt-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kayisi--keten-tohumlu-kefirix-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/balli-muzlu-kefirix-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/naneli-ayran-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/salgamli-ayran-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/laktozsuz-sut-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/suzme-yogurt-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/probiyotikli-yogurt-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/mix-go-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dana-kasap-kofte-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/somon-fume-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/pilic-crispy-tenders-chickers-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cekirdek-kahve-14-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/elmali-ve-elma-aromali-icecek-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/karisim-kahve-3-u-1-arada-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cekme-helva-cesitleri-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sade-cekme-helva-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/antep-fistikli-rulo-pismaniye-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kakao-kaplamali-pismaniye-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sade-ve-kakaolu-pismaniye-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/susamli-mini-gevrek-kurabiye-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/visneli-brownie-islak-kek-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kakao-findikli-krema-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/mega-paket-sandvic-kek-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/antep-fistikli-sutlu-cikolata-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sekersiz-sakiz-cesitleri-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/siyah-cay-kirmizi-dem-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cozunebilir-hindiba-kahve-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kakaolu-findik-kremasi-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yulafli-kurabiye-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/findik-kremasi-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kakaolu-yulafli-kurabiye-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tarcin-ve-zencefil-yulafli-kurabiye-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/meyve-topu-cesitleri-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sutlu-cikolata-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kuruyemis-bar-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/protein-bar-cesitleri-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/mango-aromali-soguk-cay-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/granola-bar-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bitter-cikolata-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/ultra-camasir-suyu-26-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/mini-cep-islak-mendil-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yuzey-temizlik-havlusu-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/hijyenik-ped-gece-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bebek-bezi-aylik-paket-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/camasir-yumusaticisi-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kulot-ped-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sivi-bulasik-deterjani-mr-oxy-maxima-3-5-l--0-5-l-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sivi-sabun-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/islak-havlu-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/wc-blok-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cepli-sunum-pecete-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bambu-cubuklu-oda-kokusu-14-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/desenli-pecete-21-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tiras-bicagi-flex5-hybrid-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tiras-bicagi-flex3-classic-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/parfum-kadin-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/parfum-erkek-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/el-ve-vucut-bakim-kremi-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dudak-nemlendirici-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/nemlendirici-yuz-bakim-kremi-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dis-macunu-everyday-white-75-ml--crystal-glow-50-ml-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dis-fircasi-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dus-jeli-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kati-sabun-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sac-proteini-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/rivelia-tam-otomatik-espresso-makinesi-exam440-55-b-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/magnifica-start-tam-otomatik-espresso-makinesi-ecam223-61-gb-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/nilco-flex-50-55-bt-surus-motorlu-akulu-zemin-temizleme-makinesi-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/falcon-a1-pro-lazer-gravur-cihazi-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/s8-toz-torbali-elektrikli-supurge-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/perla-midi-caydanlik-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/photon-mono-m7-recineli-3d-yazici--wash--cure-3-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/salep-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/nora-derin-celik-tencere-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/labne-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/ayran-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/granola-cesitleri-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cipura-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tortilla-lavas-ekmegi-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/irmik-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/degirmenli-tuz-100-g-karabiber-45-g-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/haribo-altin-ayicik-cupcake-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/karamelize-patlamis-ve-tuzlu-misirli-cikolata-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/krem-santi-26-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/truf-mantari-aromali-kraker-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/metro-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cikolata-kapli-findikli-gofret-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/karisik-yumusak-seker-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/meyve-sulu-yumusak-sekerleme-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cilek-aromali-marshmallow-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/-18-yagli-krema-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/hindistan-cevizli-yas-pasta-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cikolata-soslu-hindistan-cevizli-cikolatali-kek-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sutlu-cikolata-kaplamali-findikli-kremali-kek-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/karamelli-gofret-f1-edition-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cikolata-kapli-sutlu-kek-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tuvalet-kagidi-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/icecek-cesitleri-30-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bulasik-makinesi-kapsul-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kagit-havlu-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/deodorant-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/toz-deterjan-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/sampuan-28-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/pilic-doner-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/gofret-bitter-cikolatali-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/gofret-beyaz-cikolatali-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/visco-super-comfort-sunger-yatak-7-12-6/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/gofret-sutlu-cikolatali-1-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/relax-7-24-klima-paket-yayli-yatak-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tek-kisilik-nano-jel-yorgan-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/cift-kisilik-nano-jel-yorgan-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/2-li-melly-anti-stress-yastik-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/davlumbaz-entegreli-induksiyon-ocak-hflow-6074-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/dijitsu-djt-150s-ceyhan-su-sebili-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/ev-tipi-portatif-infrared-sauna-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/15-program-beyaz-cam-ankastre-set-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/up-gri-sef-koltugu-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/elektrikli-masaj-koltugu-7-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/buya-beyaz-calisma-koltugu-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/buya-siyah-calisma-koltugu-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/queen-boyun-destekli-visco-yastik-23-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tam-yagli-beyaz-peynir-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tam-yagli-dilimli-tost-peyniri-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tam-yagli-klasik-inek-peyniri-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/buyume-kupu-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/meyveli-yogurt-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/limon-suyu-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/-100-nar-eksisi-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/bezelye-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/ekler-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/tepsi-boregi-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/hindistan-cevizi-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yesil-zeytin-cesitleri-26-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yerli-dakota-cekirdek-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yesil-mercimek-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/patates-cips-original-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/patates-cipsi-sade-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kuru-uzum-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/ozel-karisim-kuruyemis-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kuru-kayisi-cesitleri-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/muz-kremali-biskuvi-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kakao-kaplamali-biskuvi-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/portakal-joleli-biskuvi-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/figurlu-sutlu-cikolata-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/ulker-napoliten-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yumurta-kafalar-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/gurme-susamli-sandvic-ekmegi-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/2li-borcam-seti-1950--3200-cc-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/yuvarlak-tepsi-35-cm-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/oren-bayan-cift-kisilik-softy-battaniye-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/oren-bayan-tek-kisilik-softy-battaniye-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kadin-cicek-punch-nakisli-gondol-terlik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/erkek-kamuflaj-desenli-gondol-terlik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kadin-leopar-suzene-nakisli-terlik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kadin-fiyonk-suzene-nakisli-terlik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kadin-simli-kalp-nakisli-terlik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/kadin-parlak-kumasli-terlik-27-11/aktuel.aspx",
+      "error": "HTTP 429"
+    },
+    {
+      "market": "BİM",
+      "url": "https://www.bim.com.tr/aktuel-urunler/2li-rain-kupa-300-cc-4-12/aktuel.aspx",
+      "error": "HTTP 429"
+    }
+  ],
+  "missingAfter": 1106,
+  "updatedOffers": 495
 }
