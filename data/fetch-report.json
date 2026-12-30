@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-30T08:36:31.020Z",
+  "checkedAt": "2026-12-30T15:40:21.472Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
-    "maxProductPagesPerRetailer": 12000,
+    "maxProductPagesPerRetailer": 40,
     "maxSitemaps": 200,
     "concurrency": 2,
     "requestDelayMs": 700,
@@ -21,43 +21,40 @@
       ],
       "status": "products_extracted",
       "httpStatus": 200,
-      "sitemapUrlsFound": 12000,
-      "pagesAttempted": 12000,
-      "pagesRead": 12000,
-      "productsFound": 11922,
-      "added": 9,
+      "sitemapUrlsFound": 0,
+      "pagesAttempted": 41,
+      "pagesRead": 41,
+      "productsFound": 40,
+      "added": 0,
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-30T08:36:31.061Z",
+      "lastAttemptAt": "2026-12-30T15:40:21.526Z",
       "errors": [],
       "discoveryWarnings": [],
-      "catalogPagesDiscovered": 56,
-      "catalogPagesRead": 75,
-      "productPagesDiscovered": 12000,
       "categoryProductLinksFound": 0,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Edirne Yardımcı Tam Yağlı Taze Kaşar 600 G",
-          "price": 396.9
+          "name": "Monart Chocolatier Karadut Tozu Kaplı Sütlü Çikolata 140 G",
+          "price": 149.9
         },
         {
-          "name": "Queen Schlumbergera Q9",
-          "price": 146.95
+          "name": "Züber Mango Aromalı Çaylı İçecek 250 Ml",
+          "price": 49.9
         },
         {
-          "name": "Eduscho Espresso Classic Çekirdek Kahve 500 G",
-          "price": 849.95
+          "name": "Doğalım Organik Yumurta 10'lu M Boy (53-62 G)",
+          "price": 179.95
         },
         {
-          "name": "Elite Organic Skinny Shot 60 Ml",
-          "price": 94.5
+          "name": "Chicco Diş Macunu 12M+ Çilekli 50 Ml",
+          "price": 119.95
         },
         {
-          "name": "Migros Vişne Nektarı 1 L",
-          "price": 62.5
+          "name": "Izgara Baharatlı Kuzu Gerdan Kg",
+          "price": 859.95
         }
       ]
     },
@@ -78,7 +75,7 @@
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-30T08:36:51.281Z",
+      "lastAttemptAt": "2026-12-30T15:40:41.856Z",
       "errors": [
         {
           "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
@@ -115,7 +112,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-30T08:36:52.065Z",
+      "lastAttemptAt": "2026-12-30T15:40:42.635Z",
       "errors": [
         {
           "url": "https://www.a101.com.tr/kapida/meyve-sebze",
@@ -156,7 +153,7 @@
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-30T08:36:52.962Z",
+      "lastAttemptAt": "2026-12-30T15:40:43.467Z",
       "errors": [
         {
           "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
@@ -186,14 +183,14 @@
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 175,
-      "pagesRead": 118,
-      "productsFound": 2762,
+      "pagesAttempted": 2,
+      "pagesRead": 2,
+      "productsFound": 210,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 210,
-      "lastAttemptAt": "2026-12-30T08:36:53.808Z",
+      "lastAttemptAt": "2026-12-30T15:40:44.336Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -201,24 +198,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Vücut Losyonu",
-          "price": 159
+          "name": "Sıvı Bulaşık Deterjanı Arap Sabunlu",
+          "price": 89
         },
         {
-          "name": "Dudak Koruyucu Stick",
-          "price": 159
+          "name": "Robot Süpürge Solusyonu",
+          "price": 199
         },
         {
-          "name": "Peeling Jel",
-          "price": 129
+          "name": "Bitkisel Sıvı Çamaşır Deterjanı",
+          "price": 149
         },
         {
-          "name": "Yüz Temizleme Jeli",
-          "price": 129
+          "name": "Bitkisel Konsantre Yumuşatıcı",
+          "price": 125
         },
         {
-          "name": "Yağsız Nemlendirici Krem",
-          "price": 129
+          "name": "Çilek Aromalı Yoğurt Yocrush",
+          "price": 47.5
         }
       ]
     },
@@ -233,20 +230,17 @@
       "status": "products_extracted",
       "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 33,
-      "pagesRead": 33,
+      "pagesAttempted": 42,
+      "pagesRead": 42,
       "productsFound": 20,
       "added": 0,
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 20,
-      "lastAttemptAt": "2026-12-30T08:36:55.791Z",
+      "lastAttemptAt": "2026-12-30T15:40:46.514Z",
       "errors": [],
       "discoveryWarnings": [],
-      "catalogPagesDiscovered": 20,
-      "catalogPagesRead": 21,
-      "productPagesDiscovered": 10,
-      "categoryProductLinksFound": 10,
+      "categoryProductLinksFound": 0,
       "stopReason": null,
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
@@ -283,8 +277,8 @@
       "BİM": 1741,
       "Tarım Kredi": 198
     },
-    "refreshedThisRun": 14704,
-    "newThisRun": 9,
-    "updatedThisRun": 14695
+    "refreshedThisRun": 270,
+    "newThisRun": 0,
+    "updatedThisRun": 270
   }
 }
