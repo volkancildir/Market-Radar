@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T08:51:01.996Z",
+  "checkedAt": "2026-12-31T16:53:56.719Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-31T08:51:02.039Z",
+      "lastAttemptAt": "2026-12-31T16:53:56.765Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Golden Rose Clr Expert Nail Lq No:clear Cila 10Ml",
-          "price": 79.95
+          "name": "Kınık Maden Suyu Tekli 200 Ml",
+          "price": 14
         },
         {
-          "name": "Maybelline New York Super Stay Matte Ink Likit Mat Ruj - 175 Ringleader - Pembe",
-          "price": 1649.95
+          "name": "Migros Karışık Nektar 1 L",
+          "price": 50
         },
         {
-          "name": "Maybelline New York Lash Sensational Sky High Maskara",
-          "price": 509.95
+          "name": "Flotty Baby S Boy Organik Yumurta 10'lu <53G",
+          "price": 179.95
         },
         {
-          "name": "L'Oréal Paris True Match Nude Fondöten Serum 0.5-2 Very Light",
-          "price": 764.95
+          "name": "Privegi Hanımeli Veggie Nuggets 400 G",
+          "price": 164.98
         },
         {
-          "name": "Emsal Karışık Çerez Leblebi Üzüm 200 G",
-          "price": 82.95
+          "name": "Master Nut Kavrulmuş Tuzlu Kabak Çekirdeği 120 G",
+          "price": 36.48
         }
       ]
     },
@@ -65,20 +65,29 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 1,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-31T07:54:50.640Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-31T16:54:19.176Z",
+      "errors": [
+        {
+          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "a101",
@@ -93,20 +102,34 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 2,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-31T07:54:51.533Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-31T16:54:19.958Z",
+      "errors": [
+        {
+          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "sok",
@@ -120,20 +143,34 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 2,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-31T07:54:52.859Z",
-      "errors": [],
+      "lastAttemptAt": "2026-12-31T16:54:20.901Z",
+      "errors": [
+        {
+          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "bim",
@@ -143,20 +180,50 @@
         "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
         "https://www.bim.com.tr/"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "products_extracted",
+      "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
-      "pagesRead": 0,
-      "productsFound": 0,
+      "pagesAttempted": 2,
+      "pagesRead": 1,
+      "productsFound": 105,
       "added": 0,
-      "blocked": 2,
+      "blocked": 0,
       "newRecords": 0,
-      "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-31T07:54:54.754Z",
-      "errors": [],
+      "updatedRecords": 105,
+      "lastAttemptAt": "2026-12-31T16:54:21.839Z",
+      "errors": [
+        {
+          "url": "https://www.bim.com.tr/",
+          "status": null,
+          "error": "The operation was aborted due to timeout"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": null,
+      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
+      "sampleProducts": [
+        {
+          "name": "Sıvı Bulaşık Deterjanı Arap Sabunlu",
+          "price": 89
+        },
+        {
+          "name": "Robot Süpürge Solusyonu",
+          "price": 199
+        },
+        {
+          "name": "Bitkisel Sıvı Çamaşır Deterjanı",
+          "price": 149
+        },
+        {
+          "name": "Bitkisel Konsantre Yumuşatıcı",
+          "price": 125
+        },
+        {
+          "name": "Çilek Aromalı Yoğurt Yocrush",
+          "price": 47.5
+        }
+      ]
     },
     {
       "id": "tarim-kredi",
@@ -176,7 +243,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 20,
-      "lastAttemptAt": "2026-12-31T08:51:22.093Z",
+      "lastAttemptAt": "2026-12-31T16:54:34.772Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -216,8 +283,8 @@
       "BİM": 1741,
       "Tarım Kredi": 198
     },
-    "refreshedThisRun": 60,
+    "refreshedThisRun": 165,
     "newThisRun": 0,
-    "updatedThisRun": 60
+    "updatedThisRun": 165
   }
 }
