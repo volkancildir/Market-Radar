@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T22:25:53.670Z",
+  "checkedAt": "2027-01-01T02:59:20.231Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2026-12-31T22:25:53.699Z",
+      "lastAttemptAt": "2027-01-01T02:59:20.264Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "Emotion Deodorant Sprey Violet 150 Ml",
-          "price": 249.95
+          "name": "Doğadan İyi Uykular Çayı 18'li 27 G",
+          "price": 94.47
         },
         {
-          "name": "Ülker Stars Cookie Fındıklı Sütlü Çikolata 47 G",
-          "price": 29.95
+          "name": "Franua Date & Chocolate Mix Badem Dolgu Kaplı Hurma 125 G",
+          "price": 229
         },
         {
-          "name": "Ülker Tablet Beyaz Çikolata 70 G",
-          "price": 97.95
+          "name": "Kınık Limon C Plus Maden Suyu 6 x 200 Ml",
+          "price": 88.75
         },
         {
-          "name": "Tire Süt Kooperatifi Organik Kaymaklı Yoğurt 750G",
-          "price": 161.5
+          "name": "Perfect Delights Soft Kuru İncir 150 G",
+          "price": 98.9
         },
         {
-          "name": "Erüst Cherry Domates 250 G",
-          "price": 146.95
+          "name": "Filiz Mardin Köftelik İnce Bulgur 800 G",
+          "price": 77.95
         }
       ]
     },
@@ -153,7 +153,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 210,
-      "lastAttemptAt": "2026-12-31T22:26:14.936Z",
+      "lastAttemptAt": "2027-01-01T02:59:41.723Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -200,7 +200,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2026-12-31T22:26:16.961Z",
+      "lastAttemptAt": "2027-01-01T02:59:43.875Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
