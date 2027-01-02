@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-02T00:10:10.809Z",
+  "checkedAt": "2027-01-02T05:58:38.886Z",
   "strategy": "incremental-15-minute-price-refresh",
   "limits": {
     "maxProductPagesPerRetailer": 40,
@@ -29,7 +29,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 40,
-      "lastAttemptAt": "2027-01-02T00:10:10.844Z",
+      "lastAttemptAt": "2027-01-02T05:58:38.932Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -37,24 +37,24 @@
       "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
       "sampleProducts": [
         {
-          "name": "NIVEA Kadın Stick Deodorant Black&White Invisible Clear 50 Ml",
-          "price": 349.95
+          "name": "Master Nut Gurme Karışık Kuruyemiş 180 G",
+          "price": 179.9
         },
         {
-          "name": "NIVEA Black & White Invisible İpeksi Pürüzsüzlük Stick 50ml",
-          "price": 349.95
+          "name": "Loco Snap Orange One Passion Fruit Ananas 250 Ml",
+          "price": 79
         },
         {
-          "name": "NIVEA Kadın Stick Deodorant Fresh Natural 50 Ml",
-          "price": 349.95
+          "name": "Rocs Junior Florürsüz Orman Meyve Diş Macunu 60 Ml /74 G",
+          "price": 469.95
         },
         {
-          "name": "NIVEA Kadın Roll-On Deodorant Derma Control Clinical 50 Ml",
-          "price": 277
+          "name": "Tadelle Dokun Fındık Dolgulu Sütlü Çikolata 30 G",
+          "price": 37.5
         },
         {
-          "name": "NIVEA MEN Erkek Roll-on Deodorant Deep Dimension Beat 50 ml",
-          "price": 139.95
+          "name": "Eşmeli Piliç Poşetli Bütün Piliç Kg",
+          "price": 209.95
         }
       ]
     },
@@ -65,20 +65,29 @@
       "seedUrls": [
         "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 1,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 1,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2027-01-01T21:29:07.610Z",
-      "errors": [],
+      "lastAttemptAt": "2027-01-02T05:59:00.029Z",
+      "errors": [
+        {
+          "url": "https://www.carrefoursa.com/online-alisverisi-tum-urunler/c/9577",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "a101",
@@ -93,20 +102,34 @@
         "https://www.a101.com.tr/kapida/ev-yasam/mutfak-gerecleri",
         "https://www.a101.com.tr/kapida/product?promotionCode=Z010"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 2,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2027-01-01T21:29:08.752Z",
-      "errors": [],
+      "lastAttemptAt": "2027-01-02T05:59:00.799Z",
+      "errors": [
+        {
+          "url": "https://www.a101.com.tr/kapida/meyve-sebze",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "sok",
@@ -120,20 +143,34 @@
         "https://www.sokmarket.com.tr/sok-ucuz-urunler-sgrp-181130",
         "https://www.sokmarket.com.tr/market-c-10"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "blocked_or_limited",
+      "httpStatus": 403,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
+      "pagesAttempted": 2,
       "pagesRead": 0,
       "productsFound": 0,
       "added": 0,
       "blocked": 2,
       "newRecords": 0,
       "updatedRecords": 0,
-      "lastAttemptAt": "2027-01-01T21:29:09.954Z",
-      "errors": [],
+      "lastAttemptAt": "2027-01-02T05:59:01.676Z",
+      "errors": [
+        {
+          "url": "https://www.sokmarket.com.tr/yeni-urunler-sgrp-191552",
+          "status": 403,
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1",
+          "status": 403,
+          "error": "HTTP 403"
+        }
+      ],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": "HTTP 403/429 alındı; aynı markete yeni istek gönderilmeden tarama durduruldu.",
+      "note": "Bu çalıştırmada doğrulanabilir ürün-fiyat çifti bulunamadı; fiyat tahmini yapılmadı.",
+      "sampleProducts": []
     },
     {
       "id": "bim",
@@ -143,20 +180,44 @@
         "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx",
         "https://www.bim.com.tr/"
       ],
-      "status": "skipped_recent_403",
-      "httpStatus": null,
+      "status": "products_extracted",
+      "httpStatus": 200,
       "sitemapUrlsFound": 0,
-      "pagesAttempted": 0,
-      "pagesRead": 0,
-      "productsFound": 0,
+      "pagesAttempted": 2,
+      "pagesRead": 2,
+      "productsFound": 210,
       "added": 0,
-      "blocked": 1,
+      "blocked": 0,
       "newRecords": 0,
-      "updatedRecords": 0,
-      "lastAttemptAt": "2027-01-01T21:29:11.759Z",
+      "updatedRecords": 210,
+      "lastAttemptAt": "2027-01-02T05:59:02.547Z",
       "errors": [],
       "discoveryWarnings": [],
-      "note": "Önceki resmî site kontrolü 403/429 ile engellendi; gereksiz tekrar isteği oluşturmamak için tam tarama zamanına kadar bekletildi."
+      "categoryProductLinksFound": 0,
+      "stopReason": null,
+      "note": "Resmî ürün sayfalarından doğrulanabilir fiyat alanları toplandı.",
+      "sampleProducts": [
+        {
+          "name": "Sıvı Bulaşık Deterjanı Arap Sabunlu",
+          "price": 89
+        },
+        {
+          "name": "Robot Süpürge Solusyonu",
+          "price": 199
+        },
+        {
+          "name": "Bitkisel Sıvı Çamaşır Deterjanı",
+          "price": 149
+        },
+        {
+          "name": "Bitkisel Konsantre Yumuşatıcı",
+          "price": 125
+        },
+        {
+          "name": "Çilek Aromalı Yoğurt Yocrush",
+          "price": 47.5
+        }
+      ]
     },
     {
       "id": "tarim-kredi",
@@ -176,7 +237,7 @@
       "blocked": 0,
       "newRecords": 0,
       "updatedRecords": 108,
-      "lastAttemptAt": "2027-01-02T00:10:31.118Z",
+      "lastAttemptAt": "2027-01-02T05:59:04.678Z",
       "errors": [],
       "discoveryWarnings": [],
       "categoryProductLinksFound": 0,
@@ -216,8 +277,8 @@
       "BİM": 1868,
       "Tarım Kredi": 277
     },
-    "refreshedThisRun": 148,
+    "refreshedThisRun": 358,
     "newThisRun": 0,
-    "updatedThisRun": 148
+    "updatedThisRun": 358
   }
 }
